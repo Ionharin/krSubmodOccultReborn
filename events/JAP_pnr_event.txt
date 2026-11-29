@@ -661,17 +661,6 @@ country_event = { # 1936年日本众议院大选
     option = { # 增强警备！开始1936年选战！
         name = JAP_pnr_normal.3.a
         ai_chance = { factor = 1 }
-        trigger = { NOT = { has_country_flag = pnr_nsb_decision_7_flag } }
-        activate_targeted_decision = { target = ROOT decision = JAP_pnr_election_party_10_leaflets }
-        activate_targeted_decision = { target = ROOT decision = JAP_pnr_election_party_8_leaflets }
-        activate_targeted_decision = { target = ROOT decision = JAP_pnr_election_party_7_leaflets }
-        activate_targeted_decision = { target = ROOT decision = JAP_pnr_election_party_6_leaflets }
-        activate_targeted_decision = { target = ROOT decision = JAP_pnr_election_party_4_leaflets }
-    }
-    option = { # 就让我们开始运用《国家保安法》吧。
-        name = JAP_pnr_normal.3.b
-        ai_chance = { factor = 1 }
-        trigger = { has_country_flag = pnr_nsb_decision_7_flag }
         activate_targeted_decision = { target = ROOT decision = JAP_pnr_election_party_10_leaflets }
         activate_targeted_decision = { target = ROOT decision = JAP_pnr_election_party_8_leaflets }
         activate_targeted_decision = { target = ROOT decision = JAP_pnr_election_party_7_leaflets }
@@ -714,35 +703,8 @@ country_event = { # 国家社会主义研究所介绍
     option = { # 日共元老掀起农民的旗帜！
         name = JAP_pnr_normal.5.a
         ai_chance = { factor = 1 }
-            if = {
-				limit = { check_variable = { JAP_pnr_election_party_seats^7 > JAP_pnr_election_party_seats^6 } }
-				JAP_pnr_election_ensure_projected_results = yes
-				add_to_variable = {
-					var = JAP_pnr_election_party_seats^10
-					value = 5
-					tooltip = JAP_pnr_election_party_10_tt
-				}
-				add_to_variable = {
-					var = JAP_pnr_election_party_seats^7
-					value = -5
-					tooltip = JAP_pnr_election_party_7_tt
-				}
-				JAP_pnr_election_refresh_projected_changes = yes
-			}
-			else = {
-				JAP_pnr_election_ensure_projected_results = yes
-				add_to_variable = {
-					var = JAP_pnr_election_party_seats^10
-					value = 5
-					tooltip = JAP_pnr_election_party_10_tt
-				}
-				add_to_variable = {
-					var = JAP_pnr_election_party_seats^6
-					value = -5
-					tooltip = JAP_pnr_election_party_6_tt
-				}
-				JAP_pnr_election_refresh_projected_changes = yes
-			}
+        custom_effect_tooltip = pnr_election_force_right_wings_tt
+        add_to_variable = { JAP_pnr_election_party_true_factor^10 = 1 }
     }
 }
 
@@ -758,45 +720,9 @@ country_event = { # 社会大众党：两头猛虎
     option = { # 议会斗争和温和路线的典范。
         name = JAP_pnr_normal.6.a
         ai_chance = { factor = 1 }
-            if = {
-				limit = { check_variable = { JAP_pnr_election_party_seats^7 > JAP_pnr_election_party_seats^6 } }
-				JAP_pnr_election_ensure_projected_results = yes
-				add_to_variable = {
-					var = JAP_pnr_election_party_seats^4
-					value = 3
-					tooltip = JAP_pnr_election_party_4_tt
-				}
-                add_to_variable = {
-					var = JAP_pnr_election_party_seats^5
-					value = 3
-					tooltip = JAP_pnr_election_party_5_tt
-				}
-				add_to_variable = {
-					var = JAP_pnr_election_party_seats^7
-					value = -6
-					tooltip = JAP_pnr_election_party_7_tt
-				}
-				JAP_pnr_election_refresh_projected_changes = yes
-			}
-			else = {
-				JAP_pnr_election_ensure_projected_results = yes
-				add_to_variable = {
-					var = JAP_pnr_election_party_seats^4
-					value = 3
-					tooltip = JAP_pnr_election_party_4_tt
-				}
-                add_to_variable = {
-					var = JAP_pnr_election_party_seats^5
-					value = 3
-					tooltip = JAP_pnr_election_party_5_tt
-				}
-				add_to_variable = {
-					var = JAP_pnr_election_party_seats^6
-					value = -6
-					tooltip = JAP_pnr_election_party_6_tt
-				}
-				JAP_pnr_election_refresh_projected_changes = yes
-			}
+        custom_effect_tooltip = pnr_election_force_left_wings_tt
+        add_to_variable = { JAP_pnr_election_party_true_factor^4 = 1 }
+        hidden_effect = { country_event = { id = JAP_pnr_normal.23 days = 7 } }
     }
 }
 
@@ -1310,24 +1236,7 @@ country_event = { # 宫中逼迫[JAP.GetLeader]
         ai_chance = { factor = 1 }
         add_timed_idea = { idea = JAP_pnr_lose_blackmonday_policy days = 1800 }
         custom_effect_tooltip = JAP_pnr_normal.22.a_tt
-        if = {
-            limit = { has_government = social_conservative }
-            unlock_national_focus = JAP_pnr_jikyoku_kyokyu_jigyo
-            unlock_national_focus = JAP_pnr_accommodative_monetary_policy
-            unlock_national_focus = JAP_pnr_issue_special_government_bonds
-            unlock_national_focus = JAP_pnr_abandon_the_gold_standard
-            unlock_national_focus = JAP_pnr_large_scale_public_works
-            unlock_national_focus = JAP_pnr_theory_of_gradual_reduction_of_public_debt
-        }
-        else_if = {
-            limit = { has_government = market_liberal }
-            unlock_national_focus = JAP_pnr_fiscal_austerity
-            unlock_national_focus = JAP_pnr_defend_the_gold_standard
-            unlock_national_focus = JAP_pnr_consumer_savings_awareness_campaign
-            unlock_national_focus = JAP_pnr_no_debt_policy
-            unlock_national_focus = JAP_pnr_currency_war
-            unlock_national_focus = JAP_pnr_expand_exports
-        }
+        mark_focus_tree_layout_dirty = yes
     }
 }
 
@@ -1336,37 +1245,20 @@ country_event = { # 台下接触
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_normal.23" }
     title = JAP_pnr_normal.23.t
     desc = JAP_pnr_normal.23.desc
-    picture = GFX_JAP_pnr_normal_23
+    picture = GFX_report_event_generic_factory_workers
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
-    option = { # 无产党加入了社会大众党左翼。
+    option = { # 他们说得对，这个时候应该团结起来。
         name = JAP_pnr_normal.23.a
         ai_chance = { factor = 1 }
-        custom_effect_tooltip = JAP_pnr_normal.23.a_tt
-        set_country_flag = { flag = jap_pnr_23_agree_flag days = 90 value = 1 }
-        effect_tooltip = {
-        JAP_pnr_election_ensure_projected_results = yes
-        add_to_variable = {
-			var = JAP_pnr_election_party_seats^4
-			value = JAP_pnr_election_party_seats^2
-			tooltip = JAP_pnr_election_party_4_tt
-		}
-        set_temp_variable = { JAP_pnr_election_party_seats_ele_temp_var = JAP_pnr_election_party_seats^2 }
-        multiply_temp_variable = { JAP_pnr_election_party_seats_ele_temp_var = -1 }
-        add_to_variable = {
-			var = JAP_pnr_election_party_seats^2
-			value = JAP_pnr_election_party_seats_ele_temp_var
-			tooltip = JAP_pnr_election_party_2_tt
-		}
-        JAP_pnr_election_refresh_projected_changes = yes
-        }  
-        hidden_effect = { country_event = JAP_pnr_normal.24 }
+        custom_effect_tooltip = pnr_election_force_left_wings_tt
+        add_to_variable = { JAP_pnr_election_party_true_factor^4 = 1 }
     }
-    option = { # 事实上，谈判破裂了。
+    option = { # 我认为田部井健次更能代表工人！
         name = JAP_pnr_normal.23.b
         ai_chance = { factor = 1 }
-        hidden_effect = { country_event = JAP_pnr_normal.24 }
+        add_political_power = 5
     }
 }
 
@@ -1382,47 +1274,11 @@ country_event = { # 社会大众党左翼与赤松交流
     option = { # 社大党中左翼将和保守派割席。
         name = JAP_pnr_normal.24.a
         ai_chance = { factor = 1 }
-        custom_effect_tooltip = JAP_pnr_normal.23.a_tt
-        set_country_flag = { flag = jap_pnr_24_agree_1_flag days = 90 value = 1 }
-        effect_tooltip = {
-        JAP_pnr_election_ensure_projected_results = yes
-        add_to_variable = {
-			var = JAP_pnr_election_party_seats^10
-			value = JAP_pnr_election_party_seats^4
-			tooltip = JAP_pnr_election_party_10_tt
-		}
-        set_temp_variable = { JAP_pnr_election_party_seats_ele_temp_var = JAP_pnr_election_party_seats^4 }
-        multiply_temp_variable = { JAP_pnr_election_party_seats_ele_temp_var = -1 }
-        add_to_variable = {
-			var = JAP_pnr_election_party_seats^4
-			value = JAP_pnr_election_party_seats_ele_temp_var
-			tooltip = JAP_pnr_election_party_4_tt
-		}
-        JAP_pnr_election_refresh_projected_changes = yes
-        } 
         hidden_effect = { country_event = JAP_pnr_normal.25 }
     }
     option = { # 国社党将重返社大党。
         name = JAP_pnr_normal.24.b
         ai_chance = { factor = 1 }
-        custom_effect_tooltip = JAP_pnr_normal.23.a_tt
-        set_country_flag = { flag = jap_pnr_24_agree_2_flag days = 90 value = 1 }
-        effect_tooltip = {
-        JAP_pnr_election_ensure_projected_results = yes
-        add_to_variable = {
-			var = JAP_pnr_election_party_seats^4
-			value = JAP_pnr_election_party_seats^10
-			tooltip = JAP_pnr_election_party_4_tt
-		}
-        set_temp_variable = { JAP_pnr_election_party_seats_ele_temp_var = JAP_pnr_election_party_seats^10 }
-        multiply_temp_variable = { JAP_pnr_election_party_seats_ele_temp_var = -1 }
-        add_to_variable = {
-			var = JAP_pnr_election_party_seats^10
-			value = JAP_pnr_election_party_seats_ele_temp_var
-			tooltip = JAP_pnr_election_party_10_tt
-		}
-        JAP_pnr_election_refresh_projected_changes = yes
-        }
         hidden_effect = { country_event = JAP_pnr_normal.25 }
     }
     option = { # 双方互称对方为叛徒。
@@ -1444,77 +1300,21 @@ country_event = { # 归党派胜利？
     option = { # 安达总裁屈服于归党派。
         name = JAP_pnr_normal.25.a
         ai_chance = { factor = 1 }
-        custom_effect_tooltip = JAP_pnr_normal.23.a_tt
-        set_country_flag = { flag = jap_pnr_25_agree_1_flag days = 90 value = 1 }
-        effect_tooltip = {
-            if = {
-                limit = { check_variable = { JAP_pnr_election_party_seats^8 > JAP_pnr_election_party_seats^6 } }
-                JAP_pnr_election_ensure_projected_results = yes
-                add_to_variable = {
-			        var = JAP_pnr_election_party_seats^8
-			        value = JAP_pnr_election_party_seats^6
-			        tooltip = JAP_pnr_election_party_8_tt
-		        }
-                set_temp_variable = { JAP_pnr_election_party_seats_ele_temp_var = JAP_pnr_election_party_seats^6 }
-                multiply_temp_variable = { JAP_pnr_election_party_seats_ele_temp_var = -1 }
-                add_to_variable = {
-			        var = JAP_pnr_election_party_seats^6
-			        value = JAP_pnr_election_party_seats_ele_temp_var
-			        tooltip = JAP_pnr_election_party_6_tt
-		        }
-                JAP_pnr_election_refresh_projected_changes = yes
-            }
-            else = {
-                JAP_pnr_election_ensure_projected_results = yes
-                add_to_variable = {
-			        var = JAP_pnr_election_party_seats^6
-			        value = JAP_pnr_election_party_seats^8
-			        tooltip = JAP_pnr_election_party_6_tt
-		        }
-                set_temp_variable = { JAP_pnr_election_party_seats_ele_temp_var = JAP_pnr_election_party_seats^8 }
-                multiply_temp_variable = { JAP_pnr_election_party_seats_ele_temp_var = -1 }
-                add_to_variable = {
-			        var = JAP_pnr_election_party_seats^8
-			        value = JAP_pnr_election_party_seats_ele_temp_var
-			        tooltip = JAP_pnr_election_party_8_tt
-		        }
-                JAP_pnr_election_refresh_projected_changes = yes
-            }
-        }
     }
     option = { # 国民同盟分裂了！
         name = JAP_pnr_normal.25.b
         ai_chance = { factor = 1 }
-        custom_effect_tooltip = JAP_pnr_normal.23.a_tt
-        set_country_flag = { flag = jap_pnr_25_agree_2_flag days = 90 value = 1 }
-        effect_tooltip = {
-            JAP_pnr_election_ensure_projected_results = yes
-            set_temp_variable = { JAP_pnr_election_party_seats_ele_temp_var = JAP_pnr_election_party_seats^8 }
-            add_to_temp_variable = { JAP_pnr_election_party_seats_ele_temp_var = -21 }
-            add_to_variable = {
-			    var = JAP_pnr_election_party_seats^6
-			    value = JAP_pnr_election_party_seats_ele_temp_var
-			    tooltip = JAP_pnr_election_party_6_tt
-		    }
-            multiply_temp_variable = { JAP_pnr_election_party_seats_ele_temp_var = -1 }
-            add_to_variable = {
-			    var = JAP_pnr_election_party_seats^8
-			    value = JAP_pnr_election_party_seats_ele_temp_var
-			    tooltip = JAP_pnr_election_party_8_tt
-		    }
-            JAP_pnr_election_refresh_projected_changes = yes
+        set_party_name = {
+			ideology = authoritarian_democrat
+			long_name = JAP_pnr_tohokai_party
+			name = JAP_pnr_tohokai_party
+		}
+        hidden_effect = {
             set_party_name = {
 			    ideology = authoritarian_democrat
-			    long_name = JAP_pnr_tohokai_party
+			    long_name = JAP_pnr_tohokai_party_long
 			    name = JAP_pnr_tohokai_party
 		    }
-            hidden_effect = {
-                set_party_name = {
-			        ideology = authoritarian_democrat
-			        long_name = JAP_pnr_tohokai_party_long
-			        name = JAP_pnr_tohokai_party
-		        }
-            }
         }
     }
 }
@@ -1523,7 +1323,6 @@ country_event = { # 尘埃即将落定
     id = JAP_pnr_normal.26
     immediate = {
         log = "[GetDateText]: [Root.GetName]: event JAP_pnr_normal.26"
-        hidden_effect = { country_event = JAP_pnr_hidden.8 }
     }
     title = JAP_pnr_normal.26.t
     desc = JAP_pnr_normal.26.desc
@@ -1593,45 +1392,11 @@ country_event = { # 舞弊
     option = { # 立宪政友会凭此逆转大局。
         name = JAP_pnr_normal.29.a
         ai_chance = { factor = 1 }
-        JAP_pnr_election_ensure_projected_results = yes
-        add_to_variable = {
-			var = JAP_pnr_election_party_seats^7
-		    value = 40
-		    tooltip = JAP_pnr_election_party_7_tt
-	    }
-        add_to_variable = {
-		    var = JAP_pnr_election_party_seats^10
-		    value = -8
-		    tooltip = JAP_pnr_election_party_10_tt
-	    }
-        add_to_variable = {
-		    var = JAP_pnr_election_party_seats^8
-		    value = -8
-		    tooltip = JAP_pnr_election_party_8_tt
-	    }
-        add_to_variable = {
-		    var = JAP_pnr_election_party_seats^6
-		    value = -8
-		    tooltip = JAP_pnr_election_party_6_tt
-	    }
-        add_to_variable = {
-		    var = JAP_pnr_election_party_seats^5
-		    value = -8
-		    tooltip = JAP_pnr_election_party_5_tt
-	    }
-        add_to_variable = {
-		    var = JAP_pnr_election_party_seats^4
-		    value = -8
-		    tooltip = JAP_pnr_election_party_4_tt
-	    }
-        JAP_pnr_election_refresh_projected_changes = yes
-        hidden_effect = { country_event = JAP_pnr_normal.23 }
     }
     option = { # 号外！立宪政友会选举舞弊！
         name = JAP_pnr_normal.29.b
         ai_chance = { factor = 1 }
         add_popularity = { ideology = social_conservative popularity = -0.05 }
-        hidden_effect = { country_event = JAP_pnr_normal.23 }
     }
 }
 
@@ -1798,23 +1563,6 @@ country_event = { # 赤旗报
         add_to_variable = { JAP_pnr_red_conspiracy_strength = 5 }
         clamp_variable = { var = JAP_pnr_red_conspiracy_strength max = 100 min = 0 }
         JAP_pnr_update_red_conspiracy_modifier_values = yes
-        JAP_pnr_election_ensure_projected_results = yes
-        add_to_variable = {
-			var = JAP_pnr_election_party_seats^7
-			value = -3
-			tooltip = JAP_pnr_election_party_7_tt
-		}
-        add_to_variable = {
-			var = JAP_pnr_election_party_seats^6
-			value = 2
-			tooltip = JAP_pnr_election_party_6_tt
-		}
-        add_to_variable = {
-			var = JAP_pnr_election_party_seats^2
-			value = 1
-			tooltip = JAP_pnr_election_party_2_tt
-		}
-        JAP_pnr_election_refresh_projected_changes = yes
     }
 }
 
@@ -1836,46 +1584,6 @@ country_event = { # 安久公司骚乱
         subtract_from_variable = { JAP_pnr_red_conspiracy_strength = 5 }
         clamp_variable = { var = JAP_pnr_red_conspiracy_strength max = 100 min = 0 }
         JAP_pnr_update_red_conspiracy_modifier_values = yes
-        if = {
-            limit = { has_government = social_conservative }
-            JAP_pnr_election_ensure_projected_results = yes
-            add_to_variable = {
-			    var = JAP_pnr_election_party_seats^7
-			    value = 10
-			    tooltip = JAP_pnr_election_party_7_tt
-		    }
-            add_to_variable = {
-			    var = JAP_pnr_election_party_seats^10
-			    value = -4
-			    tooltip = JAP_pnr_election_party_10_tt
-		    }
-            add_to_variable = {
-			    var = JAP_pnr_election_party_seats^2
-			    value = -6
-			    tooltip = JAP_pnr_election_party_2_tt
-		    }
-            JAP_pnr_election_refresh_projected_changes = yes
-        }
-        else_if = {
-            limit = { has_government = market_liberal }
-            JAP_pnr_election_ensure_projected_results = yes
-            add_to_variable = {
-			    var = JAP_pnr_election_party_seats^6
-			    value = 10
-			    tooltip = JAP_pnr_election_party_6_tt
-		    }
-            add_to_variable = {
-			    var = JAP_pnr_election_party_seats^10
-			    value = -4
-			    tooltip = JAP_pnr_election_party_10_tt
-		    }
-            add_to_variable = {
-			    var = JAP_pnr_election_party_seats^2
-			    value = -6
-			    tooltip = JAP_pnr_election_party_2_tt
-		    }
-            JAP_pnr_election_refresh_projected_changes = yes
-        }
         hidden_effect = { country_event = { id = JAP_pnr_jpc.8 days = 15 random_hours = 3 } }
     }
     option = { # 这事政府可不好出面，快给内田先生准备些伴手礼。
@@ -3910,7 +3618,6 @@ country_event = { # 五一五事件
         name = JAP_pnr_earlygame.25.a
         ai_chance = { factor = 1 }
         add_stability = -0.05
-        set_country_flag = JAP_pnr_515_happened
         effect_tooltip = { JAP_pnr_inukai_tsuyoshi = { kill_character = yes } }
         hidden_effect = {
             retire_character = JAP_pnr_inukai_tsuyoshi
@@ -4842,78 +4549,10 @@ country_event = { # 产业界的援手
     timeout_days = 14
     option = { # 真是及时雨啊！
         name = JAP_pnr_earlygame.58.a
-        ai_chance = { factor = 1 }
+        ai_chance = { factor = 0 }
         add_to_variable = { JAP_pnr_zaibatsu_government_path_var = 1 }
-        if = {
-            limit = { has_government = social_conservative }
-            JAP_pnr_election_ensure_projected_results = yes
-            add_to_variable = {
-			    var = JAP_pnr_election_party_seats^7
-			    value = 40
-			    tooltip = JAP_pnr_election_party_7_tt
-		    }
-            add_to_variable = {
-			    var = JAP_pnr_election_party_seats^10
-			    value = -8
-			    tooltip = JAP_pnr_election_party_10_tt
-		    }
-            add_to_variable = {
-			    var = JAP_pnr_election_party_seats^8
-			    value = -8
-			    tooltip = JAP_pnr_election_party_8_tt
-		    }
-            add_to_variable = {
-			    var = JAP_pnr_election_party_seats^6
-			    value = -8
-			    tooltip = JAP_pnr_election_party_6_tt
-		    }
-            add_to_variable = {
-			    var = JAP_pnr_election_party_seats^5
-			    value = -8
-			    tooltip = JAP_pnr_election_party_5_tt
-		    }
-            add_to_variable = {
-			    var = JAP_pnr_election_party_seats^4
-			    value = -8
-			    tooltip = JAP_pnr_election_party_4_tt
-		    }
-            JAP_pnr_election_refresh_projected_changes = yes
-        } 
-        else_if = {
-            limit = { has_government = market_liberal }
-            JAP_pnr_election_ensure_projected_results = yes
-            add_to_variable = {
-			    var = JAP_pnr_election_party_seats^6
-			    value = 40
-			    tooltip = JAP_pnr_election_party_6_tt
-		    }
-            add_to_variable = {
-			    var = JAP_pnr_election_party_seats^10
-			    value = -8
-			    tooltip = JAP_pnr_election_party_10_tt
-		    }
-            add_to_variable = {
-			    var = JAP_pnr_election_party_seats^8
-			    value = -8
-			    tooltip = JAP_pnr_election_party_8_tt
-		    }
-            add_to_variable = {
-			    var = JAP_pnr_election_party_seats^7
-			    value = -8
-			    tooltip = JAP_pnr_election_party_7_tt
-		    }
-            add_to_variable = {
-			    var = JAP_pnr_election_party_seats^5
-			    value = -8
-			    tooltip = JAP_pnr_election_party_5_tt
-		    }
-            add_to_variable = {
-			    var = JAP_pnr_election_party_seats^4
-			    value = -8
-			    tooltip = JAP_pnr_election_party_4_tt
-		    }
-            JAP_pnr_election_refresh_projected_changes = yes
-        }
+        custom_effect_tooltip = pnr_election_force_left_wings_tt
+        add_to_variable = { JAP_pnr_election_party_true_factor^7 = 1 }
     }
     option = { # 这样的事情传出去恐怕名声不好。
         name = JAP_pnr_earlygame.58.b
@@ -7552,6 +7191,9 @@ country_event = { # 死之高贵
         activate_targeted_decision = { target = VIN decision = JAP_pnr_indonicia_support_volunteer_2_decision }
         activate_targeted_decision = { target = VIN decision = JAP_pnr_secret_support_weapon_to_INC_decision }
         activate_targeted_decision = { target = VIN decision = JAP_pnr_indonicia_arm_training_decision }
+        hidden_effect = {
+            activate_targeted_decision = { target = VIN decision = JAP_pnr_support_vitam_kmt_decision }
+        }
     }
 }
 
@@ -8573,7 +8215,7 @@ country_event = { # 缠斗
         if = {
             limit = { has_country_flag = JAP_parliament_fight_attack_power }
             random_list = {
-                65 = {
+                70 = {
                     set_country_flag = JAP_parliament_fight_attack
                     subtract_from_variable = {
                         var = JAP_pnr_enemies_punching_life_var
@@ -8583,7 +8225,7 @@ country_event = { # 缠斗
                     clamp_variable = { var = JAP_pnr_enemies_punching_life_var min = 0 }
                     clr_country_flag = JAP_parliament_fight_attack_power
                 }
-                45 = {
+                30 = {
                     set_country_flag = JAP_parliament_fight_attack_miss
                     subtract_from_variable = {
                         var = JAP_pnr_your_punching_life_var
@@ -8763,7 +8405,7 @@ country_event = { # 缠斗-机制
         if = {
             limit = { has_country_flag = JAP_parliament_fight_attack_power }
             random_list = {
-                65 = {
+                70 = {
                     set_country_flag = JAP_parliament_fight_attack
                     subtract_from_variable = {
                         var = JAP_pnr_enemies_punching_life_var
@@ -8773,7 +8415,7 @@ country_event = { # 缠斗-机制
                     clamp_variable = { var = JAP_pnr_enemies_punching_life_var min = 0 }
                     clr_country_flag = JAP_parliament_fight_attack_power
                 }
-                45 = {
+                30 = {
                     set_country_flag = JAP_parliament_fight_attack_miss
                     subtract_from_variable = {
                         var = JAP_pnr_your_punching_life_var
@@ -10085,6 +9727,7 @@ country_event = { # 和[JAP.GetNameDef]讲和？
         add_stability = 0.05
         add_war_support = 0.05
         custom_effect_tooltip = GEA_alert_situation_decrease_tt
+        add_to_variable = { gea_alert_situation_var = -1 }
         hidden_effect = {
             GEA = { country_event = { id = JAP_pnr_foreign_events.36 days = 5 } }
             JAP = { country_event = { id = JAP_pnr_foreign_events.36 days = 5 } }
@@ -10173,6 +9816,47 @@ country_event = { # 外务省三羽乌
         custom_effect_tooltip = JAP_pnr_foreign_events.44.c_tt
         set_variable = { chinese_diplomancy_officer = 3 }
         CHN = { country_event = { id = JAP_pnr_foreign_events.60 days = 7 } }
+    }
+}
+
+country_event = { # 万世一系者们
+    id = JAP_pnr_foreign_events.45
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.45" }
+    title = JAP_pnr_foreign_events.45.t
+    desc = {
+        trigger = { JAP = { has_country_flag = foreign_events_45_a } }
+        text = JAP_pnr_foreign_events.45a.desc
+    }
+    desc = {
+        trigger = {
+            OR = {
+                check_variable = { shibun_alliance_var > 10 }
+                JAP = { has_country_flag = foreign_events_45_b }
+            }
+        }
+        text = JAP_pnr_foreign_events.45b.desc
+    }
+    picture = GFX_JAP_pnr_foreign_events_45
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 犹如郑人，迷其羽翠之椟，舍其清光之珠。
+        name = JAP_pnr_foreign_events.45.a
+        ai_chance = { factor = 1 }
+    }
+    option = { # 我们不要孔丘的尸体，给这些收尸人又何妨？
+        name = JAP_pnr_foreign_events.45.b
+        ai_chance = { factor = 1 }
+        trigger = { NOT = { tag = JAP } }
+    }
+    option = { # 今生不见衍圣公东渡，我死不瞑目！
+        name = JAP_pnr_foreign_events.45.c
+        ai_chance = { factor = 1 }
+    }
+    option = { # 演的挺好。
+        name = JAP_pnr_foreign_events.45.d
+        ai_chance = { factor = 1 }
+        trigger = { NOT = { tag = JAP } }
     }
 }
 
@@ -10443,6 +10127,1313 @@ country_event = { # [JAP.GetNameDef]对华政策更新
         name = JAP_pnr_foreign_events.60.a
         ai_chance = { factor = 1 }
         custom_effect_tooltip = JAP_pnr_foreign_events.60.a_tt
+        hidden_effect = {
+            JAP = {
+                country_event = { id = JAP_pnr_foreign_events.64 days = 35 random_days = 15 }
+                country_event = { id = JAP_pnr_foreign_events.100 days = 180 random_days = 21 }
+            }
+        }
+    }
+}
+
+country_event = { # [loc_chinese_diplomancy_officer]拜会[CHN.GetAdjective]财政部长
+    id = JAP_pnr_foreign_events.61
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.61" }
+    title = JAP_pnr_foreign_events.61.t
+    desc = JAP_pnr_foreign_events.61.desc
+    picture = GFX_report_event_FNG_collabaration_with_japan
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 或许我们可以借此以夷制夷……
+        name = JAP_pnr_foreign_events.61.a
+        ai_chance = { factor = 0 }
+        custom_effect_tooltip = JAP_pnr_foreign_events.61_tt
+        custom_effect_tooltip = tooltip_white_line
+        JAP = { country_event = { id = JAP_pnr_foreign_events.62 days = 7 } }
+    }
+    option = { # 好方案，但我想略作修改。
+        name = JAP_pnr_foreign_events.61.b
+        ai_chance = { factor = 1 }
+        custom_effect_tooltip = JAP_pnr_foreign_events.61_tt
+        custom_effect_tooltip = tooltip_white_line
+        JAP = { country_event = { id = JAP_pnr_foreign_events.63 days = 7 } }
+    }
+    option = { # 日本人包藏祸心，不可信任。
+        name = JAP_pnr_foreign_events.61.c
+        ai_chance = { factor = 0 }
+        JAP = {
+            country_event = { id = JAP_pnr_foreign_events.65 days = 7 }
+            set_country_flag = JAP_pnr_tax_failed_flag    
+        }
+    }
+}
+
+country_event = { # [CHN.GetNameDef]接受了矢野方案
+    id = JAP_pnr_foreign_events.62
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.62" }
+    title = JAP_pnr_foreign_events.62.t
+    desc = JAP_pnr_foreign_events.62.desc
+    picture = GFX_report_event_FNG_collabaration_with_japan
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 利益就在眼前，不是吗？
+        name = JAP_pnr_foreign_events.62.a
+        ai_chance = { factor = 1 }
+        hidden_effect = {
+            JAP = { country_event = { id = JAP_pnr_foreign_events.70 days = 28 } }
+            USA = { country_event = { id = JAP_pnr_foreign_events.70 days = 28 } }
+            GEA = { country_event = { id = JAP_pnr_foreign_events.70 days = 28 } }
+        }
+    }
+}
+
+country_event = { # [CHN.GetNameDef]自行提出方案
+    id = JAP_pnr_foreign_events.63
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.63" }
+    title = JAP_pnr_foreign_events.63.t
+    desc = JAP_pnr_foreign_events.63.desc
+    picture = GFX_report_event_generic_diplomacy1
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 这样足够了，我们也能从中获得利益。
+        name = JAP_pnr_foreign_events.63.a
+        ai_chance = { factor = 1 }
+        hidden_effect = {
+            JAP = { country_event = { id = JAP_pnr_foreign_events.70 days = 28 } }
+            USA = { country_event = { id = JAP_pnr_foreign_events.70 days = 28 } }
+            GEA = { country_event = { id = JAP_pnr_foreign_events.70 days = 28 } }
+        }
+    }
+    option = { # 那我们就和他们玩玩游戏——
+        name = JAP_pnr_foreign_events.63.b
+        ai_chance = { factor = 1 }
+        CHN = { country_event = { id = JAP_pnr_foreign_events.66 days = 8 } }
+    }
+    option = { # 如果他们不接受我们的建议，那我们为什么还要支持他们？
+        name = JAP_pnr_foreign_events.63.c
+        ai_chance = { factor = 1 }
+        CHN = { country_event = { id = JAP_pnr_foreign_events.67 days = 8 } }
+    }
+}
+
+country_event = { # 重启关税特别会议？
+    id = JAP_pnr_foreign_events.64
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.64" }
+    title = JAP_pnr_foreign_events.64.t
+    desc = JAP_pnr_foreign_events.64.desc
+    picture = GFX_report_event_JAP_announcement
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 相当有趣的提议。
+        name = JAP_pnr_foreign_events.64.a
+        ai_chance = { factor = 1 }
+        activate_mission = JAP_pnr_chongqi_1936_guanshui_tanpan_decision
+    }
+}
+
+country_event = { # [CHN.GetNameDef]拒绝了我们的提议
+    id = JAP_pnr_foreign_events.65
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.65" }
+    title = JAP_pnr_foreign_events.65.t
+    desc = JAP_pnr_foreign_events.65.desc
+    picture = GFX_report_event_generic_diplomacy1
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 真可惜，我以为他们至少有判断力。
+        name = JAP_pnr_foreign_events.65.a
+        ai_chance = { factor = 1 }
+        add_political_power = 5
+        hidden_effect = {
+            JAP = { country_event = { id = JAP_pnr_foreign_events.70 days = 21 } }
+            USA = { country_event = { id = JAP_pnr_foreign_events.70 days = 21 } }
+            GEA = { country_event = { id = JAP_pnr_foreign_events.70 days = 21 } }
+        }
+    }
+}
+
+country_event = { # [JAP.GetNameDef]开出条件
+    id = JAP_pnr_foreign_events.66
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.66" }
+    title = JAP_pnr_foreign_events.66.t
+    desc = JAP_pnr_foreign_events.66.desc
+    picture = GFX_report_event_JAP_announcement
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 这样的成果足够了，就这么办吧。
+        name = JAP_pnr_foreign_events.66.a
+        ai_chance = { factor = 1 }
+        JAP = { country_event = { id = JAP_pnr_foreign_events.68 days = 8 } }
+    }
+    option = { # 不，我们必须坚持原方案！
+        name = JAP_pnr_foreign_events.66.b
+        ai_chance = { factor = 0 }
+        JAP = { set_country_flag = JAP_pnr_tax_failed_flag }
+        hidden_effect = {
+            JAP = { country_event = { id = JAP_pnr_foreign_events.70 days = 21 } }
+            USA = { country_event = { id = JAP_pnr_foreign_events.70 days = 21 } }
+            GEA = { country_event = { id = JAP_pnr_foreign_events.70 days = 21 } }
+        }
+    }
+}
+
+country_event = { # [JAP.GetNameDef]撤回了对我们的支持
+    id = JAP_pnr_foreign_events.67
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.67" }
+    title = JAP_pnr_foreign_events.67.t
+    desc = JAP_pnr_foreign_events.67.desc
+    picture = GFX_report_event_JAP_foreign_minister_2
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 还是再问问日本人吧。
+        name = JAP_pnr_foreign_events.67.a
+        ai_chance = { factor = 1 }
+        JAP = { country_event = { id = JAP_pnr_foreign_events.69 days = 7 } }
+    }
+    option = { # 我们根本不需要玩什么以夷制夷的把戏！
+        name = JAP_pnr_foreign_events.67.b
+        ai_chance = { factor = 0 }
+        JAP = { set_country_flag = JAP_pnr_tax_failed_flag }
+        hidden_effect = {
+            JAP = { country_event = { id = JAP_pnr_foreign_events.70 days = 21 } }
+            USA = { country_event = { id = JAP_pnr_foreign_events.70 days = 21 } }
+            GEA = { country_event = { id = JAP_pnr_foreign_events.70 days = 21 } }
+        }
+    }
+}
+
+country_event = { # [CHN.GetNameDef]接受了我们的协商
+    id = JAP_pnr_foreign_events.68
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.68" }
+    title = JAP_pnr_foreign_events.68.t
+    desc = JAP_pnr_foreign_events.68.desc
+    picture = GFX_report_event_JAP_officer_phone
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 那么就让我们等使馆城市发起动议吧。
+        name = JAP_pnr_foreign_events.68.a
+        ai_chance = { factor = 1 }
+        set_country_flag = JAP_pnr_more_benefit_on_tax_flag
+        hidden_effect = {
+            JAP = { country_event = { id = JAP_pnr_foreign_events.70 days = 21 } }
+            USA = { country_event = { id = JAP_pnr_foreign_events.70 days = 21 } }
+            GEA = { country_event = { id = JAP_pnr_foreign_events.70 days = 21 } }
+        }
+    }
+}
+
+country_event = { # [CHN.GetNameDef]反悔
+    id = JAP_pnr_foreign_events.69
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.69" }
+    title = JAP_pnr_foreign_events.69.t
+    desc = JAP_pnr_foreign_events.69.desc
+    picture = GFX_report_event_JAP_officer_phone
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 很高兴看到他们如此明事理。
+        name = JAP_pnr_foreign_events.69.a
+        ai_chance = { factor = 1 }
+        set_country_flag = JAP_pnr_more_benefit_on_tax_flag
+        hidden_effect = {
+            JAP = { country_event = { id = JAP_pnr_foreign_events.70 days = 21 } }
+            USA = { country_event = { id = JAP_pnr_foreign_events.70 days = 21 } }
+            GEA = { country_event = { id = JAP_pnr_foreign_events.70 days = 21 } }
+        }
+    }
+}
+
+country_event = { # 工部局就改正[CHN.GetNameDef]关税协定进行表决
+    id = JAP_pnr_foreign_events.70
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.70" }
+    title = JAP_pnr_foreign_events.70.t
+    desc = JAP_pnr_foreign_events.70.desc
+    picture = GFX_report_event_generic_conference1
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 事到如今递交这个有什么用？
+        name = JAP_pnr_foreign_events.70.a
+        ai_chance = { factor = 1 }
+        trigger = { tag = GEA }
+        add_political_power = 10
+    }
+    option = { # 我们会仔细阅读……似乎不太对。
+        name = JAP_pnr_foreign_events.70.b
+        ai_chance = { factor = 1 }
+        trigger = { tag = USA }
+        add_political_power = 10
+    }
+    option = { # 和我们预料中的一模一样。
+        name = JAP_pnr_foreign_events.70.c
+        ai_chance = { factor = 1 }
+        trigger = { tag = JAP }
+        add_political_power = 10
+        hidden_effect = {
+            country_event = { id = JAP_pnr_foreign_events.71 days = 6 }
+        }
+    }
+}
+
+country_event = { # 《关税自主案》僵局
+    id = JAP_pnr_foreign_events.71
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.71" }
+    title = JAP_pnr_foreign_events.71.t
+    desc = JAP_pnr_foreign_events.71.desc
+    picture = GFX_report_event_generic_conference2
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 我们会支持[GER.GetNameDef]。
+        name = JAP_pnr_foreign_events.71.a
+        ai_chance = { factor = 1 }
+        trigger = { NOT = { has_country_flag = JAP_pnr_tax_failed_flag } }
+        set_country_flag = JAP_pnr_tax_sp_ger_flag
+        CHN = { country_event = { id = JAP_pnr_foreign_events.73 days = 7 } }
+    }
+    option = { # 我们会支持[USA.GetNameDef]。
+        name = JAP_pnr_foreign_events.71.b
+        ai_chance = { factor = 1 }
+        trigger = { NOT = { has_country_flag = JAP_pnr_tax_failed_flag } }
+        set_country_flag = JAP_pnr_tax_sp_usa_flag
+        CHN = { country_event = { id = JAP_pnr_foreign_events.73 days = 7 } }
+    }
+    option = { # 我们会支持[CHN.GetNameDef]。
+        name = JAP_pnr_foreign_events.71.c
+        ai_chance = { factor = 1 }
+        trigger = { NOT = { has_country_flag = JAP_pnr_tax_failed_flag } }
+        CHN = { country_event = { id = JAP_pnr_foreign_events.74 days = 7 } }
+    }
+    option = { # 以协商为交换条件要求中国让步。
+        name = JAP_pnr_foreign_events.71.d
+        ai_chance = { factor = 1 }
+        trigger = {
+            NOT = { has_country_flag = JAP_pnr_tax_failed_flag }
+            has_country_flag = JAP_pnr_more_benefit_on_tax_flag
+        }
+        CHN = { country_event = { id = JAP_pnr_foreign_events.75 days = 7 } }
+    }
+    option = { # 我们什么都不做，看着[CHN.GetNameDef]出丑。
+        name = JAP_pnr_foreign_events.71.e
+        ai_chance = { factor = 1 }
+        trigger = { has_country_flag = JAP_pnr_tax_failed_flag }
+        CHN = { country_event = { id = JAP_pnr_foreign_events.72 days = 7 } }
+    }
+}
+
+country_event = { # [JAP.GetNameDef]背叛了我们！
+    id = JAP_pnr_foreign_events.72
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.72" }
+    title = JAP_pnr_foreign_events.72.t
+    desc = JAP_pnr_foreign_events.72.desc
+    picture = GFX_report_event_JAP_ultimatum
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 日本人太坏了……
+        name = JAP_pnr_foreign_events.72.a
+        ai_chance = { factor = 1 }
+        hidden_effect = {
+            JAP = { country_event = { id = JAP_pnr_foreign_events.76 days = 10 } }
+            CHN = { country_event = { id = JAP_pnr_foreign_events.76 days = 10 } }
+        }
+    }
+}
+
+country_event = { # [JAP.GetNameDef]倒向欧美
+    id = JAP_pnr_foreign_events.73
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.73" }
+    title = JAP_pnr_foreign_events.73.t
+    desc = JAP_pnr_foreign_events.73.desc
+    picture = GFX_report_event_JAP_ultimatum
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 日本人不可信任。
+        name = JAP_pnr_foreign_events.73.a
+        ai_chance = { factor = 1 }
+        if = {
+            limit = { JAP = { has_country_flag = JAP_pnr_tax_sp_usa_flag } }
+            hidden_effect = {
+                JAP = { country_event = { id = JAP_pnr_foreign_events.78 days = 10 } }
+                CHN = { country_event = { id = JAP_pnr_foreign_events.78 days = 10 } }
+            }
+        }
+        else = {
+            hidden_effect = {
+                JAP = { country_event = { id = JAP_pnr_foreign_events.77 days = 10 } }
+                CHN = { country_event = { id = JAP_pnr_foreign_events.77 days = 10 } }
+            } 
+        }
+    }
+}
+
+country_event = { # [JAP.GetNameDef]支持我们
+    id = JAP_pnr_foreign_events.74
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.74" }
+    title = JAP_pnr_foreign_events.74.t
+    desc = JAP_pnr_foreign_events.74.desc
+    picture = GFX_report_event_JAP_ultimatum
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 很高兴看到他们明事理
+        name = JAP_pnr_foreign_events.74.a
+        ai_chance = { factor = 1 }
+        hidden_effect = {
+            JAP = { country_event = { id = JAP_pnr_foreign_events.79 days = 10 } }
+            CHN = { country_event = { id = JAP_pnr_foreign_events.79 days = 10 } }
+        }
+    }
+}
+
+country_event = { # [JAP.GetNameDef]加价
+    id = JAP_pnr_foreign_events.75
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.75" }
+    title = JAP_pnr_foreign_events.75.t
+    desc = JAP_pnr_foreign_events.75.desc
+    picture = GFX_report_event_JAP_ultimatum
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 言而无信，他们要干什么？！
+        name = JAP_pnr_foreign_events.75.a
+        ai_chance = { factor = 0 }
+        hidden_effect = {
+            JAP = { country_event = { id = JAP_pnr_foreign_events.76 days = 10 } }
+            CHN = { country_event = { id = JAP_pnr_foreign_events.76 days = 10 } }
+        }
+    }
+    option = { # 我们没有选择，答应他们……
+        name = JAP_pnr_foreign_events.75.b
+        ai_chance = { factor = 1 }
+        JAP = {
+            clr_country_flag = JAP_pnr_more_benefit_on_tax_flag
+            set_country_flag = JAP_pnr_max_benefit_on_tax_flag
+        }
+        hidden_effect = {
+            JAP = { country_event = { id = JAP_pnr_foreign_events.79 days = 10 } }
+            CHN = { country_event = { id = JAP_pnr_foreign_events.79 days = 10 } }
+        }
+    }
+}
+
+country_event = { # 遗留关税案：不欢而散
+    id = JAP_pnr_foreign_events.76
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.76" }
+    title = JAP_pnr_foreign_events.76.t
+    desc = JAP_pnr_foreign_events.76.desc
+    picture = GFX_report_event_JAP_foreign_minister
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 我难道做错了什么吗？
+        name = JAP_pnr_foreign_events.76.a
+        ai_chance = { factor = 1 }
+        trigger = { tag = JAP }
+        custom_effect_tooltip = jap_pnr_chinese_diplomancy_result_var_decrease_tt
+        custom_effect_tooltip = tooltip_white_line
+        add_to_variable = { jap_pnr_chinese_diplomancy_result_var = -5 }
+        clamp_variable = { var = jap_pnr_chinese_diplomancy_result_var min = 0 }
+        add_war_support = 0.05
+        add_power_balance_value = {
+			id = JAP_hero_et_gangster_bop
+			value = 0.10
+			tooltip_side = JAP_pnr_bop_hero
+		}
+        clr_country_flag = JAP_pnr_tax_failed_flag
+        clr_country_flag = JAP_pnr_more_benefit_on_tax_flag
+        clr_country_flag = JAP_pnr_tax_sp_usa_flag
+        clr_country_flag = JAP_pnr_tax_sp_ger_flag
+        clr_country_flag = JAP_pnr_max_benefit_on_tax_flag
+    }
+    option = { # 或许一切一开始就是错的。
+        name = JAP_pnr_foreign_events.76.b
+        ai_chance = { factor = 1 }
+        trigger = { tag = CHN }
+        add_war_support = 0.05
+        add_opinion_modifier = { target = JAP modifier = KR_diplomatic_row }
+    }
+}
+
+country_event = { # 遗留关税案：德国方案
+    id = JAP_pnr_foreign_events.77
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.77" }
+    title = JAP_pnr_foreign_events.77.t
+    desc = JAP_pnr_foreign_events.77.desc
+    picture = GFX_report_event_JAP_foreign_minister
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 我们只是做了该做的事。
+        name = JAP_pnr_foreign_events.77.a
+        ai_chance = { factor = 1 }
+        trigger = { tag = JAP }
+        add_to_variable = { gea_alert_situation_var = -1 }
+        clamp_variable = { var = gea_alert_situation_var min = 0 }
+        custom_effect_tooltip = GEA_alert_situation_decrease_tt
+        custom_effect_tooltip = tooltip_white_line
+        add_war_support = 0.05
+        effect_tooltip = { CHN = { add_opinion_modifier = { target = JAP modifier = KR_diplomatic_row } } }
+        add_power_balance_value = {
+			id = JAP_hero_et_gangster_bop
+			value = 0.10
+			tooltip_side = JAP_pnr_bop_hero
+		}
+        clr_country_flag = JAP_pnr_tax_failed_flag
+        clr_country_flag = JAP_pnr_more_benefit_on_tax_flag
+        clr_country_flag = JAP_pnr_tax_sp_usa_flag
+        clr_country_flag = JAP_pnr_tax_sp_ger_flag
+        clr_country_flag = JAP_pnr_max_benefit_on_tax_flag
+    }
+    option = { # 我们会记住背叛的。
+        name = JAP_pnr_foreign_events.77.b
+        ai_chance = { factor = 1 }
+        trigger = { tag = CHN }
+        add_war_support = 0.05
+        add_opinion_modifier = { target = JAP modifier = KR_diplomatic_row }
+    }
+}
+
+country_event = { # 遗留关税案：美国方案
+    id = JAP_pnr_foreign_events.78
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.78" }
+    title = JAP_pnr_foreign_events.78.t
+    desc = JAP_pnr_foreign_events.78.desc
+    picture = GFX_report_event_JAP_foreign_minister
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 我们只是做了该做的事。
+        name = JAP_pnr_foreign_events.78.a
+        ai_chance = { factor = 1 }
+        trigger = { tag = JAP }
+        add_war_support = 0.05
+        USA = { add_opinion_modifier = { target = JAP modifier = KR_close_allies } }
+        effect_tooltip = { CHN = { add_opinion_modifier = { target = JAP modifier = KR_diplomatic_row } } }
+        add_power_balance_value = {
+			id = JAP_hero_et_gangster_bop
+			value = 0.10
+			tooltip_side = JAP_pnr_bop_hero
+		}
+        clr_country_flag = JAP_pnr_tax_failed_flag
+        clr_country_flag = JAP_pnr_more_benefit_on_tax_flag
+        clr_country_flag = JAP_pnr_tax_sp_usa_flag
+        clr_country_flag = JAP_pnr_tax_sp_ger_flag
+        clr_country_flag = JAP_pnr_max_benefit_on_tax_flag
+    }
+    option = { # 我们会记住背叛的。
+        name = JAP_pnr_foreign_events.78.b
+        ai_chance = { factor = 1 }
+        trigger = { tag = CHN }
+        add_opinion_modifier = { target = JAP modifier = KR_diplomatic_row }
+    }
+}
+
+country_event = { # 遗留关税案：[CHN.GetNameDef]方案
+    id = JAP_pnr_foreign_events.79
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.79" }
+    title = JAP_pnr_foreign_events.79.t
+    desc = JAP_pnr_foreign_events.79.desc
+    picture = GFX_report_event_JAP_foreign_minister
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 这些人不要明知故问。
+        name = JAP_pnr_foreign_events.79.a
+        ai_chance = { factor = 1 }
+        trigger = { tag = JAP }
+        custom_effect_tooltip = jap_pnr_chinese_diplomancy_result_var_increase_tt
+        add_to_variable = { jap_pnr_chinese_diplomancy_result_var = 20 }
+        custom_effect_tooltip = tooltip_white_line
+        add_war_support = 0.05
+        add_stability = 0.05
+        add_power_balance_value = {
+			id = JAP_hero_et_gangster_bop
+			value = 0.10
+			tooltip_side = JAP_pnr_bop_hero
+		}
+        hidden_effect = {
+            if = { limit = { has_country_flag = JAP_pnr_max_benefit_on_tax_flag } }
+            country_event = { id = JAP_pnr_foreign_events.80 days = 14 }
+        }
+        clr_country_flag = JAP_pnr_tax_failed_flag
+        clr_country_flag = JAP_pnr_more_benefit_on_tax_flag
+        clr_country_flag = JAP_pnr_tax_sp_usa_flag
+        clr_country_flag = JAP_pnr_tax_sp_ger_flag
+    }
+    option = { # 要警惕日本人的糖衣炮弹。
+        name = JAP_pnr_foreign_events.79.b
+        ai_chance = { factor = 1 }
+        trigger = { tag = CHN }
+        add_war_support = 0.05
+        add_stability = 0.05
+    }
+}
+
+country_event = { # 500万关税暗流
+    id = JAP_pnr_foreign_events.80
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.80" }
+    title = JAP_pnr_foreign_events.80.t
+    desc = JAP_pnr_foreign_events.80.desc
+    picture = GFX_report_event_JAP_officer_phone
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 对我们来说甚好。
+        name = JAP_pnr_foreign_events.80.a
+        ai_chance = { factor = 1 }
+        clr_country_flag = JAP_pnr_max_benefit_on_tax_flag
+        set_country_flag = pnr_max_benefit_on_tax_achievement_flag
+        custom_effect_tooltip = jap_pnr_chinese_diplomancy_result_var_increase_tt
+        add_to_variable = { jap_pnr_chinese_diplomancy_result_var = 10 }
+    }
+}
+
+country_event = { # 促成通车？
+    id = JAP_pnr_foreign_events.100
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.100" }
+    title = JAP_pnr_foreign_events.100.t
+    desc = JAP_pnr_foreign_events.100.desc
+    picture = GFX_report_event_generic_new_train
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 嗯，有意思。
+        name = JAP_pnr_foreign_events.100.a
+        ai_chance = { factor = 1 }
+        activate_mission = JAP_pnr_zhifeng_tongche_tanpan_decision
+    }
+}
+
+country_event = { # 直奉和解的可能性
+    id = JAP_pnr_foreign_events.101
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.101" }
+    title = JAP_pnr_foreign_events.101.t
+    desc = JAP_pnr_foreign_events.101.desc
+    picture = GFX_report_event_generic_conference1
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # [FNG.GetNameDef]和我们有深度经济合作，将他们拖上谈判桌。
+        name = JAP_pnr_foreign_events.101.a
+        ai_chance = { factor = 1 }
+        custom_effect_tooltip = JAP_pnr_foreign_events.101_tt
+        custom_effect_tooltip = tooltip_white_line
+        custom_effect_tooltip = JAP_pnr_foreign_events.101a_tt
+        custom_effect_tooltip = tooltip_white_line
+        FNG = { country_event = { id = JAP_pnr_foreign_events.102 days = 2 } }
+        CHN = { country_event = { id = JAP_pnr_foreign_events.102 days = 2 } }
+        hidden_effect = {
+            country_event = { id = JAP_pnr_foreign_events.103 days = 12 }
+            FNG = { set_country_flag = pnr_is_target_of_negotiation_sincerity_flag }
+            set_variable = { pnr_railway_negotiation_sincerity_var = 0 }
+            set_variable = { pnr_railway_negotiation_FNG_suspicion_var = 1 }
+            set_variable = { pnr_railway_negotiation_CHN_suspicion_var = 2 }
+        }
+    }
+    option = { # [CHN.GetNameDef]是国际上的合法政府，争取他们的好感。
+        name = JAP_pnr_foreign_events.101.b
+        ai_chance = { factor = 1 }
+        custom_effect_tooltip = JAP_pnr_foreign_events.101_tt
+        custom_effect_tooltip = tooltip_white_line
+        custom_effect_tooltip = JAP_pnr_foreign_events.101b_tt
+        custom_effect_tooltip = tooltip_white_line
+        FNG = { country_event = { id = JAP_pnr_foreign_events.102 days = 2 } }
+        CHN = { country_event = { id = JAP_pnr_foreign_events.102 days = 2 } }
+        hidden_effect = {
+            country_event = { id = JAP_pnr_foreign_events.103 days = 12 }
+            CHN = { set_country_flag = pnr_is_target_of_negotiation_sincerity_flag }
+            set_variable = { pnr_railway_negotiation_sincerity_var = 0 }
+            set_variable = { pnr_railway_negotiation_FNG_suspicion_var = 2 }
+            set_variable = { pnr_railway_negotiation_CHN_suspicion_var = 1 }
+        }
+    }
+}
+
+country_event = { # [JAP.GetNameDef]邀请我们出席会议
+    id = JAP_pnr_foreign_events.102
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.102" }
+    title = JAP_pnr_foreign_events.102.t
+    desc = JAP_pnr_foreign_events.102.desc
+    picture = GFX_report_event_JAP_announcement
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 我们听听他们想说什么吧。
+        name = JAP_pnr_foreign_events.102.a
+        ai_chance = { factor = 1 }
+        add_political_power = 5
+    }
+}
+
+country_event = { # 承办方问题
+    id = JAP_pnr_foreign_events.103
+    immediate = {
+        log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.103"
+        add_to_variable = { pnr_railway_negotiation_FNG_suspicion_var = 1 }
+        add_to_variable = { pnr_railway_negotiation_CHN_suspicion_var = 1 }
+    }
+    title = JAP_pnr_foreign_events.103.t
+    desc = JAP_pnr_foreign_events.103.desc
+    picture = GFX_report_event_FNG_railway_construction_1
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 让万国寝车公司承办没什么不好。
+        name = JAP_pnr_foreign_events.103.a
+        ai_chance = { factor = 1 }
+        custom_effect_tooltip = pnr_zhifeng_railway_negotiation_situation_tt
+        custom_effect_tooltip = tooltip_white_line
+        add_to_variable = {
+            var = pnr_railway_negotiation_sincerity_var
+            value = 2
+            tooltip = pnr_zhifeng_railway_negotiation_sincerity_change_tt
+        }
+        hidden_effect = { country_event = { id = JAP_pnr_foreign_events.104 days = 7 } }
+    }
+    option = { # 这样如何？我们代替[FNG.GetNameDef]出资。
+        name = JAP_pnr_foreign_events.103.b
+        ai_chance = { factor = 1 }
+        custom_effect_tooltip = pnr_zhifeng_railway_negotiation_situation_tt
+        custom_effect_tooltip = tooltip_white_line
+        add_to_variable = {
+            var = pnr_railway_negotiation_sincerity_var
+            value = 1
+            tooltip = pnr_zhifeng_railway_negotiation_sincerity_change_tt
+        }
+        hidden_effect = { country_event = { id = JAP_pnr_foreign_events.104 days = 7 } }
+    }
+}
+
+country_event = { # 安抚[FNG.GetNameDef]
+    id = JAP_pnr_foreign_events.104
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.104" }
+    title = JAP_pnr_foreign_events.104.t
+    desc = JAP_pnr_foreign_events.104.desc
+    picture = GFX_report_event_FNG_collabaration_with_japan
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 我们可以在[FNG.Capital.GetName]搞一家合资公司。
+        name = JAP_pnr_foreign_events.104.a
+        ai_chance = { factor = 1 }
+        custom_effect_tooltip = pnr_zhifeng_railway_negotiation_situation_tt
+        custom_effect_tooltip = tooltip_white_line
+        subtract_from_variable = {
+            var = pnr_railway_negotiation_FNG_suspicion_var
+            value = 2
+            tooltip = pnr_zhifeng_railway_FNG_suspicon_change_tt
+        }
+        hidden_effect = { country_event = { id = JAP_pnr_foreign_events.105 days = 9 } }
+    }
+    option = { # 问问他们愿不愿意要[885.GetName]的铁路运营权……
+        name = JAP_pnr_foreign_events.104.b
+        ai_chance = { factor = 1 }
+        custom_effect_tooltip = pnr_zhifeng_railway_negotiation_situation_tt
+        custom_effect_tooltip = tooltip_white_line
+        add_to_variable = {
+            var = pnr_railway_negotiation_sincerity_var
+            value = 1
+            tooltip = pnr_zhifeng_railway_negotiation_sincerity_change_tt
+        }
+        hidden_effect = { country_event = { id = JAP_pnr_foreign_events.105 days = 9 } }
+    }
+}
+
+country_event = { # 火车头
+    id = JAP_pnr_foreign_events.105
+    immediate = {
+        log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.105"
+        add_to_variable = { pnr_railway_negotiation_FNG_suspicion_var = 1 }
+        add_to_variable = { pnr_railway_negotiation_CHN_suspicion_var = 1 }
+    }
+    title = JAP_pnr_foreign_events.105.t
+    desc = JAP_pnr_foreign_events.105.desc
+    picture = GFX_report_event_FNG_railway_construction_3
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 列车直达，这是我们的底线。
+        name = JAP_pnr_foreign_events.105.a
+        ai_chance = { factor = 1 }
+        CHN = { country_event = { id = JAP_pnr_foreign_events.106 days = 4 } }
+    }
+    option = { # 我们当然可以让步，到山海关后更换机车如何？
+        name = JAP_pnr_foreign_events.105.b
+        ai_chance = { factor = 1 }
+        custom_effect_tooltip = pnr_zhifeng_railway_negotiation_situation_tt
+        custom_effect_tooltip = tooltip_white_line
+        add_to_variable = {
+            var = pnr_railway_negotiation_sincerity_var
+            value = 2
+            tooltip = pnr_zhifeng_railway_negotiation_sincerity_change_tt
+        }
+        hidden_effect = { country_event = { id = JAP_pnr_foreign_events.108 days = 7 } }
+    }
+}
+
+country_event = { # 通车会议谈判陷入僵局
+    id = JAP_pnr_foreign_events.106
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.106" }
+    title = JAP_pnr_foreign_events.106.t
+    desc = JAP_pnr_foreign_events.106.desc
+    picture = GFX_report_event_FNG_collabaration_with_japan
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 告诉日本人，这没得谈。拜拜了！
+        name = JAP_pnr_foreign_events.106.a
+        ai_chance = {
+            base = 10
+            modifier = {
+                FNG = { has_country_flag = pnr_is_target_of_negotiation_sincerity_flag }
+                factor = 3
+            }
+        }
+        country_event = { id = JAP_pnr_foreign_events.107 days = 7 }
+        hidden_effect = {
+            JAP = { country_event = { id = JAP_pnr_foreign_events.107 days = 7 } }
+            FNG = { country_event = { id = JAP_pnr_foreign_events.107 days = 7 } }
+        }
+    }
+    option = { # 不是什么原则性问题，继续谈判吧。
+        name = JAP_pnr_foreign_events.106.b
+        ai_chance = { base = 90 }
+        JAP = {
+            set_country_flag = pnr_achievement_zhifeng_railway_negotiation_1_flag
+            country_event = { id = JAP_pnr_foreign_events.108 days = 12 }
+            add_to_variable = { pnr_railway_negotiation_CHN_suspicion_var = -1 }
+        }
+    }
+}
+
+country_event = { # 直奉通车会谈破裂：通车形式争议
+    id = JAP_pnr_foreign_events.107
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.107" }
+    title = JAP_pnr_foreign_events.107.t
+    desc = JAP_pnr_foreign_events.107.desc
+    picture = GFX_report_event_generic_conference4
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 怎么会闹到这种地步呢？
+        name = JAP_pnr_foreign_events.107.a
+        ai_chance = { factor = 1 }
+        trigger = { tag = JAP }
+        add_political_power = 5
+        effect_tooltip = {
+            FNG = { add_war_support = 0.05 }
+            CHN = { add_war_support = 0.05 }
+        }
+    }
+    option = { # 谁在破坏中国的和平已经很清楚了！
+        name = JAP_pnr_foreign_events.107.b
+        ai_chance = { factor = 1 }
+        trigger = { tag = FNG }
+        add_war_support = 0.05
+    }
+    option = { # 这一切都是日本人做的局！
+        name = JAP_pnr_foreign_events.107.c
+        ai_chance = { factor = 1 }
+        trigger = {
+            NOT = {
+                tag = JAP
+                tag = CHN
+            }
+        }
+        add_war_support = 0.05
+    }
+}
+
+country_event = { # [QIE.GetNameDef]回到谈判桌前
+    id = JAP_pnr_foreign_events.108
+    immediate = {
+        log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.108"
+        add_to_variable = { pnr_railway_negotiation_FNG_suspicion_var = 1 }
+        add_to_variable = { pnr_railway_negotiation_CHN_suspicion_var = 1 }
+    }
+    title = JAP_pnr_foreign_events.108.t
+    desc = JAP_pnr_foreign_events.108.desc
+    picture = GFX_report_event_generic_conference2
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 车票由承办方发行通票，每季度结算平分给双方。
+        name = JAP_pnr_foreign_events.108.a
+        ai_chance = { factor = 1 }
+        custom_effect_tooltip = pnr_zhifeng_railway_negotiation_situation_tt
+        custom_effect_tooltip = tooltip_white_line
+        add_to_variable = {
+            var = pnr_railway_negotiation_sincerity_var
+            value = 1
+            tooltip = pnr_zhifeng_railway_negotiation_sincerity_change_tt
+        }
+        hidden_effect = {
+            set_temp_variable = { pnr_railway_negotiation_sincerity_temp_var = pnr_railway_negotiation_sincerity_var }
+            set_variable = { pnr_railway_negotiation_anti_sincerity_var = 8 }
+            subtract_from_variable = { pnr_railway_negotiation_anti_sincerity_var = pnr_railway_negotiation_sincerity_temp_var }
+            set_temp_variable = { pnr_railway_negotiation_CHN_suspicion_temp_var = pnr_railway_negotiation_CHN_suspicion_var }
+            set_temp_variable = { pnr_railway_negotiation_FNG_suspicion_temp_var = pnr_railway_negotiation_FNG_suspicion_var }
+            if = {
+                limit = {
+                    FNG = { has_country_flag = pnr_is_target_of_negotiation_sincerity_flag }
+                    check_variable = { pnr_railway_negotiation_sincerity_var > pnr_railway_negotiation_FNG_suspicion_temp_var }
+                    check_variable = { pnr_railway_negotiation_anti_sincerity_var > pnr_railway_negotiation_CHN_suspicion_temp_var }
+                }
+                JAP = { country_event = { id = JAP_pnr_foreign_events.109 days = 7 } }
+                FNG = { country_event = { id = JAP_pnr_foreign_events.109 days = 7 } }
+                CHN = { country_event = { id = JAP_pnr_foreign_events.109 days = 7 } }
+            }
+            else_if = {
+                limit = {
+                    FNG = { has_country_flag = pnr_is_target_of_negotiation_sincerity_flag }
+                    NOT = { check_variable = { pnr_railway_negotiation_sincerity_var > pnr_railway_negotiation_FNG_suspicion_temp_var } }
+                    check_variable = { pnr_railway_negotiation_anti_sincerity_var > pnr_railway_negotiation_CHN_suspicion_temp_var }
+                }
+                JAP = { country_event = { id = JAP_pnr_foreign_events.110 days = 7 } }
+                FNG = { country_event = { id = JAP_pnr_foreign_events.110 days = 7 } }
+                CHN = { country_event = { id = JAP_pnr_foreign_events.110 days = 7 } }
+            }
+            else_if = {
+                limit = {
+                    FNG = { has_country_flag = pnr_is_target_of_negotiation_sincerity_flag }
+                    check_variable = { pnr_railway_negotiation_sincerity_var > pnr_railway_negotiation_FNG_suspicion_temp_var }
+                    NOT = { check_variable = { pnr_railway_negotiation_anti_sincerity_var > pnr_railway_negotiation_CHN_suspicion_temp_var } }
+                }
+                JAP = { country_event = { id = JAP_pnr_foreign_events.111 days = 7 } }
+                FNG = { country_event = { id = JAP_pnr_foreign_events.111 days = 7 } }
+                CHN = { country_event = { id = JAP_pnr_foreign_events.111 days = 7 } }
+            }
+            else_if = {
+                limit = {
+                    FNG = { has_country_flag = pnr_is_target_of_negotiation_sincerity_flag }
+                    NOT = { check_variable = { pnr_railway_negotiation_sincerity_var > pnr_railway_negotiation_FNG_suspicion_temp_var } }
+                    NOT = { check_variable = { pnr_railway_negotiation_anti_sincerity_var > pnr_railway_negotiation_CHN_suspicion_temp_var } }
+                }
+                JAP = { country_event = { id = JAP_pnr_foreign_events.112 days = 7 } }
+                FNG = { country_event = { id = JAP_pnr_foreign_events.112 days = 7 } }
+                CHN = { country_event = { id = JAP_pnr_foreign_events.112 days = 7 } }
+            }
+            else_if = {
+                limit = {
+                    NOT = { FNG = { has_country_flag = pnr_is_target_of_negotiation_sincerity_flag } }
+                    check_variable = { pnr_railway_negotiation_sincerity_var > pnr_railway_negotiation_CHN_suspicion_temp_var }
+                    check_variable = { pnr_railway_negotiation_anti_sincerity_var > pnr_railway_negotiation_FNG_suspicion_temp_var }
+                }
+                JAP = { country_event = { id = JAP_pnr_foreign_events.109 days = 7 } }
+                FNG = { country_event = { id = JAP_pnr_foreign_events.109 days = 7 } }
+                CHN = { country_event = { id = JAP_pnr_foreign_events.109 days = 7 } }
+            }
+            else_if = {
+                limit = {
+                    NOT = { FNG = { has_country_flag = pnr_is_target_of_negotiation_sincerity_flag } }
+                    NOT = { check_variable = { pnr_railway_negotiation_sincerity_var > pnr_railway_negotiation_CHN_suspicion_temp_var } }
+                    check_variable = { pnr_railway_negotiation_anti_sincerity_var > pnr_railway_negotiation_FNG_suspicion_temp_var }
+                }
+                JAP = { country_event = { id = JAP_pnr_foreign_events.110 days = 7 } }
+                FNG = { country_event = { id = JAP_pnr_foreign_events.110 days = 7 } }
+                CHN = { country_event = { id = JAP_pnr_foreign_events.110 days = 7 } }
+            }
+            else_if = {
+                limit = {
+                    NOT = { FNG = { has_country_flag = pnr_is_target_of_negotiation_sincerity_flag } }
+                    check_variable = { pnr_railway_negotiation_sincerity_var > pnr_railway_negotiation_CHN_suspicion_temp_var }
+                    NOT = { check_variable = { pnr_railway_negotiation_anti_sincerity_var > pnr_railway_negotiation_FNG_suspicion_temp_var } }
+                }
+                JAP = { country_event = { id = JAP_pnr_foreign_events.111 days = 7 } }
+                FNG = { country_event = { id = JAP_pnr_foreign_events.111 days = 7 } }
+                CHN = { country_event = { id = JAP_pnr_foreign_events.111 days = 7 } }
+            }
+            else = {
+                JAP = { country_event = { id = JAP_pnr_foreign_events.112 days = 7 } }
+                FNG = { country_event = { id = JAP_pnr_foreign_events.112 days = 7 } }
+                CHN = { country_event = { id = JAP_pnr_foreign_events.112 days = 7 } }
+            }
+        }
+    }
+    option = { # 尝试撮合双方就轻工业认定问题出一份工厂认证名单，并把我们的几家也塞进去。
+        name = JAP_pnr_foreign_events.108.b
+        ai_chance = { factor = 1 }
+        custom_effect_tooltip = pnr_zhifeng_railway_negotiation_situation_tt
+        custom_effect_tooltip = tooltip_white_line
+        subtract_from_variable = {
+            var = pnr_railway_negotiation_CHN_suspicion_var
+            value = 2
+            tooltip = pnr_zhifeng_railway_CHN_suspicon_change_tt
+        }
+        hidden_effect = {
+            set_temp_variable = { pnr_railway_negotiation_sincerity_temp_var = pnr_railway_negotiation_sincerity_var }
+            set_variable = { pnr_railway_negotiation_anti_sincerity_var = 8 }
+            subtract_from_variable = { pnr_railway_negotiation_anti_sincerity_var = pnr_railway_negotiation_sincerity_temp_var }
+            set_temp_variable = { pnr_railway_negotiation_CHN_suspicion_temp_var = pnr_railway_negotiation_CHN_suspicion_var }
+            set_temp_variable = { pnr_railway_negotiation_FNG_suspicion_temp_var = pnr_railway_negotiation_FNG_suspicion_var }
+            if = {
+                limit = {
+                    FNG = { has_country_flag = pnr_is_target_of_negotiation_sincerity_flag }
+                    check_variable = { pnr_railway_negotiation_sincerity_var > pnr_railway_negotiation_FNG_suspicion_temp_var }
+                    check_variable = { pnr_railway_negotiation_anti_sincerity_var > pnr_railway_negotiation_CHN_suspicion_temp_var }
+                }
+                JAP = { country_event = { id = JAP_pnr_foreign_events.109 days = 7 } }
+                FNG = { country_event = { id = JAP_pnr_foreign_events.109 days = 7 } }
+                CHN = { country_event = { id = JAP_pnr_foreign_events.109 days = 7 } }
+            }
+            else_if = {
+                limit = {
+                    FNG = { has_country_flag = pnr_is_target_of_negotiation_sincerity_flag }
+                    NOT = { check_variable = { pnr_railway_negotiation_sincerity_var > pnr_railway_negotiation_FNG_suspicion_temp_var } }
+                    check_variable = { pnr_railway_negotiation_anti_sincerity_var > pnr_railway_negotiation_CHN_suspicion_temp_var }
+                }
+                JAP = { country_event = { id = JAP_pnr_foreign_events.110 days = 7 } }
+                FNG = { country_event = { id = JAP_pnr_foreign_events.110 days = 7 } }
+                CHN = { country_event = { id = JAP_pnr_foreign_events.110 days = 7 } }
+            }
+            else_if = {
+                limit = {
+                    FNG = { has_country_flag = pnr_is_target_of_negotiation_sincerity_flag }
+                    check_variable = { pnr_railway_negotiation_sincerity_var > pnr_railway_negotiation_FNG_suspicion_temp_var }
+                    NOT = { check_variable = { pnr_railway_negotiation_anti_sincerity_var > pnr_railway_negotiation_CHN_suspicion_temp_var } }
+                }
+                JAP = { country_event = { id = JAP_pnr_foreign_events.111 days = 7 } }
+                FNG = { country_event = { id = JAP_pnr_foreign_events.111 days = 7 } }
+                CHN = { country_event = { id = JAP_pnr_foreign_events.111 days = 7 } }
+            }
+            else_if = {
+                limit = {
+                    FNG = { has_country_flag = pnr_is_target_of_negotiation_sincerity_flag }
+                    NOT = { check_variable = { pnr_railway_negotiation_sincerity_var > pnr_railway_negotiation_FNG_suspicion_temp_var } }
+                    NOT = { check_variable = { pnr_railway_negotiation_anti_sincerity_var > pnr_railway_negotiation_CHN_suspicion_temp_var } }
+                }
+                JAP = { country_event = { id = JAP_pnr_foreign_events.112 days = 7 } }
+                FNG = { country_event = { id = JAP_pnr_foreign_events.112 days = 7 } }
+                CHN = { country_event = { id = JAP_pnr_foreign_events.112 days = 7 } }
+            }
+            else_if = {
+                limit = {
+                    NOT = { FNG = { has_country_flag = pnr_is_target_of_negotiation_sincerity_flag } }
+                    check_variable = { pnr_railway_negotiation_sincerity_var > pnr_railway_negotiation_CHN_suspicion_temp_var }
+                    check_variable = { pnr_railway_negotiation_anti_sincerity_var > pnr_railway_negotiation_FNG_suspicion_temp_var }
+                }
+                JAP = { country_event = { id = JAP_pnr_foreign_events.109 days = 7 } }
+                FNG = { country_event = { id = JAP_pnr_foreign_events.109 days = 7 } }
+                CHN = { country_event = { id = JAP_pnr_foreign_events.109 days = 7 } }
+            }
+            else_if = {
+                limit = {
+                    NOT = { FNG = { has_country_flag = pnr_is_target_of_negotiation_sincerity_flag } }
+                    NOT = { check_variable = { pnr_railway_negotiation_sincerity_var > pnr_railway_negotiation_CHN_suspicion_temp_var } }
+                    check_variable = { pnr_railway_negotiation_anti_sincerity_var > pnr_railway_negotiation_FNG_suspicion_temp_var }
+                }
+                JAP = { country_event = { id = JAP_pnr_foreign_events.110 days = 7 } }
+                FNG = { country_event = { id = JAP_pnr_foreign_events.110 days = 7 } }
+                CHN = { country_event = { id = JAP_pnr_foreign_events.110 days = 7 } }
+            }
+            else_if = {
+                limit = {
+                    NOT = { FNG = { has_country_flag = pnr_is_target_of_negotiation_sincerity_flag } }
+                    check_variable = { pnr_railway_negotiation_sincerity_var > pnr_railway_negotiation_CHN_suspicion_temp_var }
+                    NOT = { check_variable = { pnr_railway_negotiation_anti_sincerity_var > pnr_railway_negotiation_FNG_suspicion_temp_var } }
+                }
+                JAP = { country_event = { id = JAP_pnr_foreign_events.111 days = 7 } }
+                FNG = { country_event = { id = JAP_pnr_foreign_events.111 days = 7 } }
+                CHN = { country_event = { id = JAP_pnr_foreign_events.111 days = 7 } }
+            }
+            else = {
+                JAP = { country_event = { id = JAP_pnr_foreign_events.112 days = 7 } }
+                FNG = { country_event = { id = JAP_pnr_foreign_events.112 days = 7 } }
+                CHN = { country_event = { id = JAP_pnr_foreign_events.112 days = 7 } }
+            }
+        }
+    }
+    option = { # 试图说服双方接受两段式安保，在经过山海关后重新登车盘查。
+        name = JAP_pnr_foreign_events.108.c
+        ai_chance = { factor = 1 }
+        custom_effect_tooltip = pnr_zhifeng_railway_negotiation_situation_tt
+        custom_effect_tooltip = tooltip_white_line
+        subtract_from_variable = {
+            var = pnr_railway_negotiation_FNG_suspicion_var
+            value = 2
+            tooltip = pnr_zhifeng_railway_FNG_suspicon_change_tt
+        }
+        hidden_effect = {
+            set_temp_variable = { pnr_railway_negotiation_sincerity_temp_var = pnr_railway_negotiation_sincerity_var }
+            set_variable = { pnr_railway_negotiation_anti_sincerity_var = 8 }
+            subtract_from_variable = { pnr_railway_negotiation_anti_sincerity_var = pnr_railway_negotiation_sincerity_temp_var }
+            set_temp_variable = { pnr_railway_negotiation_CHN_suspicion_temp_var = pnr_railway_negotiation_CHN_suspicion_var }
+            set_temp_variable = { pnr_railway_negotiation_FNG_suspicion_temp_var = pnr_railway_negotiation_FNG_suspicion_var }
+            if = {
+                limit = {
+                    FNG = { has_country_flag = pnr_is_target_of_negotiation_sincerity_flag }
+                    check_variable = { pnr_railway_negotiation_sincerity_var > pnr_railway_negotiation_FNG_suspicion_temp_var }
+                    check_variable = { pnr_railway_negotiation_anti_sincerity_var > pnr_railway_negotiation_CHN_suspicion_temp_var }
+                }
+                JAP = { country_event = { id = JAP_pnr_foreign_events.109 days = 7 } }
+                FNG = { country_event = { id = JAP_pnr_foreign_events.109 days = 7 } }
+                CHN = { country_event = { id = JAP_pnr_foreign_events.109 days = 7 } }
+            }
+            else_if = {
+                limit = {
+                    FNG = { has_country_flag = pnr_is_target_of_negotiation_sincerity_flag }
+                    NOT = { check_variable = { pnr_railway_negotiation_sincerity_var > pnr_railway_negotiation_FNG_suspicion_temp_var } }
+                    check_variable = { pnr_railway_negotiation_anti_sincerity_var > pnr_railway_negotiation_CHN_suspicion_temp_var }
+                }
+                JAP = { country_event = { id = JAP_pnr_foreign_events.110 days = 7 } }
+                FNG = { country_event = { id = JAP_pnr_foreign_events.110 days = 7 } }
+                CHN = { country_event = { id = JAP_pnr_foreign_events.110 days = 7 } }
+            }
+            else_if = {
+                limit = {
+                    FNG = { has_country_flag = pnr_is_target_of_negotiation_sincerity_flag }
+                    check_variable = { pnr_railway_negotiation_sincerity_var > pnr_railway_negotiation_FNG_suspicion_temp_var }
+                    NOT = { check_variable = { pnr_railway_negotiation_anti_sincerity_var > pnr_railway_negotiation_CHN_suspicion_temp_var } }
+                }
+                JAP = { country_event = { id = JAP_pnr_foreign_events.111 days = 7 } }
+                FNG = { country_event = { id = JAP_pnr_foreign_events.111 days = 7 } }
+                CHN = { country_event = { id = JAP_pnr_foreign_events.111 days = 7 } }
+            }
+            else_if = {
+                limit = {
+                    FNG = { has_country_flag = pnr_is_target_of_negotiation_sincerity_flag }
+                    NOT = { check_variable = { pnr_railway_negotiation_sincerity_var > pnr_railway_negotiation_FNG_suspicion_temp_var } }
+                    NOT = { check_variable = { pnr_railway_negotiation_anti_sincerity_var > pnr_railway_negotiation_CHN_suspicion_temp_var } }
+                }
+                JAP = { country_event = { id = JAP_pnr_foreign_events.112 days = 7 } }
+                FNG = { country_event = { id = JAP_pnr_foreign_events.112 days = 7 } }
+                CHN = { country_event = { id = JAP_pnr_foreign_events.112 days = 7 } }
+            }
+            else_if = {
+                limit = {
+                    NOT = { FNG = { has_country_flag = pnr_is_target_of_negotiation_sincerity_flag } }
+                    check_variable = { pnr_railway_negotiation_sincerity_var > pnr_railway_negotiation_CHN_suspicion_temp_var }
+                    check_variable = { pnr_railway_negotiation_anti_sincerity_var > pnr_railway_negotiation_FNG_suspicion_temp_var }
+                }
+                JAP = { country_event = { id = JAP_pnr_foreign_events.109 days = 7 } }
+                FNG = { country_event = { id = JAP_pnr_foreign_events.109 days = 7 } }
+                CHN = { country_event = { id = JAP_pnr_foreign_events.109 days = 7 } }
+            }
+            else_if = {
+                limit = {
+                    NOT = { FNG = { has_country_flag = pnr_is_target_of_negotiation_sincerity_flag } }
+                    NOT = { check_variable = { pnr_railway_negotiation_sincerity_var > pnr_railway_negotiation_CHN_suspicion_temp_var } }
+                    check_variable = { pnr_railway_negotiation_anti_sincerity_var > pnr_railway_negotiation_FNG_suspicion_temp_var }
+                }
+                JAP = { country_event = { id = JAP_pnr_foreign_events.110 days = 7 } }
+                FNG = { country_event = { id = JAP_pnr_foreign_events.110 days = 7 } }
+                CHN = { country_event = { id = JAP_pnr_foreign_events.110 days = 7 } }
+            }
+            else_if = {
+                limit = {
+                    NOT = { FNG = { has_country_flag = pnr_is_target_of_negotiation_sincerity_flag } }
+                    check_variable = { pnr_railway_negotiation_sincerity_var > pnr_railway_negotiation_CHN_suspicion_temp_var }
+                    NOT = { check_variable = { pnr_railway_negotiation_anti_sincerity_var > pnr_railway_negotiation_FNG_suspicion_temp_var } }
+                }
+                JAP = { country_event = { id = JAP_pnr_foreign_events.111 days = 7 } }
+                FNG = { country_event = { id = JAP_pnr_foreign_events.111 days = 7 } }
+                CHN = { country_event = { id = JAP_pnr_foreign_events.111 days = 7 } }
+            }
+            else = {
+                JAP = { country_event = { id = JAP_pnr_foreign_events.112 days = 7 } }
+                FNG = { country_event = { id = JAP_pnr_foreign_events.112 days = 7 } }
+                CHN = { country_event = { id = JAP_pnr_foreign_events.112 days = 7 } }
+            }
+        }
+    }
+}
+
+country_event = { # 直奉通车会谈：圆满成功
+    id = JAP_pnr_foreign_events.109
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.109" }
+    title = JAP_pnr_foreign_events.109.t
+    desc = JAP_pnr_foreign_events.109.desc
+    picture = GFX_report_event_FNG_collabaration_with_japan
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 我们距离和平统一又近了一步。
+        name = JAP_pnr_foreign_events.109.a
+        ai_chance = { factor = 1 }
+        trigger = { NOT = { tag = JAP } }
+        if = {
+            limit = { tag = FNG }
+            break_embargo = CHN
+        }
+        else = {
+            break_embargo = FNG
+            break_embargo = JAP
+        }
+        hidden_effect = {
+            country_event = { id = JAP_pnr_foreign_events.113 days = 28 random_days = 5 }
+            FNG = { clr_country_flag = pnr_is_target_of_negotiation_sincerity_flag }
+            CHN = { clr_country_flag = pnr_is_target_of_negotiation_sincerity_flag }
+            clear_variable = pnr_railway_negotiation_sincerity_var
+            clear_variable = pnr_railway_negotiation_anti_sincerity_var
+            clear_variable = pnr_railway_negotiation_FNG_suspicion_var
+            clear_variable = pnr_railway_negotiation_CHN_suspicion_var
+        }
+    }
+    option = { # 我们距离掌控中国又近了一步。
+        name = JAP_pnr_foreign_events.109.b
+        ai_chance = { factor = 1 }
+        trigger = { tag = JAP }
+        custom_effect_tooltip = jap_pnr_chinese_diplomancy_result_var_increase_tt
+        add_to_variable = { jap_pnr_chinese_diplomancy_result_var = 20 }
+        custom_effect_tooltip = tooltip_white_line
+        break_embargo = CHN
+        activate_targeted_decision = { decision = JAP_pnr_chengjie_guannei_yunshu_decision target = CHN }
+        hidden_effect = {
+            country_event = { id = JAP_pnr_foreign_events.113 days = 28 random_days = 5 }
+            FNG = { clr_country_flag = pnr_is_target_of_negotiation_sincerity_flag }
+            CHN = { clr_country_flag = pnr_is_target_of_negotiation_sincerity_flag }
+            clear_variable = pnr_railway_negotiation_sincerity_var
+            clear_variable = pnr_railway_negotiation_anti_sincerity_var
+            clear_variable = pnr_railway_negotiation_FNG_suspicion_var
+            clear_variable = pnr_railway_negotiation_CHN_suspicion_var
+            if = {
+                limit = { has_country_flag = pnr_achievement_zhifeng_railway_negotiation_1_flag }
+                clr_country_flag = pnr_achievement_zhifeng_railway_negotiation_1_flag
+                set_country_flag = pnr_achievement_zhifeng_railway_negotiation_fin_flag
+                add_to_variable = { jap_pnr_chinese_diplomancy_result_var = 10 }
+            }
+        }
+    }
+}
+
+country_event = { # 直奉通车会谈破裂：[FNG.GetNameDef]离席
+    id = JAP_pnr_foreign_events.110
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.110" }
+    title = JAP_pnr_foreign_events.110.t
+    desc = JAP_pnr_foreign_events.110.desc
+    picture = GFX_report_event_FNG_zhang_zoulin
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 难道错的是我们吗？
+        name = JAP_pnr_foreign_events.110.a
+        ai_chance = { factor = 1 }
+        if = {
+            limit = { tag = CHN }
+            add_war_support = 0.05
+        }
+        else = {
+            effect_tooltip = { CHN = { add_war_support = 0.05 } }
+        }
+        if = {
+            limit = { tag = JAP }
+            custom_effect_tooltip = jap_pnr_chinese_diplomancy_result_var_increase_tt
+            add_to_variable = { jap_pnr_chinese_diplomancy_result_var = 15 }
+        }
+        hidden_effect = {
+            FNG = {
+                clr_country_flag = pnr_is_target_of_negotiation_sincerity_flag
+                set_country_flag = FNG_zhi_feng_railway_negotiation_failed_flag
+            }
+            CHN = { clr_country_flag = pnr_is_target_of_negotiation_sincerity_flag }
+            clear_variable = pnr_railway_negotiation_sincerity_var
+            clear_variable = pnr_railway_negotiation_anti_sincerity_var
+            clear_variable = pnr_railway_negotiation_FNG_suspicion_var
+            clear_variable = pnr_railway_negotiation_CHN_suspicion_var
+        }
+    }
+}
+
+country_event = { # 直奉通车会谈破裂：[QIE.GetNameDef]离席
+    id = JAP_pnr_foreign_events.111
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.111" }
+    title = JAP_pnr_foreign_events.111.t
+    desc = JAP_pnr_foreign_events.111.desc
+    picture = GFX_report_event_CHN_china_generic_train_1
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 难道错的是我们吗？
+        name = JAP_pnr_foreign_events.111.a
+        ai_chance = { factor = 1 }
+        if = {
+            limit = { tag = FNG }
+            add_war_support = 0.05
+        }
+        else = {
+            effect_tooltip = { FNG = { add_war_support = 0.05 } }
+        }
+        if = {
+            limit = { tag = JAP }
+            custom_effect_tooltip = jap_pnr_chinese_diplomancy_result_var_increase_tt
+            add_to_variable = { jap_pnr_chinese_diplomancy_result_var = 15 }
+        }
+        hidden_effect = {
+            FNG = { clr_country_flag = pnr_is_target_of_negotiation_sincerity_flag }
+            CHN = { clr_country_flag = pnr_is_target_of_negotiation_sincerity_flag }
+            clear_variable = pnr_railway_negotiation_sincerity_var
+            clear_variable = pnr_railway_negotiation_anti_sincerity_var
+            clear_variable = pnr_railway_negotiation_FNG_suspicion_var
+            clear_variable = pnr_railway_negotiation_CHN_suspicion_var
+        }
+    }
+}
+
+country_event = { # 直奉通车会谈破裂：双方未能达成共识
+    id = JAP_pnr_foreign_events.112
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.112" }
+    title = JAP_pnr_foreign_events.112.t
+    desc = JAP_pnr_foreign_events.112.desc
+    picture = GFX_report_event_JAP_ultimatum
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 我们一开始就不该和军阀“讲道理”。
+        name = JAP_pnr_foreign_events.112.a
+        ai_chance = { factor = 1 }
+        if = {
+            limit = {
+                OR = {
+                    tag = CHN
+                    tag = FNG
+                }
+            }
+            add_war_support = 0.05
+        }
+        else = {
+            effect_tooltip = {
+                FNG = { add_war_support = 0.05 }
+                CHN = { add_war_support = 0.05 }
+            }
+        }
+        if = {
+            limit = { tag = JAP }
+            custom_effect_tooltip = jap_pnr_chinese_diplomancy_result_var_increase_tt
+            add_to_variable = { jap_pnr_chinese_diplomancy_result_var = 5 }
+        }
+        hidden_effect = {
+            FNG = { clr_country_flag = pnr_is_target_of_negotiation_sincerity_flag }
+            CHN = { clr_country_flag = pnr_is_target_of_negotiation_sincerity_flag }
+            clear_variable = pnr_railway_negotiation_sincerity_var
+            clear_variable = pnr_railway_negotiation_anti_sincerity_var
+            clear_variable = pnr_railway_negotiation_FNG_suspicion_var
+            clear_variable = pnr_railway_negotiation_CHN_suspicion_var
+        }
+    }
+}
+
+country_event = { # 铁路爆炸案
+    id = JAP_pnr_foreign_events.113
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.113" }
+    title = JAP_pnr_foreign_events.113.t
+    desc = JAP_pnr_foreign_events.113.desc
+    picture = GFX_report_event_FNG_zhang_zuolin_assasination
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 会是谁干的？
+        name = JAP_pnr_foreign_events.113.a
+        ai_chance = { factor = 1 }
+        add_political_power = -5
     }
 }
 
@@ -10783,7 +11774,7 @@ country_event = { # GEA Alert
 	}
 }
 
-country_event = { # 
+country_event = { # Calculate Cong result
     id = JAP_pnr_hidden.7
 	title = JAP_pnr_hidden.7.t
 	desc = JAP_pnr_hidden.7.d
@@ -10791,133 +11782,17 @@ country_event = { #
 	is_triggered_only = yes
 	hidden = yes
 	option = {
-	}
-}
+        if = {
+            limit = { check_variable = { shibun_alliance_var > 9 } }
+            set_country_flag = foreign_events_45_a
+        }
+        else_if = {
+            limit = { check_variable = { shibun_alliance_var > 8 } }
+            random_list = {
+                9 = { set_country_flag = foreign_events_45_a }
+                1 = { set_country_flag = foreign_events_45_a }
+            }
+        }
 
-country_event = { # check election union
-    id = JAP_pnr_hidden.8
-	title = JAP_pnr_hidden.8.t
-	desc = JAP_pnr_hidden.8.d
-	picture = GFX_report_event_japanese_soldiers
-	is_triggered_only = yes
-	hidden = yes
-	option = {
-		if = {
-            limit = { has_country_flag = jap_pnr_23_agree_flag }
-            JAP_pnr_election_ensure_projected_results = yes
-            add_to_variable = {
-			    var = JAP_pnr_election_party_seats^4
-			    value = JAP_pnr_election_party_seats^2
-			    tooltip = JAP_pnr_election_party_4_tt
-		    }
-            set_temp_variable = { JAP_pnr_election_party_seats_ele_temp_var = JAP_pnr_election_party_seats^2 }
-            multiply_temp_variable = { JAP_pnr_election_party_seats_ele_temp_var = -1 }
-            add_to_variable = {
-			    var = JAP_pnr_election_party_seats^2
-			    value = JAP_pnr_election_party_seats_ele_temp_var
-			    tooltip = JAP_pnr_election_party_2_tt
-		    }
-            JAP_pnr_election_refresh_projected_changes = yes
-        }
-        if = {
-            limit = { has_country_flag = jap_pnr_24_agree_1_flag }
-            JAP_pnr_election_ensure_projected_results = yes
-        add_to_variable = {
-			var = JAP_pnr_election_party_seats^10
-			value = JAP_pnr_election_party_seats^4
-			tooltip = JAP_pnr_election_party_10_tt
-		}
-        set_temp_variable = { JAP_pnr_election_party_seats_ele_temp_var = JAP_pnr_election_party_seats^4 }
-        multiply_temp_variable = { JAP_pnr_election_party_seats_ele_temp_var = -1 }
-        add_to_variable = {
-			var = JAP_pnr_election_party_seats^4
-			value = JAP_pnr_election_party_seats_ele_temp_var
-			tooltip = JAP_pnr_election_party_4_tt
-		}
-        JAP_pnr_election_refresh_projected_changes = yes
-        }
-        if = {
-            limit = { has_country_flag = jap_pnr_24_agree_2_flag }
-            JAP_pnr_election_ensure_projected_results = yes
-        add_to_variable = {
-			var = JAP_pnr_election_party_seats^4
-			value = JAP_pnr_election_party_seats^10
-			tooltip = JAP_pnr_election_party_4_tt
-		}
-        set_temp_variable = { JAP_pnr_election_party_seats_ele_temp_var = JAP_pnr_election_party_seats^10 }
-        multiply_temp_variable = { JAP_pnr_election_party_seats_ele_temp_var = -1 }
-        add_to_variable = {
-			var = JAP_pnr_election_party_seats^10
-			value = JAP_pnr_election_party_seats_ele_temp_var
-			tooltip = JAP_pnr_election_party_10_tt
-		}
-        JAP_pnr_election_refresh_projected_changes = yes
-        }
-        if = {
-            limit = { has_country_flag = jap_pnr_25_agree_1_flag }
-            if = {
-                limit = { check_variable = { JAP_pnr_election_party_seats^8 > JAP_pnr_election_party_seats^6 } }
-                JAP_pnr_election_ensure_projected_results = yes
-                add_to_variable = {
-			        var = JAP_pnr_election_party_seats^8
-			        value = JAP_pnr_election_party_seats^6
-			        tooltip = JAP_pnr_election_party_8_tt
-		        }
-                set_temp_variable = { JAP_pnr_election_party_seats_ele_temp_var = JAP_pnr_election_party_seats^6 }
-                multiply_temp_variable = { JAP_pnr_election_party_seats_ele_temp_var = -1 }
-                add_to_variable = {
-			        var = JAP_pnr_election_party_seats^6
-			        value = JAP_pnr_election_party_seats_ele_temp_var
-			        tooltip = JAP_pnr_election_party_6_tt
-		        }
-                JAP_pnr_election_refresh_projected_changes = yes
-            }
-            else = {
-                JAP_pnr_election_ensure_projected_results = yes
-                add_to_variable = {
-			        var = JAP_pnr_election_party_seats^6
-			        value = JAP_pnr_election_party_seats^8
-			        tooltip = JAP_pnr_election_party_6_tt
-		        }
-                set_temp_variable = { JAP_pnr_election_party_seats_ele_temp_var = JAP_pnr_election_party_seats^8 }
-                multiply_temp_variable = { JAP_pnr_election_party_seats_ele_temp_var = -1 }
-                add_to_variable = {
-			        var = JAP_pnr_election_party_seats^8
-			        value = JAP_pnr_election_party_seats_ele_temp_var
-			        tooltip = JAP_pnr_election_party_8_tt
-		        }
-                JAP_pnr_election_refresh_projected_changes = yes
-            }
-        }
-        if = {
-            limit = { has_country_flag = jap_pnr_25_agree_2_flag }
-            JAP_pnr_election_ensure_projected_results = yes
-            set_temp_variable = { JAP_pnr_election_party_seats_ele_temp_var = JAP_pnr_election_party_seats^8 }
-            add_to_temp_variable = { JAP_pnr_election_party_seats_ele_temp_var = -21 }
-            add_to_variable = {
-			    var = JAP_pnr_election_party_seats^6
-			    value = JAP_pnr_election_party_seats_ele_temp_var
-			    tooltip = JAP_pnr_election_party_6_tt
-		    }
-            multiply_temp_variable = { JAP_pnr_election_party_seats_ele_temp_var = -1 }
-            add_to_variable = {
-			    var = JAP_pnr_election_party_seats^8
-			    value = JAP_pnr_election_party_seats_ele_temp_var
-			    tooltip = JAP_pnr_election_party_8_tt
-		    }
-            JAP_pnr_election_refresh_projected_changes = yes
-            set_party_name = {
-			    ideology = authoritarian_democrat
-			    long_name = JAP_pnr_tohokai_party
-			    name = JAP_pnr_tohokai_party
-		    }
-            hidden_effect = {
-                set_party_name = {
-			        ideology = authoritarian_democrat
-			        long_name = JAP_pnr_tohokai_party_long
-			        name = JAP_pnr_tohokai_party
-		        }
-            }
-        }
 	}
 }

@@ -85,7 +85,26 @@ JAP_i_am_the_true_socialist_none_of_you_are_achievement = {
 				}
 			}
 			JAP = {
-				always = no
+				has_government = national_populist
+				has_country_leader = { character = JAP_pnr_katsumaro_akamatsu ruling_only = yes }
+				CHI = {
+					OR = {
+						exists = no
+						is_subject_of = JAP
+					}
+				}
+				FRA = {
+					OR = {
+						exists = no
+						is_subject_of = JAP
+					}
+				}
+				CHL = {
+					OR = {
+						exists = no
+						is_subject_of = JAP
+					}
+				}
 			}
 		}
 		else_if = {
@@ -176,7 +195,10 @@ JAP_china_is_fucking_huge_achievement = {
 				}
 			}
 			JAP = {
-				always = no
+				has_idea = JAP_pnr_great_asia_war_bloom_decrease_0_idea
+				has_completed_focus = JAP_pnr_unable_to_move_a_single_step
+				has_completed_focus = JAP_pnr_additional_military_budget
+				has_completed_focus = JAP_pnr_rapid_bombardment
 			}
 		}
 		else_if = {
@@ -288,7 +310,7 @@ JAP_the_battle_of_yen_achievement = {
 	}
 }
 
-JAP_crossroads_of_fate_achievement = {
+JAP_beware_of_scams_achievement = {
 	possible = { tag = JAP }
 	happened = {
 		if = {
@@ -319,7 +341,101 @@ JAP_crossroads_of_fate_achievement = {
 	}
 }
 
-JAP_beware_of_scams_achievement = {
+JAP_negotiation_master_is_me_achievement = {
+	possible = { tag = JAP }
+	happened = {
+		if = {
+			limit = {
+				NOT = { has_global_flag = disallow_achievements_flag }
+				OR = {
+					NOT = { has_global_flag = on_startup_completed }
+					is_ai = no
+				}
+			}
+			JAP = {
+				has_country_flag = pnr_achievement_zhifeng_railway_negotiation_fin_flag
+				has_country_flag = pnr_max_benefit_on_tax_achievement_flag
+			}
+		}
+		else_if = {
+			limit = { has_global_flag = disallow_achievements_flag }
+			custom_override_tooltip = {
+				tooltip = achievements_disabled
+				always = no
+			}
+		}
+		else = {
+			custom_override_tooltip = {
+				tooltip = achievements_disabled_observer
+				always = no
+			}
+		}
+	}
+}
+
+JAP_revolutionary_headquarters_achievement = {
+	possible = { tag = JAP }
+	happened = {
+		if = {
+			limit = {
+				NOT = { has_global_flag = disallow_achievements_flag }
+				OR = {
+					NOT = { has_global_flag = on_startup_completed }
+					is_ai = no
+				}
+			}
+			JAP = {
+				is_faction_leader = yes
+				OR = {
+					has_war_with = GEA
+					has_war_with = GER
+					has_war_with = RUS
+				}
+			}
+			ETS = {
+				is_in_faction_with = JAP
+			}
+			TIB = {
+				is_in_faction_with = JAP
+			}
+			SIA = {
+				is_in_faction_with = JAP
+			}
+			VIN = {
+				is_in_faction_with = JAP
+			}
+			PRF = {
+				is_in_faction_with = JAP
+			}
+			OR = {
+				TRK = {
+					is_in_faction_with = JAP
+				}
+				KHI = {
+					is_in_faction_with = JAP
+				}
+				KAZ = {
+					is_in_faction_with = JAP
+				}
+			}
+		}
+		else_if = {
+			limit = { has_global_flag = disallow_achievements_flag }
+			custom_override_tooltip = {
+				tooltip = achievements_disabled
+				always = no
+			}
+		}
+		else = {
+			custom_override_tooltip = {
+				tooltip = achievements_disabled_observer
+				always = no
+			}
+		}
+	}
+}
+
+JAP_the_bottom_of_a_deep_well_achievement = {
 	possible = { tag = JAP }
 	happened = {
 		if = {

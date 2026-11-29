@@ -5041,17 +5041,28 @@ focus_tree = {
 			focus = JAP_pnr_exhaust_pipe_heat_exchange
 		}
 		completion_reward = {
-			add_timed_idea = {
-				idea = PNR_temporary_research_slot
-				days = 365
-			}
-			every_other_country = {
+			if = {
 				limit = {
-					is_in_faction_with = ROOT
+					has_completed_focus = JAP_pnr_all_are_equal_under_the_rising_sun
 				}
 				add_timed_idea = {
 					idea = PNR_temporary_research_slot
+					days = 480
+				}
+			}
+			else = {
+				add_timed_idea = {
+					idea = PNR_temporary_research_slot
 					days = 365
+				}
+				every_other_country = {
+					limit = {
+						is_in_faction_with = ROOT
+					}
+					add_timed_idea = {
+						idea = PNR_temporary_research_slot
+						days = 365
+					}
 				}
 			}
 			add_to_variable = {
@@ -5856,7 +5867,7 @@ focus_tree = {
 			custom_effect_tooltip = tooltip_white_line
 			custom_effect_tooltip = JAP_pnr_war_that_costs_not_a_single_penny_2_tt
 			set_variable = {
-				JAP_pnr_pan_asia_modifier_point_progress_quarterly_multply_var = 0.6
+				JAP_pnr_pan_asia_modifier_point_progress_quarterly_multply_var = 0.16
 			}
 		}
 		relative_position_id = JAP_pnr_asian_solidarity_agreement
@@ -5974,7 +5985,7 @@ focus_tree = {
 				}
 			}
 			set_variable = {
-				JAP_pnr_pan_asia_modifier_point_progress_quarterly_multply_var = 0.6
+				JAP_pnr_pan_asia_modifier_point_progress_quarterly_multply_var = 0.16
 			}
 		}
 		relative_position_id = JAP_pnr_asian_solidarity_agreement

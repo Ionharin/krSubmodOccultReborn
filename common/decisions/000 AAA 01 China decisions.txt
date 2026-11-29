@@ -1409,13 +1409,16 @@
 
 		available = {
 			OR = {
-				date > 1938.7.6
+				date > 1938.10.9
 				AND = {
-					custom_trigger_tooltip = {
-						tooltip = JAP_pnr_jap_influence_greater_than_50
-						check_variable = { FNG.FNG_JAP_influence_variable > 0.39 }
+					OR = {
+						custom_trigger_tooltip = {
+							tooltip = JAP_pnr_jap_influence_greater_than_50
+							check_variable = { FNG.FNG_JAP_influence_variable > 0.39 }
+						}
+						has_country_flag = FNG_zhi_feng_railway_negotiation_failed_flag
 					}
-					date > 1938.1.30
+					date > 1938.7.6
 				}
 			}
 			

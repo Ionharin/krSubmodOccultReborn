@@ -470,6 +470,24 @@ JAP_pnr_kasumigaseki_diplomacy_category = {
 			send_equipment = { target = VIN type = infantry_equipment amount = 1000 }
 		}
 	}
+	JAP_pnr_support_vitam_kmt_decision = {
+		icon = GFX_decision_decision_generic_chinese_officers
+		allowed = { always = no }
+		visible = {
+			NOT = { check_variable = { JAP_pnr_kd_events^1 = 1 } }
+			VIN = { exists = yes }
+			VIN = { has_war = no }
+			VIN = { has_country_flag = JAP_pnr_supported_by_JAP_flag }
+		}
+		fire_only_once = yes
+		ai_will_do = { factor = 50 }
+		priority = 99
+		cost = 50
+		days_remove = 49
+		remove_effect = {
+			VIN = { country_event = { id = indochina_events.29 days = 3 } }
+		}
+	}
 ### Indian Civil War ###
 	JAP_pnr_PRF_support_volunteer_2_decision = {
 		icon = GFX_decision_continent_asia

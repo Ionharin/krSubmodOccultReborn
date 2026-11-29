@@ -1063,6 +1063,7 @@ JAP_pnr_shanghai_strike_category = { #1936.2 ANQ support
 	JAP_pnr_confuciusm_crsis_start = {
 		icon = GFX_decision_eng_trade_unions_demand
 		days_mission_timeout = 28
+		priority = 120
 		fire_only_once = yes
 		selectable_mission = yes
 		is_good = yes
@@ -1087,10 +1088,19 @@ JAP_pnr_shanghai_strike_category = { #1936.2 ANQ support
 		days_mission_timeout = 120
 		fire_only_once = yes
 		priority = 200
-        available = { JAP = { has_war = yes } }
+        available = {
+			custom_trigger_tooltip = {
+				check_variable = { shibun_alliance_var > 10 }
+				tooltip = shibun_alliance_var_fin_tt
+			}
+		}
         allowed = { always = no }
 		timeout_effect = {
-			add_political_power = 10
+			hidden_effect = { country_event = JAP_pnr_hidden.7 }
+		}
+		complete_effect = {
+			country_event = { id = JAP_pnr_foreign_events.45 days = 7 }
+			var:597.owner = { country_event = { id = JAP_pnr_foreign_events.45 days = 7 } }
 		}
 		fixed_random_seed = no
 	}
@@ -1102,7 +1112,6 @@ JAP_pnr_shanghai_strike_category = { #1936.2 ANQ support
 		days_remove = 35
 		available = { has_active_mission = JAP_pnr_save_the_kong_decheng_decision }
 		visible = { has_active_mission = JAP_pnr_save_the_kong_decheng_decision }
-		modifier = { political_power_cost = 0.02 }
 		remove_effect = {
 			custom_effect_tooltip = shibun_alliance_var_increase_tt
 			add_to_variable = { shibun_alliance_var = 1 }
@@ -1234,6 +1243,22 @@ JAP_pnr_shanghai_strike_category = { #1936.2 ANQ support
 			hidden_effect = {  }
 		}
 	}
+	JAP_pnr_jiang_tianjin_jiaoyu_CHN_decision = { #全新的夺取天津决议，在美国崩溃后的组合拳
+		icon = GFX_decision_hand_grab
+		allowed = { always = no }
+		priority = 90
+		visible = { 609 = { is_controlled_by_ROOT_or_ally = yes } }
+		available = {
+			CHN = { NOT = { has_war_with = var:609.owner } }
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			effect_tooltip = { 609 = { transfer_state_to = CHN } }
+			custom_effect_tooltip = jap_pnr_chinese_diplomancy_result_var_increase_tt
+        	add_to_variable = { jap_pnr_chinese_diplomancy_result_var = 15 }
+		}
+	}
 	### 和 CHN（关内合法政府）的谈判与危机 ###
 	JAP_pnr_shougou_zhongwen_baozhi_decision = {
 		icon = GFX_decision_ger_mefo_bills
@@ -1250,7 +1275,47 @@ JAP_pnr_shanghai_strike_category = { #1936.2 ANQ support
 		modifier = { political_power_cost = 0.03 }
 		complete_effect = {
 			custom_effect_tooltip = jap_pnr_chinese_diplomancy_result_var_increase_tt
-        	add_to_variable = { jap_pnr_chinese_diplomancy_result_var = 3 }
+        	add_to_variable = { jap_pnr_chinese_diplomancy_result_var = 5 }
+		}
+	}
+	JAP_pnr_chongqi_1936_guanshui_tanpan_decision = {
+		icon = GFX_decision_government
+		days_mission_timeout = 28
+		priority = 120
+		fire_only_once = yes
+		selectable_mission = yes
+		is_good = yes
+		allowed = { always = no }
+		available = {
+			CHN = { NOT = { has_war_with = JAP } }
+			FNG = { NOT = { has_war_with = JAP } }
+		}
+		ai_will_do = { base = 100 }
+		complete_effect = {
+			CHN = { country_event = { id = JAP_pnr_foreign_events.61 days = 3 } }
+		}
+		timeout_effect = {
+			add_political_power = 30
+		}
+	}
+	JAP_pnr_zhifeng_tongche_tanpan_decision = {
+		icon = GFX_decision_generic_political_address
+		days_mission_timeout = 28
+		priority = 120
+		fire_only_once = yes
+		selectable_mission = yes
+		is_good = yes
+		allowed = { always = no }
+		available = {
+			CHN = { NOT = { has_war_with = JAP } }
+			FNG = { NOT = { has_war_with = JAP } }
+		}
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			country_event = { id = JAP_pnr_foreign_events.101 days = 3 }
+		}
+		timeout_effect = {
+			add_political_power = 30
 		}
 	}
 	JAP_pnr_chengjie_guannei_yunshu_decision = {
@@ -1259,12 +1324,12 @@ JAP_pnr_shanghai_strike_category = { #1936.2 ANQ support
 		priority = 91
 		available = { CHN = { NOT = { has_war_with = JAP } } }
 		cancel_trigger = { CHN = { has_war_with = JAP } }
-		fire_only_once = yes
-		cost = 30
+		cost = 25
 		days_remove = 70
+		days_re_enable = 180
 		complete_effect = {
 			custom_effect_tooltip = jap_pnr_chinese_diplomancy_result_var_increase_tt
-        	add_to_variable = { jap_pnr_chinese_diplomancy_result_var = 6 }
+        	add_to_variable = { jap_pnr_chinese_diplomancy_result_var = 10 }
 		}
 		remove_effect = {
 			CHN = {
@@ -1273,23 +1338,7 @@ JAP_pnr_shanghai_strike_category = { #1936.2 ANQ support
 			}
 		}
 	}
-	JAP_pnr_chongqi_1936_guanshui_tanpan_decision = {
-		icon = GFX_decision_generic_flags
-		allowed = { always = no }
-		visible = {
-			check_variable = { chinese_diplomancy_officer > 0 }
-			CHN = { NOT = { is_ally_with = JAP } }
-			has_completed_focus = JAP_pnr_reassess_mainland_policy
-			LEC = {
-				national_populist > 0.20
-			}
-		}
-		available = {
-			has_global_flag = USA_civil_war_begun_flag
-			CHN = { NOT = { has_war_with = JAP } }
-		}
-		cancel_trigger = { CHN = { has_war_with = JAP } }
-	}
+
 ### After War Split China ###
 	JAP_pnr_split_QIE_decision = { #大中华帝国或者华北国
 		icon = GFX_decision_jap_conquer_china
@@ -5016,23 +5065,6 @@ JAP_pnr_election_category = { #选举内容
 			add_to_variable = { jap_pnr_election_var = 1 }
 			custom_effect_tooltip = pnr_election_force_right_wings_tt
         	add_to_variable = { JAP_pnr_election_party_true_factor^10 = 1 }
-			JAP_pnr_election_ensure_projected_results = yes
-			add_to_variable = {
-				var = JAP_pnr_election_party_seats^10
-				value = 5
-				tooltip = JAP_pnr_election_party_10_tt
-			}
-			add_to_variable = {
-				var = JAP_pnr_election_party_seats^6
-				value = -2
-				tooltip = JAP_pnr_election_party_6_tt
-			}
-			add_to_variable = {
-				var = JAP_pnr_election_party_seats^7
-				value = -3
-				tooltip = JAP_pnr_election_party_7_tt
-			}
-			JAP_pnr_election_refresh_projected_changes = yes
 		}
 		ai_will_do = { factor = 100 }
 	}
@@ -5046,23 +5078,6 @@ JAP_pnr_election_category = { #选举内容
 			add_to_variable = { jap_pnr_election_var = 1 }
 			custom_effect_tooltip = pnr_election_force_left_wings_tt
         	add_to_variable = { JAP_pnr_election_party_true_factor^4 = 1 }
-			JAP_pnr_election_ensure_projected_results = yes
-			add_to_variable = {
-				var = JAP_pnr_election_party_seats^4
-				value = 5
-				tooltip = JAP_pnr_election_party_4_tt
-			}
-			add_to_variable = {
-				var = JAP_pnr_election_party_seats^6
-				value = -2
-				tooltip = JAP_pnr_election_party_6_tt
-			}
-			add_to_variable = {
-				var = JAP_pnr_election_party_seats^7
-				value = -3
-				tooltip = JAP_pnr_election_party_7_tt
-			}
-			JAP_pnr_election_refresh_projected_changes = yes
 		}
 		ai_will_do = { factor = 100 }
 	}
@@ -5076,23 +5091,6 @@ JAP_pnr_election_category = { #选举内容
 			add_to_variable = { jap_pnr_election_var = 1 }
 			custom_effect_tooltip = pnr_election_force_left_wings_tt
         	add_to_variable = { JAP_pnr_election_party_true_factor^7 = 1 }
-			JAP_pnr_election_ensure_projected_results = yes
-			add_to_variable = {
-				var = JAP_pnr_election_party_seats^7
-				value = 5
-				tooltip = JAP_pnr_election_party_7_tt
-			}
-			add_to_variable = {
-				var = JAP_pnr_election_party_seats^6
-				value = -3
-				tooltip = JAP_pnr_election_party_6_tt
-			}
-			add_to_variable = {
-				var = JAP_pnr_election_party_seats^4
-				value = -2
-				tooltip = JAP_pnr_election_party_4_tt
-			}
-			JAP_pnr_election_refresh_projected_changes = yes
 		}
 		ai_will_do = { factor = 100 }
 	}
@@ -5106,23 +5104,6 @@ JAP_pnr_election_category = { #选举内容
 			add_to_variable = { jap_pnr_election_var = 1 }
 			custom_effect_tooltip = pnr_election_force_national_wings_tt
         	add_to_variable = { JAP_pnr_election_party_true_factor^8 = 1 }
-			JAP_pnr_election_ensure_projected_results = yes
-			add_to_variable = {
-				var = JAP_pnr_election_party_seats^8
-				value = 5
-				tooltip = JAP_pnr_election_party_8_tt
-			}
-			add_to_variable = {
-				var = JAP_pnr_election_party_seats^6
-				value = -2
-				tooltip = JAP_pnr_election_party_6_tt
-			}
-			add_to_variable = {
-				var = JAP_pnr_election_party_seats^7
-				value = -3
-				tooltip = JAP_pnr_election_party_7_tt
-			}
-			JAP_pnr_election_refresh_projected_changes = yes
 		}
 		ai_will_do = { factor = 100 }
 	}
@@ -5136,23 +5117,6 @@ JAP_pnr_election_category = { #选举内容
 			add_to_variable = { jap_pnr_election_var = 1 }
 			custom_effect_tooltip = pnr_election_force_anti_wings_tt
         	add_to_variable = { JAP_pnr_election_party_true_factor^6 = 1 }
-			JAP_pnr_election_ensure_projected_results = yes
-			add_to_variable = {
-				var = JAP_pnr_election_party_seats^6
-				value = 5
-				tooltip = JAP_pnr_election_party_6_tt
-			}
-			add_to_variable = {
-				var = JAP_pnr_election_party_seats^7
-				value = -3
-				tooltip = JAP_pnr_election_party_7_tt
-			}
-			add_to_variable = {
-				var = JAP_pnr_election_party_seats^4
-				value = -2
-				tooltip = JAP_pnr_election_party_4_tt
-			}
-			JAP_pnr_election_refresh_projected_changes = yes
 		}
 		ai_will_do = { factor = 100 }
 	}
