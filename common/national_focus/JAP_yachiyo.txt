@@ -827,7 +827,6 @@ focus_tree = {
 		mutually_exclusive = {
 			focus = JAP_pnr_support_fengtian_only
 			focus = JAP_pnr_divide_and_rule
-			focus = JAP_pnr_yellow_race_stands_united
 		}
 		prerequisite = {
 			focus = JAP_pnr_no_hope_of_reconciliation_remains
@@ -851,7 +850,6 @@ focus_tree = {
 		mutually_exclusive = {
 			focus = JAP_pnr_prepare_continental_warfare
 			focus = JAP_pnr_divide_and_rule
-			focus = JAP_pnr_yellow_race_stands_united
 		}
 		prerequisite = {
 			focus = JAP_pnr_special_relationship_between_china_and_japan
@@ -870,7 +868,6 @@ focus_tree = {
 		mutually_exclusive = {
 			focus = JAP_pnr_support_fengtian_only
 			focus = JAP_pnr_prepare_continental_warfare
-			focus = JAP_pnr_yellow_race_stands_united
 		}
 		prerequisite = {
 			focus = JAP_pnr_special_relationship_between_china_and_japan
@@ -945,12 +942,15 @@ focus_tree = {
 	}
 	focus = {
 		id = JAP_pnr_smash_the_legation_city
-		x = -6
-		y = 28
+		x = 6
+		y = -25
 		cost = 3
 		icon = GFX_focus_JAP_pnr_smash_the_legation_city
 		continue_if_invalid = no
 		cancel_if_invalid = yes
+		prerequisite = {
+			focus = JAP_pnr_control_the_mad_dog
+		}
 		completion_reward = {
 			create_wargoal = {
 				type = annex_everything
@@ -990,7 +990,7 @@ focus_tree = {
 				is_in_same_economic_sphere_as_ROOT = no
 			}
 		}
-		relative_position_id = JAP_pnr_kasumigaseki_diplomacy
+		relative_position_id = JAP_pnr_yellow_race_stands_united
 	}
 	focus = {
 		id = JAP_pnr_oil_begins_to_flow
@@ -1044,7 +1044,7 @@ focus_tree = {
 	}
 	focus = {
 		id = JAP_pnr_blockade_of_german_east_asia
-		x = 3
+		x = 2
 		y = 4
 		cost = 4
 		icon = GFX_GEA_Ostasiatische_Heer
@@ -1128,8 +1128,8 @@ focus_tree = {
 	}
 	focus = {
 		id = JAP_pnr_operation_night_sakura
-		x = -8
-		y = 26
+		x = -2
+		y = 2
 		cost = 5
 		icon = GFX_focus_AUS_agriculture
 		continue_if_invalid = no
@@ -1137,7 +1137,7 @@ focus_tree = {
 		prerequisite = {
 			focus = JAP_pnr_reduce_domestic_rations
 		}
-		relative_position_id = JAP_pnr_kasumigaseki_diplomacy
+		relative_position_id = JAP_pnr_pick_up_the_bamboo_spear
 	}
 	focus = {
 		id = JAP_pnr_drink_poison_to_quench_first
@@ -1527,20 +1527,49 @@ focus_tree = {
 			focus = JAP_pnr_one_strike_to_eliminate_imperialism
 			focus = JAP_pnr_resist_the_tyrannical_monarch
 		}
+		completion_reward = {
+			custom_effect_tooltip = JAP_pnr_africa_take_state_wargoals_tt
+			hidden_effect = {
+				every_state = {
+					limit = {
+						is_on_continent = africa
+						NOT = { is_core_of = controller }
+						NOT = { has_variable = can_integrate_@var:controller }
+						controller = {
+							NOT = { tag = ROOT }
+							NOT = { is_in_faction_with = ROOT }
+						}
+					}
+					meta_effect = {
+						text = {
+							ROOT = {
+								create_wargoal = {
+									type = take_state_focus
+									target = [TAG]
+									generator = { [ID] }
+								}
+							}
+						}
+						ID = "[THIS.GetID]"
+						TAG = "[THIS.Controller.GetTag]"
+					}
+				}
+			}
+		}
 		relative_position_id = JAP_pnr_pruning_hooks_into_spears
 	}
 	focus = {
 		id = JAP_pnr_walking_around_the_pillar
-		x = -12
-		y = 5
+		x = -1
+		y = 3
 		cost = 4
 		icon = GFX_goal_JAP_target_hawaii
 		continue_if_invalid = no
 		cancel_if_invalid = yes
 		prerequisite = {
-			focus = JAP_pnr_smash_the_legation_city
+			focus = JAP_pnr_no_more_colonial_rule
 		}
-		relative_position_id = JAP_pnr_pruning_hooks_into_spears
+		relative_position_id = JAP_pnr_yellow_race_stands_united
 	}
 	focus = {
 		id = JAP_pnr_jerusalem_liberation_operation
@@ -2155,8 +2184,8 @@ focus_tree = {
 	}
 	focus = {
 		id = JAP_pnr_treaty_of_wuhan
-		x = -4
-		y = 26
+		x = 2
+		y = 2
 		cost = 4
 		icon = GFX_goal_economic_control
 		continue_if_invalid = no
@@ -2164,7 +2193,7 @@ focus_tree = {
 		prerequisite = {
 			focus = JAP_pnr_work_to_stop_war
 		}
-		relative_position_id = JAP_pnr_kasumigaseki_diplomacy
+		relative_position_id = JAP_pnr_pick_up_the_bamboo_spear
 	}
 	focus = {
 		id = JAP_pnr_overcoming_the_one_with_many
@@ -2194,14 +2223,14 @@ focus_tree = {
 	}
 	focus = {
 		id = JAP_pnr_Tsingdao_consensus
-		x = -2
-		y = 3
+		x = -7
+		y = 29
 		cost = 8
-		icon = GFX_goal_QIE_rat
+		icon = GFX_focus_JAP_pnr_smash_the_legation_city
 		continue_if_invalid = no
 		cancel_if_invalid = yes
 		prerequisite = {
-			focus = JAP_pnr_control_the_mad_dog
+			focus = JAP_pnr_yellow_race_stands_united
 		}
 		available = {
 			has_country_flag = pnr_zhili_clique_crisis_has_gone_flag
@@ -2220,7 +2249,7 @@ focus_tree = {
 			focus = JAP_pnr_no_hope_of_reconciliation_remains
 		}
 		prerequisite = {
-			focus = JAP_pnr_Tsingdao_consensus
+			focus = JAP_pnr_smash_the_legation_city
 		}
 		relative_position_id = JAP_pnr_kasumigaseki_diplomacy
 	}
@@ -2236,7 +2265,7 @@ focus_tree = {
 			focus = JAP_pnr_special_relationship_between_china_and_japan
 		}
 		prerequisite = {
-			focus = JAP_pnr_Tsingdao_consensus
+			focus = JAP_pnr_smash_the_legation_city
 		}
 		completion_reward = {
 			custom_effect_tooltip = pnr_reduce_lost_decade_tt
@@ -2251,7 +2280,7 @@ focus_tree = {
 	focus = {
 		id = JAP_pnr_the_decisive_battle_of_zhili
 		x = -2
-		y = 6
+		y = 7
 		cost = 3
 		icon = GFX_goal_RUS_extinguish_flame
 		continue_if_invalid = no
@@ -2277,15 +2306,14 @@ focus_tree = {
 	}
 	focus = {
 		id = JAP_pnr_sever_the_dragons_head
-		x = 0
-		y = 6
+		x = 2
+		y = 2
 		cost = 4
 		icon = GFX_JAP_continental_warfare
 		continue_if_invalid = no
 		cancel_if_invalid = yes
 		prerequisite = {
-			focus = JAP_pnr_support_fengtian_only
-			focus = JAP_pnr_yellow_race_stands_united
+			focus = JAP_pnr_Tsingdao_consensus
 		}
 		available = {
 			FNG = {
@@ -2296,7 +2324,7 @@ focus_tree = {
 				}
 			}
 		}
-		relative_position_id = JAP_pnr_kasumigaseki_diplomacy
+		relative_position_id = JAP_pnr_yellow_race_stands_united
 	}
 	focus = {
 		id = JAP_pnr_the_light_of_eastern_democracy
@@ -2522,23 +2550,136 @@ focus_tree = {
 		prerequisite = {
 			focus = JAP_pnr_melted_chocolate
 		}
+		# Reactors are locked until the nuclear special project is completed (same as KR GER_nuclear_power)
+		available = {
+			if = {
+				limit = { has_dlc_gtd = yes }
+				is_special_project_completed = sp:sp_commercial_nuclear_reactor
+			}
+			else = {
+				is_special_project_completed = sp:sp_nuclear_reactor
+			}
+		}
 		completion_reward = {
 			add_breakthrough_progress = {
 				specialization = specialization_nuclear
 				value = 0.65
 			}
-			every_core_state = {
-				random_select_amount = 2
-				display_individual_scopes = yes
-				limit = {
-					is_owned_and_controlled_by = ROOT
-					can_construct_building = nuclear_reactor_heavy_water
+			custom_effect_tooltip = tooltip_white_line
+			if = {
+				limit = { has_dlc_gtd = yes }
+				effect_tooltip = {
+					every_core_state = {
+						random_select_amount = 2
+						display_individual_scopes = yes
+						limit = {
+							is_owned_and_controlled_by = ROOT
+							is_valid_state_for_development = yes
+							nuclear_reactor < 1
+							nuclear_reactor_heavy_water < 1
+							commercial_nuclear_reactor < 1
+							free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
+						}
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = commercial_nuclear_reactor
+							level = 1
+							instant_build = yes
+						}
+					}
 				}
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = nuclear_reactor_heavy_water
-					level = 1
-					instant_build = yes
+				hidden_effect = {
+					every_core_state = {
+						random_select_amount = 2
+						display_individual_scopes = yes
+						limit = {
+							is_owned_and_controlled_by = ROOT
+							can_construct_building = commercial_nuclear_reactor
+						}
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = commercial_nuclear_reactor
+							level = 1
+							instant_build = yes
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = { has_country_flag = nuclear_reactor_heavy_water_flag }
+				effect_tooltip = {
+					every_core_state = {
+						random_select_amount = 2
+						display_individual_scopes = yes
+						limit = {
+							is_owned_and_controlled_by = ROOT
+							is_valid_state_for_development = yes
+							nuclear_reactor < 1
+							nuclear_reactor_heavy_water < 1
+							commercial_nuclear_reactor < 1
+							free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
+						}
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = nuclear_reactor_heavy_water
+							level = 1
+							instant_build = yes
+						}
+					}
+				}
+				hidden_effect = {
+					every_core_state = {
+						random_select_amount = 2
+						display_individual_scopes = yes
+						limit = {
+							is_owned_and_controlled_by = ROOT
+							can_construct_building = nuclear_reactor_heavy_water
+						}
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = nuclear_reactor_heavy_water
+							level = 1
+							instant_build = yes
+						}
+					}
+				}
+			}
+			else = {
+				effect_tooltip = {
+					every_core_state = {
+						random_select_amount = 2
+						display_individual_scopes = yes
+						limit = {
+							is_owned_and_controlled_by = ROOT
+							is_valid_state_for_development = yes
+							nuclear_reactor < 1
+							nuclear_reactor_heavy_water < 1
+							commercial_nuclear_reactor < 1
+							free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
+						}
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = nuclear_reactor
+							level = 1
+							instant_build = yes
+						}
+					}
+				}
+				hidden_effect = {
+					every_core_state = {
+						random_select_amount = 2
+						display_individual_scopes = yes
+						limit = {
+							is_owned_and_controlled_by = ROOT
+							can_construct_building = nuclear_reactor
+						}
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = nuclear_reactor
+							level = 1
+							instant_build = yes
+						}
+					}
 				}
 			}
 		}
@@ -2716,6 +2857,10 @@ focus_tree = {
 		cancel_if_invalid = yes
 		prerequisite = {
 			focus = JAP_pnr_swords_into_plowshares
+		}
+		completion_reward = {
+			set_variable = { JAP_pnr_reduce_overcapacity_var = 0 }
+			unlock_decision_tooltip = JAP_pnr_reduce_overcapacity_decision
 		}
 		relative_position_id = JAP_pnr_swords_into_plowshares
 	}
@@ -2939,8 +3084,40 @@ focus_tree = {
 		prerequisite = {
 			focus = JAP_pnr_one_strike_to_eliminate_imperialism
 		}
+		completion_reward = {
+			if = {
+				limit = {
+					country_exists = EGY
+					EGY = { is_faction_leader = yes }
+				}
+				every_country = {
+					limit = {
+						OR = {
+							tag = EGY
+							is_in_faction_with = EGY
+						}
+					}
+					add_political_power = 100
+				}
+			}
+			else = {
+				every_country = {
+					limit = {
+						OR = {
+							tag = TUR
+							is_in_faction_with = TUR
+						}
+					}
+					add_political_power = 100
+				}
+			}
+		}
 		available = {
 			has_completed_focus = JAP_pnr_northern_breakwater
+			OR = {
+				EGY = { is_faction_leader = yes }
+				TUR = { is_faction_leader = yes }
+			}
 		}
 		relative_position_id = JAP_pnr_pruning_hooks_into_spears
 	}
@@ -3276,11 +3453,14 @@ focus_tree = {
 	focus = {
 		id = JAP_pnr_short_term_decisive_battle_doctrine
 		x = 6
-		y = -2
+		y = -3
 		cost = 3
 		icon = GFX_focus_SIA_prepare_for_a_short_war
 		continue_if_invalid = no
 		cancel_if_invalid = yes
+		mutually_exclusive = {
+			focus = JAP_pnr_prepare_for_total_war
+		}
 		prerequisite = {
 			focus = JAP_pnr_prepare_continental_warfare
 		}
@@ -3289,11 +3469,14 @@ focus_tree = {
 	focus = {
 		id = JAP_pnr_prepare_for_total_war
 		x = 8
-		y = -2
+		y = -3
 		cost = 3
 		icon = GFX_focus_SIA_intermediate_war_preparation
 		continue_if_invalid = no
 		cancel_if_invalid = yes
+		mutually_exclusive = {
+			focus = JAP_pnr_short_term_decisive_battle_doctrine
+		}
 		prerequisite = {
 			focus = JAP_pnr_prepare_continental_warfare
 		}
@@ -3560,15 +3743,12 @@ focus_tree = {
 	}
 	focus = {
 		id = JAP_pnr_emergency_wartime_shipbuilding_plan
-		x = 17
-		y = 3
+		x = 3
+		y = 20
 		cost = 4
 		icon = GFX_goal_generic_naval_industry
 		continue_if_invalid = no
 		cancel_if_invalid = yes
-		prerequisite = {
-			focus = JAP_pnr_encourage_the_shipbuilding_industry
-		}
 		completion_reward = {
 			add_one_random_dockyard = yes
 			add_one_random_dockyard = yes
@@ -5917,6 +6097,7 @@ focus_tree = {
 		y = 8
 		cost = 3
 		icon = GFX_goal_JAP_Yokuseiha
+		allow_branch = { has_country_flag = pnr_sei_min_tomei_flag }
 		continue_if_invalid = no
 		cancel_if_invalid = yes
 		prerequisite = {
@@ -5926,8 +6107,8 @@ focus_tree = {
 	}
 	focus = {
 		id = JAP_pnr_work_to_stop_war
-		x = -2
-		y = 9
+		x = 1
+		y = 1
 		cost = 3
 		icon = GFX_goal_constitutional_guarantees
 		continue_if_invalid = no
@@ -5935,7 +6116,7 @@ focus_tree = {
 		prerequisite = {
 			focus = JAP_pnr_pick_up_the_bamboo_spear
 		}
-		relative_position_id = JAP_pnr_unable_to_move_a_single_step
+		relative_position_id = JAP_pnr_pick_up_the_bamboo_spear
 	}
 	focus = {
 		id = JAP_pnr_the_battle_for_global_raw_materials
@@ -6110,14 +6291,14 @@ focus_tree = {
 	}
 	focus = {
 		id = JAP_pnr_food_security_red_line
-		x = 4
-		y = 12
+		x = -2
+		y = 2
 		cost = 0
 		icon = GFX_focus_RAJ_quinine
 		continue_if_invalid = no
 		cancel_if_invalid = yes
 		prerequisite = {
-			focus = JAP_pnr_smash_the_legation_city
+			focus = JAP_pnr_no_more_colonial_rule
 		}
 		completion_reward = {
 			custom_effect_tooltip = {
@@ -6141,7 +6322,7 @@ focus_tree = {
 				}
 			}
 		}
-		relative_position_id = JAP_pnr_pacify_social_associations
+		relative_position_id = JAP_pnr_yellow_race_stands_united
 	}
 	focus = {
 		id = JAP_pnr_economic_isolation
@@ -6251,7 +6432,10 @@ focus_tree = {
 			}
 			else_if = {
 				effect_tooltip = {
-					add_ideas = JAP_pnr_bushido_1
+					swap_ideas = {
+						remove_idea = JAP_pnr_bushido_0
+						add_idea = JAP_pnr_bushido_1
+					}
 				}
 			}
 			enable_JAP_pnr_tech_complex_resilience = yes
@@ -7269,6 +7453,7 @@ focus_tree = {
 				tooltip = JAP_congress_authority_initial_mult_var_change_tt
 			}
 			JAP_congress_update_initial_authority = yes
+			set_variable = { seiyukai_local_revolution_var = 0 }
 		}
 		available = {
 			has_government = social_conservative
@@ -7316,6 +7501,11 @@ focus_tree = {
 				tooltip = JAP_congress_authority_initial_mult_var_change_tt
 			}
 			JAP_congress_update_initial_authority = yes
+		}
+		available = {
+			hidden_trigger = {
+				has_country_flag = pnr_sei_min_tomei_flag
+			}
 		}
 		relative_position_id = JAP_pnr_constitution_still_exists
 	}
@@ -7438,62 +7628,34 @@ focus_tree = {
 	}
 	focus = {
 		id = JAP_pnr_yellow_race_stands_united
-		x = -2
-		y = 5
+		x = -8
+		y = 28
 		cost = 3
-		icon = GFX_goal_China_LKMT
+		icon = GFX_goal_ideology_social_democrat
 		continue_if_invalid = no
 		cancel_if_invalid = yes
-		allow_branch = {
-			has_country_flag = pnr_111
-		}
-		mutually_exclusive = {
-			focus = JAP_pnr_divide_and_rule
-			focus = JAP_pnr_support_fengtian_only
-			focus = JAP_pnr_prepare_continental_warfare
-		}
-		prerequisite = {
-			focus = JAP_pnr_special_relationship_between_china_and_japan
-			focus = JAP_pnr_no_hope_of_reconciliation_remains
-		}
-		available = {
-			OR = {
-				has_government = social_democrat
-				AND = {
-					has_country_flag = pnr_left_fightline_flag
-				}
-			}
-			OR = {
-				CHI = {
-					exists = yes
-				}
-				YUN = {
-					china_is_aligned_with_kmt = yes
-				}
-				GXC = {
-					china_is_aligned_with_kmt = yes
-				}
-			}
+		completion_reward = {
+			add_stability = 0.10
 		}
 		relative_position_id = JAP_pnr_kasumigaseki_diplomacy
 	}
 	focus = {
 		id = JAP_pnr_ignite_the_embers_of_the_xinhai_revolution
-		x = -6
-		y = 30
+		x = 0
+		y = 2
 		cost = 3
 		icon = GFX_goal_chi_sun_legacy
 		continue_if_invalid = no
 		cancel_if_invalid = yes
 		prerequisite = {
-			focus = JAP_pnr_food_security_red_line
+			focus = JAP_pnr_no_more_colonial_rule
 		}
-		relative_position_id = JAP_pnr_kasumigaseki_diplomacy
+		relative_position_id = JAP_pnr_yellow_race_stands_united
 	}
 	focus = {
 		id = JAP_pnr_no_more_colonial_rule
-		x = -2
-		y = 6
+		x = -1
+		y = 1
 		cost = 4
 		icon = GFX_focus_generic_sabotage
 		continue_if_invalid = no
@@ -7501,7 +7663,7 @@ focus_tree = {
 		prerequisite = {
 			focus = JAP_pnr_yellow_race_stands_united
 		}
-		relative_position_id = JAP_pnr_kasumigaseki_diplomacy
+		relative_position_id = JAP_pnr_yellow_race_stands_united
 	}
 	focus = {
 		id = JAP_pnr_great_principle_of_the_unity_of_king_and_buddha
@@ -7904,7 +8066,7 @@ focus_tree = {
 			focus = JAP_pnr_the_voice_of_the_countryside
 		}
 		completion_reward = {
-			add_stability = 0.10
+			add_stability = 0.1
 			custom_effect_tooltip = tooltip_white_line
 			add_to_variable = {
 				var = JAP_congress_authority_initial_mult_var
@@ -7912,12 +8074,6 @@ focus_tree = {
 				tooltip = JAP_congress_authority_initial_mult_var_change_tt
 			}
 			JAP_congress_update_initial_authority = yes
-			hidden_effect = {
-				country_event = {
-					id = JAP_pnr_midgame.7
-					days = 12
-				}
-			}
 		}
 		relative_position_id = JAP_pnr_independent_cabinet_of_the_rikken_seiyukai
 	}
@@ -8163,7 +8319,7 @@ focus_tree = {
 			focus = JAP_pnr_public_opinion_is_the_most_powerful
 		}
 		completion_reward = {
-			add_stability = 0.10
+			add_stability = 0.1
 			add_ideas = JAP_pnr_womens_local_council_rights
 		}
 		relative_position_id = JAP_pnr_independent_cabinet_of_the_rikken_minseito
@@ -9216,7 +9372,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			set_temp_variable = {
-				ideology_change_var = 0.10
+				ideology_change_var = 0.1
 			}
 			change_ruling_party_popularity = yes
 			add_popularity = {
@@ -9449,14 +9605,7 @@ focus_tree = {
 				remove_idea = JAP_pnr_stand_on_the_land_0
 				add_idea = JAP_pnr_stand_on_the_land_1
 			}
-			activate_targeted_decision = {
-				decision = JAP_pnr_tax_power_down_decision
-				target = JAP
-			}
-			activate_targeted_decision = {
-				decision = JAP_pnr_simply_the_judgement_system_decision
-				target = JAP
-			}
+			country_event = JAP_pnr_midgame.19
 		}
 		relative_position_id = JAP_pnr_independent_cabinet_of_the_rikken_seiyukai
 	}
@@ -10299,8 +10448,8 @@ focus_tree = {
 	}
 	focus = {
 		id = JAP_pnr_reduce_domestic_rations
-		x = -4
-		y = 9
+		x = -1
+		y = 1
 		cost = 3
 		icon = GFX_goal_generic_destruction_civil_war
 		continue_if_invalid = no
@@ -10308,7 +10457,7 @@ focus_tree = {
 		prerequisite = {
 			focus = JAP_pnr_pick_up_the_bamboo_spear
 		}
-		relative_position_id = JAP_pnr_unable_to_move_a_single_step
+		relative_position_id = JAP_pnr_pick_up_the_bamboo_spear
 	}
 	focus = {
 		id = JAP_pnr_end_of_the_great_east_asia_war
@@ -14309,7 +14458,9 @@ focus_tree = {
 			focus = JAP_pnr_shaking_hands_with_the_zaibatsu
 		}
 		completion_reward = {
+			add_one_random_civilian_factory = yes
 			custom_effect_tooltip = mio_trait_1_availiable_tt
+
 		}
 		relative_position_id = JAP_pnr_black_monday_arrives_in_the_east
 	}
@@ -14408,7 +14559,6 @@ focus_tree = {
 			focus = JAP_pnr_shaking_hands_with_the_zaibatsu
 		}
 		completion_reward = {
-			add_one_random_civilian_factory = yes
 			JAP_pnr_stand_with_market_idea_update = yes
 		}
 		relative_position_id = JAP_pnr_black_monday_arrives_in_the_east
@@ -16333,7 +16483,10 @@ focus_tree = {
 			}
 			else_if = {
 				effect_tooltip = {
-					add_ideas = JAP_pnr_bushido_1
+					swap_ideas = {
+						remove_idea = JAP_pnr_bushido_1
+						add_idea = JAP_pnr_bushido_2
+					}
 				}
 			}
 			custom_effect_tooltip = pnr_reduce_lost_decade_tt
@@ -18178,14 +18331,14 @@ focus_tree = {
 	}
 	focus = {
 		id = JAP_pnr_promote_the_imbert_gasifier
-		x = 2
-		y = 12
+		x = 1
+		y = 3
 		cost = 0
 		icon = GFX_goal_generic_production2
 		continue_if_invalid = no
 		cancel_if_invalid = yes
 		prerequisite = {
-			focus = JAP_pnr_smash_the_legation_city
+			focus = JAP_pnr_Tsingdao_consensus
 		}
 		completion_reward = {
 			custom_effect_tooltip = {
@@ -18209,7 +18362,7 @@ focus_tree = {
 				}
 			}
 		}
-		relative_position_id = JAP_pnr_pacify_social_associations
+		relative_position_id = JAP_pnr_yellow_race_stands_united
 	}
 	focus = {
 		id = JAP_pnr_exhaust_pipe_heat_exchange

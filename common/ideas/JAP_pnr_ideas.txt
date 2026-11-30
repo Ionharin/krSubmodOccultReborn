@@ -1000,21 +1000,20 @@ ideas = {
 				minimum_training_level = 0.15
 				army_org_factor = 0.05
 				army_strength_factor = 0.05
-				army_attack_factor = 0.04
-				army_defence_factor = 0.04
-				training_time_army_factor = 0.10
+				army_attack_factor = 0.05
+				army_defence_factor = 0.05
+				experience_loss_factor = -0.20
 			}
 		}
 		JAP_pnr_innovators_ultimately_prevail_idea_02 = {
 			picture = jap_pnr_military_publicity_department
 			allowed = { always = no }
 			modifier = {
+				army_strength_factor = 0.05
 				minimum_training_level = 0.15
 				army_org_factor = 0.10
-				army_strength_factor = 0.05
-				army_attack_factor = 0.04
-				army_defence_factor = 0.04
-				experience_loss_factor = -0.20
+				army_strength_factor = 0.10
+				training_time_army_factor = 0.10
 			}
 		}
 		JAP_pnr_innovators_ultimately_prevail_idea_1 = {
@@ -1025,8 +1024,8 @@ ideas = {
 				army_org_factor = 0.10
 				army_strength_factor = 0.05
 				experience_loss_factor = -0.20
-				army_attack_factor = 0.08
-				army_defence_factor = 0.08
+				army_attack_factor = 0.05
+				army_defence_factor = 0.05
 				training_time_army_factor = 0.10
 			}
 		}
@@ -1102,10 +1101,8 @@ ideas = {
 			allowed = { always = no }
 			modifier = {
 				org_loss_at_low_org_factor = -0.10
-				army_attack_factor = 0.02
-				army_defence_factor = 0.02
-				mobilization_speed = 0.10
-				breakthrough_factor = 0.05
+				combat_width_factor = -0.10
+				mobilization_speed = 0.20
 			}
 		}
 		JAP_pnr_tide_of_soldier_02 = {
@@ -1113,9 +1110,9 @@ ideas = {
 			allowed = { always = no }
 			modifier = {
 				org_loss_at_low_org_factor = -0.15
-				army_attack_factor = 0.02
-				army_defence_factor = 0.02
-				mobilization_speed = 0.20
+				army_infantry_attack_factor = 0.05
+				army_infantry_defence_factor = 0.05
+				mobilization_speed = 0.10
 				recon_factor = 0.10
 			}
 		}
@@ -1124,12 +1121,11 @@ ideas = {
 			allowed = { always = no }
 			modifier = {
 				org_loss_at_low_org_factor = -0.15
-				army_attack_factor = 0.05
-				army_defence_factor = 0.05
+				army_infantry_attack_factor = 0.05
+				army_infantry_defence_factor = 0.05
 				mobilization_speed = 0.20
-				org_loss_when_moving = -0.25
+				combat_width_factor = -0.10
 				recon_factor = 0.10
-				breakthrough_factor = 0.05
 			}
 		}
 		JAP_pnr_bushido_0 = {
@@ -1442,7 +1438,7 @@ ideas = {
 		}
 		JAP_pnr_great_asia_war_bloom_decrease_1_idea = {
 			picture = JAP_pnr_bad_economy_1
-			allowed = { always =no }
+			allowed = { always = no }
 			on_remove = { add_timed_idea = { idea = JAP_pnr_great_asia_war_bloom_decrease_0_idea days = 90 } }
 			modifier = {
 				consumer_goods_factor = 0.40
@@ -1453,7 +1449,7 @@ ideas = {
 		}
 		JAP_pnr_great_asia_war_bloom_decrease_0_idea = {
 			picture = JAP_pnr_bad_economy_0
-			allowed = { always =no }
+			allowed = { always = no }
 			modifier = {
 				consumer_goods_factor = 0.50
 				production_speed_arms_factory_factor = 0.1
@@ -1461,6 +1457,10 @@ ideas = {
 				industrial_capacity_dockyard = 0.1
 			}
 		}
+		#JAP_pnr_great_muslism_circle_idea = {
+		#	picture = raj_marginalized_muslim_community_happy
+		#	allowed = { always = no  }
+		#}
 
 		####################################
 		#### IMPERIAL WAY NATIONAL IDEAS ###

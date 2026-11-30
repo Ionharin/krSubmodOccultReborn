@@ -1122,7 +1122,7 @@ JAP_pnr_shanghai_strike_category = { #1936.2 ANQ support
 		icon = GFX_decision_hol_radio_oranje
 		allowed = { always = no }
 		priority = 50
-		cost = 10
+		cost = 5
 		days_remove = 21
 		days_re_enable = 28
 		available = { has_active_mission = JAP_pnr_save_the_kong_decheng_decision }
@@ -1138,7 +1138,7 @@ JAP_pnr_shanghai_strike_category = { #1936.2 ANQ support
 		icon = GFX_decision_radar
 		allowed = { always = no }
 		priority = 50
-		cost = 10
+		cost = 5
 		days_remove = 28
 		available = { has_active_mission = JAP_pnr_save_the_kong_decheng_decision }
 		visible = { has_active_mission = JAP_pnr_save_the_kong_decheng_decision }
@@ -1154,7 +1154,7 @@ JAP_pnr_shanghai_strike_category = { #1936.2 ANQ support
 		icon = GFX_decision_generic_welfare
 		allowed = { always = no }
 		priority = 50
-		cost = 20
+		cost = 10
 		days_remove = 28
 		available = { has_active_mission = JAP_pnr_save_the_kong_decheng_decision }
 		visible = { has_active_mission = JAP_pnr_save_the_kong_decheng_decision }
@@ -2922,6 +2922,32 @@ JAP_pnr_black_monday_development_category = {
 				}
 			}
 		}
+	### After Great War ###
+		JAP_pnr_reduce_overcapacity_decision = {
+			icon = GFX_decision_generic_merge_plant_materiel
+			cost = 0
+			allowed = { always = no }
+			visible = {
+				has_completed_focus = JAP_pnr_reduce_overcapacity
+				check_variable = { JAP_pnr_reduce_overcapacity_var < 4 }
+				NOT = { has_idea = civilian_economy }
+			}
+			available = { 
+				has_completed_focus = JAP_pnr_reduce_overcapacity
+				NOT = { has_idea = civilian_economy }
+			}
+			days_remove = 30
+			complete_effect = {
+				decrease_economic_mobilisation = yes # KR: step the economy law down by one
+			}
+			remove_effect = {
+				add_one_random_civilian_factory = yes
+				add_one_random_civilian_factory = yes
+				add_one_random_civilian_factory = yes
+				add_one_random_civilian_factory = yes
+				add_to_variable = { JAP_pnr_reduce_overcapacity_var = 1 }
+			}
+		}
 }
 
 JAP_pnr_guirendengche_qinglong_zaoqiu_catgory = {
@@ -3333,6 +3359,7 @@ JAP_pnr_guirendengche_qinglong_zaoqiu_catgory = {
 		}
 		fixed_random_seed = no
 	}
+	#### Save Benefit ####
 	FNG_JAP_pnr_cheli_mantie_liyi = {
 		icon = GFX_decision_give_cash
 		cost = 0

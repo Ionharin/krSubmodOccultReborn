@@ -100,8 +100,19 @@
 ### For Party Path Minigame
 	defined_text = { # seiyukai enemy
 		name = loc_seiyukai_enemy_0
-		text = { trigger = { has_country_leader = { character = JAP_pnr_fusanosuke_kuhara ruling_only = yes } } localization_key = JAP_pnr_suzuki_kisaburo }
-		text = { trigger = { has_country_leader = { character = JAP_pnr_suzuki_kisaburo ruling_only = yes } } localization_key = JAP_pnr_fusanosuke_kuhara }
+		text = { trigger = { OR = { has_country_leader = { character = JAP_pnr_fusanosuke_kuhara ruling_only = yes } AND = { has_country_leader = { character = JAP_pnr_nakajima_chikuhei ruling_only = yes } NOT = { has_character = { JAP_pnr_fusanosuke_kuhara } } } } } localization_key = JAP_pnr_suzuki_kisaburo }
+		text = {
+			trigger = {
+				OR = {
+					has_country_leader = { character = JAP_pnr_suzuki_kisaburo ruling_only = yes }
+					AND = {
+						has_country_leader = { character = JAP_pnr_nakajima_chikuhei ruling_only = yes }
+						NOT = { has_character = { JAP_pnr_fusanosuke_kuhara } }
+					}
+				}
+			} 
+			localization_key = JAP_pnr_fusanosuke_kuhara
+		}
 	}
 	defined_text = { # seiyukai event leader
 		name = loc_first_party_election_0

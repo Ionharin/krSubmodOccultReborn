@@ -2367,66 +2367,7 @@ country_event = { # 经济支援？
     option = { # 我们当然接受。
         name = JAP_pnr_kg.101.a
         ai_chance = { factor = 1 }
-        if = {
-            limit = { tag = FNG }
-            JAP = { set_country_flag = JAP_pnr_continental_policy_contact_FNG }
-        }
-        if = {
-            limit = { tag = QIE }
-            JAP = { set_country_flag = JAP_pnr_continental_policy_contact_QIE }
-        }
-        if = {
-            limit = { tag = SHX }
-            JAP = { set_country_flag = JAP_pnr_continental_policy_contact_SHX }
-        }
-        if = {
-            limit = { tag = XSM }
-            JAP = { set_country_flag = JAP_pnr_continental_policy_contact_XSM }
-        }
-        if = {
-            limit = { tag = KUM }
-            JAP = { set_country_flag = JAP_pnr_continental_policy_contact_KUM }
-        }
-        if = {
-            limit = { tag = SIK }
-            JAP = { set_country_flag = JAP_pnr_continental_policy_contact_SIK }
-        }
-        if = {
-            limit = { tag = TIB }
-            JAP = { set_country_flag = JAP_pnr_continental_policy_contact_TIB }
-        }
-        if = {
-            limit = { tag = SZC }
-            JAP = { set_country_flag = JAP_pnr_continental_policy_contact_SZC }
-        }
-        if = {
-            limit = { tag = HNN }
-            JAP = { set_country_flag = JAP_pnr_continental_policy_contact_HNN }
-        }
-        if = {
-            limit = { tag = YUN }
-            JAP = { set_country_flag = JAP_pnr_continental_policy_contact_YUN }
-        }
-        if = {
-            limit = { tag = GXC }
-            JAP = { set_country_flag = JAP_pnr_continental_policy_contact_GXC }
-        }
-        if = {
-            limit = { tag = SHD }
-            JAP = { set_country_flag = JAP_pnr_continental_policy_contact_SHD }
-        }
-        if = {
-            limit = { tag = ANQ }
-            JAP = { set_country_flag = JAP_pnr_continental_policy_contact_ANQ }
-        }
-        if = {
-            limit = { tag = LEP }
-            JAP = { set_country_flag = JAP_pnr_continental_policy_contact_LEP }
-        }
-        if = {
-            limit = { tag = CHI }
-            JAP = { set_country_flag = JAP_pnr_continental_policy_contact_CHI }
-        }
+        set_country_flag = JAP_pnr_continental_policy_contacted_flag
     }
     option = { # [JAP.GetName]一定没安好心。
         name = JAP_pnr_kg.101.b
@@ -4669,7 +4610,7 @@ country_event = { # 政友会穿越风暴
         set_variable = { JAP_pnr_seiyukai_resist_power_var = 0.5 }
         set_variable = { seyukai_allies_betrayed = 0 }
         hidden_effect = {
-            country_event = { id = JAP_pnr_midgame.2 days = 15 }
+            country_event = { id = JAP_pnr_midgame.31 days = 15 }
             country_event = { id = JAP_pnr_midgame.15 days = 8 }    
         }
     }
@@ -4689,6 +4630,7 @@ country_event = { # 中岛知久平表达合作意愿
         ai_chance = { factor = 1 }
         custom_effect_tooltip = available_political_advisor
 		show_ideas_tooltip = JAP_pnr_nakajima_chikuhei_idea
+        add_to_variable = { seyukai_allies_betrayed = 1 }
         hidden_effect = {
             JAP_pnr_nakajima_chikuhei = { set_nationality = JAP }
             country_event = { id = JAP_pnr_midgame.3 days = 21 }
@@ -4707,7 +4649,6 @@ country_event = { # 中岛知久平表达合作意愿
 	        trait = KR_mixed_economy_proponent
 	        slot = political_advisor
         }
-        add_to_variable = { seyukai_allies_betrayed = 1 }
         hidden_effect = {
             country_event = { id = JAP_pnr_midgame.3 days = 21 }
         }
@@ -5020,8 +4961,8 @@ country_event = { # 缓解对抗还是另一场阴谋？
         add_political_power = 25
         add_popularity = { ideology = social_conservative  popularity = 0.02 }
         hidden_effect = {
-            country_event = { id = JAP_pnr_midgame.12 days = 30 random_hours = 6 }
-            country_event = { id = JAP_pnr_midgame.13 days = 16 random_days = 7 }
+            country_event = { id = JAP_pnr_midgame.12 days = 35 random_hours = 6 }
+            country_event = { id = JAP_pnr_midgame.13 days = 12 random_days = 7 }
         }
     }
 }
@@ -5038,13 +4979,15 @@ country_event = { # 情况不妙
     option = { # 好啊，你搞承诺收买，我也搞承诺收买。
         name = JAP_pnr_midgame.12.a
         ai_chance = { factor = 1 }
-        add_political_power = 25
+        add_political_power = 15
+        add_stability = 0.01
         activate_mission = JAP_pnr_fanduipai_zhengzai_xingdong_0_decision
     }
     option = { # 来硬的，但是不要公开来，私下里来。
         name = JAP_pnr_midgame.12.b
         ai_chance = { factor = 1 }
-        add_political_power = 25
+        add_political_power = 15
+        add_popularity = { ideology = social_conservative popularity = 0.01 }
         activate_mission = JAP_pnr_fanduipai_zhengzai_xingdong_0_decision
     }
 }
@@ -5067,8 +5010,9 @@ country_event = { # 修正预算案？
         add_to_variable = { JAP_pnr_seiyukai_resist_power_var = 0.03 }
         clamp_variable = { var = JAP_pnr_seiyukai_support_power_var max = 1 min = 0 }
         clamp_variable = { var = JAP_pnr_seiyukai_resist_power_var max = 1 min = 0 }
+        add_to_variable = { seyukai_allies_betrayed = 1 }
         hidden_effect = {
-            country_event = { id = JAP_pnr_midgame.14 days = 12 }
+            country_event = { id = JAP_pnr_midgame.14 days = 13 }
         }
     }
     option = { # 说这么多，我还以为你是大藏大臣。
@@ -5080,9 +5024,8 @@ country_event = { # 修正预算案？
         add_to_variable = { JAP_pnr_seiyukai_resist_power_var = -0.03 }
         clamp_variable = { var = JAP_pnr_seiyukai_support_power_var max = 1 min = 0 }
         clamp_variable = { var = JAP_pnr_seiyukai_resist_power_var max = 1 min = 0 }
-        add_to_variable = { seyukai_allies_betrayed = 1 }
         hidden_effect = {
-            country_event = { id = JAP_pnr_midgame.14 days = 12 }
+            country_event = { id = JAP_pnr_midgame.14 days = 13 }
         }
     }
 }
@@ -5116,7 +5059,6 @@ country_event = { # 不受欢迎的破坏者
         add_to_variable = { JAP_pnr_seiyukai_resist_power_var = -0.03 }
         clamp_variable = { var = JAP_pnr_seiyukai_support_power_var max = 1 min = 0 }
         clamp_variable = { var = JAP_pnr_seiyukai_resist_power_var max = 1 min = 0 }
-        add_to_variable = { seyukai_allies_betrayed = 1 }
     }
     option = { # 让他说话又不会有什么大问题。
         name = JAP_pnr_midgame.14.c
@@ -5126,6 +5068,7 @@ country_event = { # 不受欢迎的破坏者
         add_to_variable = { JAP_pnr_seiyukai_resist_power_var = 0.03 }
         clamp_variable = { var = JAP_pnr_seiyukai_support_power_var max = 1 min = 0 }
         clamp_variable = { var = JAP_pnr_seiyukai_resist_power_var max = 1 min = 0 }
+        add_to_variable = { seyukai_allies_betrayed = 1 }
     }
 }
 
@@ -5141,14 +5084,27 @@ country_event = { # [loc_seiyukai_enemy_0]抛头露面
     option = { # 或许他是个好人。
         name = JAP_pnr_midgame.15.a
         ai_chance = { factor = 1 }
+        add_popularity = { ideology = social_conservative popularity = 0.02 }
+        custom_effect_tooltip = JAP_pnr_seiyukai_support_power_var_decrease
+        add_to_variable = { JAP_pnr_seiyukai_support_power_var = -0.01 }
+        add_to_variable = { JAP_pnr_seiyukai_resist_power_var = 0.01 }
+        clamp_variable = { var = JAP_pnr_seiyukai_support_power_var max = 1 min = 0 }
+        clamp_variable = { var = JAP_pnr_seiyukai_resist_power_var max = 1 min = 0 }
     }
 }
 
-country_event = { # [loc_seyukai_enemy_0]投下爆弹
+country_event = { # [loc_seiyukai_enemy_0]投下爆弹
     id = JAP_pnr_midgame.16
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.16" }
     title = JAP_pnr_midgame.16.t
-    desc = JAP_pnr_midgame.16.desc
+    desc = {
+        trigger = { NOT = { has_country_leader = { character = JAP_pnr_suzuki_kisaburo ruling_only = yes } } }
+        text = JAP_pnr_midgame.16a.desc
+    }
+    desc = {
+        trigger = { has_country_leader = { character = JAP_pnr_suzuki_kisaburo ruling_only = yes } }
+        text = JAP_pnr_midgame.16b.desc
+    }
     picture = GFX_report_event_pnr_JAP_rikken_seiyukai_1
     is_triggered_only = yes
     hidden = no
@@ -5157,8 +5113,8 @@ country_event = { # [loc_seyukai_enemy_0]投下爆弹
         name = JAP_pnr_midgame.16.a
         ai_chance = { factor = 1 }
         custom_effect_tooltip = JAP_pnr_seiyukai_support_power_var_decrease
-        add_to_variable = { JAP_pnr_seiyukai_support_power_var = -0.04 }
-        add_to_variable = { JAP_pnr_seiyukai_resist_power_var = 0.04 }
+        add_to_variable = { JAP_pnr_seiyukai_support_power_var = -0.06 }
+        add_to_variable = { JAP_pnr_seiyukai_resist_power_var = 0.06 }
         clamp_variable = { var = JAP_pnr_seiyukai_support_power_var max = 1 min = 0 }
         clamp_variable = { var = JAP_pnr_seiyukai_resist_power_var max = 1 min = 0 }
         country_event = { id = JAP_pnr_midgame.20 days = 8 }
@@ -5167,7 +5123,12 @@ country_event = { # [loc_seyukai_enemy_0]投下爆弹
         name = JAP_pnr_midgame.16.b
         ai_chance = { factor = 1 }
         add_political_power = -15
-        add_popularity = { ideology = social_conservative popularity = -0.05 }
+        add_popularity = { ideology = social_conservative popularity = -0.03 }
+        custom_effect_tooltip = JAP_pnr_seiyukai_support_power_var_decrease
+        add_to_variable = { JAP_pnr_seiyukai_support_power_var = -0.06 }
+        add_to_variable = { JAP_pnr_seiyukai_resist_power_var = 0.06 }
+        clamp_variable = { var = JAP_pnr_seiyukai_support_power_var max = 1 min = 0 }
+        clamp_variable = { var = JAP_pnr_seiyukai_resist_power_var max = 1 min = 0 }
         country_event = { id = JAP_pnr_midgame.21 days = 8 }
     }
 }
@@ -5208,11 +5169,11 @@ country_event = { # 是背叛吗？
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.18" }
     title = JAP_pnr_midgame.18.t
     desc = {
-        trigger = { has_government = social_conservative has_country_leader = { character = JAP_pnr_suzuki_kisaburo ruling_only = yes } }
+        trigger = { has_country_leader = { character = JAP_pnr_suzuki_kisaburo ruling_only = yes } }
         text = JAP_pnr_midgame.18a.desc
     }
     desc = {
-        trigger = { NOT = { has_government = social_conservative has_country_leader = { character = JAP_pnr_suzuki_kisaburo ruling_only = yes } } }
+        trigger = { NOT = { has_country_leader = { character = JAP_pnr_suzuki_kisaburo ruling_only = yes } } }
         text = JAP_pnr_midgame.18b.desc
     }
     picture = GFX_report_event_pnr_JAP_generic_party_meeting
@@ -5228,16 +5189,16 @@ country_event = { # 是背叛吗？
         add_to_variable = { JAP_pnr_seiyukai_resist_power_var = -0.02 }
         clamp_variable = { var = JAP_pnr_seiyukai_support_power_var max = 1 min = 0 }
         clamp_variable = { var = JAP_pnr_seiyukai_resist_power_var max = 1 min = 0 }
-        add_to_variable = { seyukai_allies_betrayed = 1 }
     }
     option = { # 明令他和国政一新会保持距离。
         name = JAP_pnr_midgame.18.b
         ai_chance = { factor = 1 }
         custom_effect_tooltip = JAP_pnr_seiyukai_support_power_var_decrease
-        add_to_variable = { JAP_pnr_seiyukai_support_power_var = -0.03 }
-        add_to_variable = { JAP_pnr_seiyukai_resist_power_var = 0.03 }
+        add_to_variable = { JAP_pnr_seiyukai_support_power_var = -0.02 }
+        add_to_variable = { JAP_pnr_seiyukai_resist_power_var = 0.02 }
         clamp_variable = { var = JAP_pnr_seiyukai_support_power_var max = 1 min = 0 }
         clamp_variable = { var = JAP_pnr_seiyukai_resist_power_var max = 1 min = 0 }
+        add_to_variable = { seyukai_allies_betrayed = 1 }
     }
 }
 
@@ -5253,10 +5214,29 @@ country_event = { # 重谈《两税委让法案》
     option = { # 现在可不是1929年——强行通过！
         name = JAP_pnr_midgame.19.a
         ai_chance = { factor = 1 }
+        add_political_power = 10
+        activate_targeted_decision = {
+			decision = JAP_pnr_simply_the_judgement_system_decision
+			target = JAP
+		}
+        activate_targeted_decision = {
+			decision = JAP_pnr_tax_power_down_decision
+			target = JAP
+		}
     }
     option = { # 那我们让步，只下放地租给地方。
         name = JAP_pnr_midgame.19.b
         ai_chance = { factor = 1 }
+        add_to_variable = {
+			var = JAP_congress_authority_initial_mult_var
+			value = 0.05
+			tooltip = JAP_congress_authority_initial_mult_var_change_tt
+		}
+        JAP_congress_update_initial_authority = yes
+        activate_targeted_decision = {
+			decision = JAP_pnr_tax_power_down_decision
+			target = JAP
+		}
     }
 }
 
@@ -5272,12 +5252,12 @@ country_event = { # 党内调解
     option = { # 团结大过一切，接受条件。
         name = JAP_pnr_midgame.20.a
         ai_chance = { factor = 1 }
-        country_event = { id = JAP_pnr_midgame.23 days = 5 }
+        country_event = { id = JAP_pnr_midgame.23 days = 9 }
     }
     option = { # 得寸进尺的小人们，你们现在全部被开除了！
         name = JAP_pnr_midgame.20.b
         ai_chance = { factor = 1 }
-        country_event = { id = JAP_pnr_midgame.21 days = 3 }
+        country_event = { id = JAP_pnr_midgame.21 days = 7 }
     }
 }
 
@@ -5309,7 +5289,8 @@ country_event = { # [loc_seiyukai_enemy_0]呼吁[JAP.GetLeader]辞职
     option = { # 这是谁家的狗在叫？
         name = JAP_pnr_midgame.22.a
         ai_chance = { factor = 1 }
-        country_event = { id = JAP_pnr_midgame.25 days = 30 }
+        trigger = { check_variable = { JAP_pnr_seiyukai_support_power_var > 0.49 } }
+        country_event = { id = JAP_pnr_midgame.27 days = 18 }
     }
     option = { # 要死一起死，你们干了什么我又不是不知道。
         name = JAP_pnr_midgame.22.b
@@ -5319,6 +5300,8 @@ country_event = { # [loc_seiyukai_enemy_0]呼吁[JAP.GetLeader]辞职
     option = { # 没救了，我还是辞职吧。
         name = JAP_pnr_midgame.22.c
         ai_chance = { factor = 1 }
+        trigger = { check_variable = { JAP_pnr_seiyukai_support_power_var < 0.50 } }
+        country_event = { id = JAP_pnr_midgame.30 days = 14 }
     }
 }
 
@@ -5334,7 +5317,12 @@ country_event = { # 派系内的疏远
     option = { # 唉……理所应当。
         name = JAP_pnr_midgame.23.a
         ai_chance = { factor = 1 }
-        country_event = { id = JAP_pnr_midgame.25 }
+        country_event = { id = JAP_pnr_midgame.25 days = 14 }
+        custom_effect_tooltip = JAP_pnr_seiyukai_support_power_var_decrease
+        add_to_variable = { JAP_pnr_seiyukai_support_power_var = -0.20 }
+        add_to_variable = { JAP_pnr_seiyukai_resist_power_var = 0.20 }
+        clamp_variable = { var = JAP_pnr_seiyukai_support_power_var max = 1 min = 0 }
+        clamp_variable = { var = JAP_pnr_seiyukai_resist_power_var max = 1 min = 0 }
     }
 }
 
@@ -5342,7 +5330,14 @@ country_event = { # [JAP.GetLeader]反击[loc_seiyukai_enemy_0]
     id = JAP_pnr_midgame.24
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.24" }
     title = JAP_pnr_midgame.24.t
-    desc = JAP_pnr_midgame.24.desc
+    desc = {
+        trigger = { has_country_leader = { character = JAP_pnr_suzuki_kisaburo  ruling_only = yes } }
+        text = JAP_pnr_midgame.24a.desc
+    }
+    desc = {
+        trigger = { NOT = { has_country_leader = { character = JAP_pnr_suzuki_kisaburo  ruling_only = yes } } }
+        text = JAP_pnr_midgame.24b.desc
+    }
     picture = GFX_report_event_JAP_politician
     is_triggered_only = yes
     hidden = no
@@ -5350,6 +5345,8 @@ country_event = { # [JAP.GetLeader]反击[loc_seiyukai_enemy_0]
     option = { # 我们一块去地狱吧，[loc_seiyukai_enemy_0]……
         name = JAP_pnr_midgame.24.a
         ai_chance = { factor = 1 }
+        custom_effect_tooltip = JAP_pnr_midgame.30.b_tt
+        country_event = { id = JAP_pnr_midgame.27 days = 11 }
     }
 }
 
@@ -5365,14 +5362,29 @@ country_event = { # [loc_seiyukai_enemy_0]发动政变
     option = { # 派系内的强硬成员给予了[JAP.GetLeader]信心。
         name = JAP_pnr_midgame.25.a
         ai_chance = { factor = 1 }
+        custom_effect_tooltip = JAP_pnr_seiyukai_support_power_var_increase
+        add_to_variable = { JAP_pnr_seiyukai_support_power_var = 0.03 }
+        add_to_variable = { JAP_pnr_seiyukai_resist_power_var = 0.03 }
+        clamp_variable = { var = JAP_pnr_seiyukai_support_power_var max = 1 min = 0 }
+        clamp_variable = { var = JAP_pnr_seiyukai_resist_power_var max = 1 min = 0 }
+        hidden_effect = {
+            country_event = { id = JAP_pnr_midgame.27 days = 14 }
+        }
     }
     option = { # [JAP.GetLeader]挥手告别并推荐[loc_seiyukai_enemy_0]接任。
         name = JAP_pnr_midgame.25.b
         ai_chance = { factor = 1 }
+        hidden_effect = {
+            country_event = { id = JAP_pnr_midgame.30 days = 14 }
+        }
     }
     option = { # [JAP.GetLeader]挥手告别。
         name = JAP_pnr_midgame.25.c
         ai_chance = { factor = 1 }
+        set_country_flag = JAP_pnr_seiyukai_last_gift_flag
+        hidden_effect = {
+            country_event = { id = JAP_pnr_midgame.30 days = 14 }
+        }
     }
 }
 
@@ -5388,6 +5400,15 @@ country_event = { # 壮士团体袭击[JAP.GetRulingParty]总部
     option = { # 哇哦，闹挺大。
         name = JAP_pnr_midgame.26.a
         ai_chance = { factor = 1 }
+        add_popularity = { ideology = social_conservative popularity = -0.01 }
+        if = {
+            limit = { NOT = { has_country_leader = { character = JAP_pnr_suzuki_kisaburo ruling_only = yes } } }
+            custom_effect_tooltip = JAP_pnr_seiyukai_support_power_var_increase
+            add_to_variable = { JAP_pnr_seiyukai_support_power_var = 0.02 }
+            add_to_variable = { JAP_pnr_seiyukai_resist_power_var = -0.02 }
+            clamp_variable = { var = JAP_pnr_seiyukai_support_power_var max = 1 min = 0 }
+            clamp_variable = { var = JAP_pnr_seiyukai_resist_power_var max = 1 min = 0 }
+        }
     }
 }
 
@@ -5403,11 +5424,13 @@ country_event = { # [JAP.GetRulingParty]紧急党内会议
     option = { # 事情到这地步已经没救了……
         name = JAP_pnr_midgame.27.a
         ai_chance = { factor = 1 }
+        trigger = { check_variable = { JAP_pnr_seiyukai_support_power_var < 0.50 } }
+        country_event = { id = JAP_pnr_midgame.30 days = 6 }
     }
     option = { # 我不想做这事——但这些家伙逼我的。
         name = JAP_pnr_midgame.27.b
         ai_chance = { factor = 1 }
-        country_event = { id = JAP_pnr_midgame.28 }
+        country_event = { id = JAP_pnr_midgame.28 days = 7 }
     }
 }
 
@@ -5423,10 +5446,39 @@ country_event = { # $JAP_pnr_midgame.27.t$
     option = { # [JAP.GetLeader]才是合法总裁！
         name = JAP_pnr_midgame.28.a
         ai_chance = { factor = 1 }
+        if = {
+            limit = { check_variable = { JAP_pnr_seiyukai_support_power_var > JAP_pnr_seiyukai_resist_power_var } }
+            country_event = { id = JAP_pnr_midgame.32 days = 40 }
+        }
+        else = {
+            country_event = { id = JAP_pnr_midgame.30 days = 40 }
+        }
+        hidden_effect = {
+            if = {
+                limit = { has_country_leader = { character = JAP_pnr_suzuki_kisaburo ruling_only = yes } }
+                country_event = { id = JAP_pnr_midgame.29 days = 8 }
+                country_event = { id = JAP_pnr_midgame.26 days = 25 }
+            }
+            else = {
+                country_event = { id = JAP_pnr_midgame.26 days = 8 }
+                country_event = { id = JAP_pnr_midgame.29 days = 25 }
+            }
+        }
     }
     option = { # 不过是回到1927年的[JAP.GetRulingParty]。
         name = JAP_pnr_midgame.28.b
         ai_chance = { factor = 1 }
+        hidden_effect = {
+            if = {
+                limit = { has_country_leader = { character = JAP_pnr_suzuki_kisaburo ruling_only = yes } }
+                country_event = { id = JAP_pnr_midgame.29 days = 8 }
+                country_event = { id = JAP_pnr_midgame.26 days = 25 }
+            }
+            else = {
+                country_event = { id = JAP_pnr_midgame.26 days = 8 }
+                country_event = { id = JAP_pnr_midgame.29 days = 25 }
+            }
+        }
     }
 }
 
@@ -5442,6 +5494,15 @@ country_event = { # 院外团出动
     option = { # 他什么也做不到。
         name = JAP_pnr_midgame.29.a
         ai_chance = { factor = 1 }
+        add_popularity = { ideology = social_conservative popularity = -0.01 }
+        if = {
+            limit = { has_country_leader = { character = JAP_pnr_suzuki_kisaburo ruling_only = yes } }
+            custom_effect_tooltip = JAP_pnr_seiyukai_support_power_var_increase
+            add_to_variable = { JAP_pnr_seiyukai_support_power_var = 0.02 }
+            add_to_variable = { JAP_pnr_seiyukai_resist_power_var = -0.02 }
+            clamp_variable = { var = JAP_pnr_seiyukai_support_power_var max = 1 min = 0 }
+            clamp_variable = { var = JAP_pnr_seiyukai_resist_power_var max = 1 min = 0 }
+        }
     }
 }
 
@@ -5457,10 +5518,19 @@ country_event = { # [JAP.GetLeader]宣布辞去总裁职务
     option = { # [JAP.GetLeader]出局。
         name = JAP_pnr_midgame.30.a
         ai_chance = { factor = 1 }
+        trigger = { NOT = { has_country_flag = JAP_pnr_seiyukai_last_gift_flag } }
+        hidden_effect = {
+            country_event = { id = JAP_pnr_midgame.37 days = 11 }
+        }
     }
     option = { # [loc_seiyukai_enemy_0]，请坐到——椅子呢？
         name = JAP_pnr_midgame.30.b
         ai_chance = { factor = 1 }
+        trigger = { has_country_flag = JAP_pnr_seiyukai_last_gift_flag }
+        custom_effect_tooltip = JAP_pnr_midgame.30.b_tt
+        hidden_effect = {
+            country_event = { id = JAP_pnr_midgame.33 days = 8 }
+        }
     }
 }
 
@@ -5476,10 +5546,29 @@ country_event = { # 内阁中的椅子
     option = { # 面子已经给够了。
         name = JAP_pnr_midgame.31.a
         ai_chance = { factor = 1 }
+        custom_effect_tooltip = JAP_pnr_seiyukai_support_power_var_decrease
+        add_to_variable = { JAP_pnr_seiyukai_support_power_var = -0.02 }
+        add_to_variable = { JAP_pnr_seiyukai_resist_power_var = 0.02 }
+        clamp_variable = { var = JAP_pnr_seiyukai_support_power_var max = 1 min = 0 }
+        clamp_variable = { var = JAP_pnr_seiyukai_resist_power_var max = 1 min = 0 }
+        hidden_effect = {
+            country_event = { id = JAP_pnr_midgame.2 days = 8 }
+            country_event = { id = JAP_pnr_midgame.7 days = 27 }
+        }
     }
     option = { # 稍微漏一点实权位置安抚他们……
         name = JAP_pnr_midgame.31.b
         ai_chance = { factor = 1 }
+        add_popularity = { ideology = social_conservative popularity = 0.03 }
+        custom_effect_tooltip = JAP_pnr_seiyukai_support_power_var_decrease
+        add_to_variable = { JAP_pnr_seiyukai_support_power_var = -0.04 }
+        add_to_variable = { JAP_pnr_seiyukai_resist_power_var = 0.04 }
+        clamp_variable = { var = JAP_pnr_seiyukai_support_power_var max = 1 min = 0 }
+        clamp_variable = { var = JAP_pnr_seiyukai_resist_power_var max = 1 min = 0 }
+        hidden_effect = {
+            country_event = { id = JAP_pnr_midgame.2 days = 8 }
+            country_event = { id = JAP_pnr_midgame.7 days = 27 }
+        }
     }
 }
 
@@ -5495,6 +5584,12 @@ country_event = { # [JAP.GetLeader]维持住了政府的存续
     option = { # 只是一个小小的水花罢了。
         name = JAP_pnr_midgame.32.a
         ai_chance = { factor = 1 }
+        add_to_variable = {
+			var = JAP_congress_authority_initial_mult_var
+			value = 0.20
+			tooltip = JAP_congress_authority_initial_mult_var_change_tt
+		}
+		JAP_congress_update_initial_authority = yes
     }
 }
 
@@ -5510,6 +5605,7 @@ country_event = { # 临终赠礼
     option = { # 公选显然符合流程。
         name = JAP_pnr_midgame.33.a
         ai_chance = { factor = 1 }
+        hidden_effect = { country_event = { id = JAP_pnr_midgame.34 days = 12 } }
     }
 }
 
@@ -5525,10 +5621,32 @@ country_event = { # 国政一新会致命一击
     option = { # 公选还是取消吧，完全是分裂党内大家庭。
         name = JAP_pnr_midgame.34.a
         ai_chance = { factor = 1 }
+        set_temp_variable = { seyukai_allies_betrayed_temp_var = seyukai_allies_betrayed }
+        add_to_variable = { seyukai_allies_betrayed_temp_var = 1.5 }
+        multiply_temp_variable = { seyukai_allies_betrayed_temp_var = 0.1 }
+        set_temp_variable = { JAP_pnr_seiyukai_resist_power_temp_var = JAP_pnr_seiyukai_resist_power_var }
+        if = {
+            limit = { check_variable = { seyukai_allies_betrayed_temp_var < JAP_pnr_seiyukai_resist_power_temp_var } }
+            country_event = { id = JAP_pnr_midgame.35 days = 11 }
+        }
+        else = {
+            country_event = { id = JAP_pnr_midgame.36 days = 11 }
+        }
     }
     option = { # 事已至此要党内团结，不要另推别的候选人嘛。
         name = JAP_pnr_midgame.34.b
         ai_chance = { factor = 1 }
+        set_temp_variable = { seyukai_allies_betrayed_temp_var = seyukai_allies_betrayed }
+        add_to_variable = { seyukai_allies_betrayed_temp_var = 3.5 }
+        multiply_temp_variable = { seyukai_allies_betrayed_temp_var = 0.1 }
+        set_temp_variable = { JAP_pnr_seiyukai_resist_power_temp_var = JAP_pnr_seiyukai_resist_power_var }
+        if = {
+            limit = { check_variable = { seyukai_allies_betrayed_temp_var < JAP_pnr_seiyukai_resist_power_temp_var } }
+            country_event = { id = JAP_pnr_midgame.35 days = 11 }
+        }
+        else = {
+            country_event = { id = JAP_pnr_midgame.36 days = 11 }
+        }
     }
 }
 
@@ -5544,6 +5662,21 @@ country_event = { # [loc_seiyukai_enemy_0]握住奖杯
     option = { # 权力终于到了合适的人手中。
         name = JAP_pnr_midgame.35.a
         ai_chance = { factor = 1 }
+        if = {
+            limit = { has_country_leader = { character = JAP_pnr_suzuki_kisaburo ruling_only = yes } }
+            JAP_pnr_fusanosuke_kuhara = { promote_character = social_conservative_subtype }
+            hidden_effect = { retire_character = JAP_pnr_suzuki_kisaburo }
+        }
+        else = {
+            JAP_pnr_suzuki_kisaburo = { promote_character = social_conservative_subtype }
+            hidden_effect = { retire_character = JAP_pnr_fusanosuke_kuhara }
+        }
+        add_to_variable = {
+			var = JAP_congress_authority_initial_mult_var
+			value = 0.10
+			tooltip = JAP_congress_authority_initial_mult_var_change_tt
+		}
+		JAP_congress_update_initial_authority = yes
     }
 }
 
@@ -5566,6 +5699,12 @@ country_event = { # 中岛知久平一骑绝尘
             }
         }
         JAP_pnr_nakajima_chikuhei = { promote_character = social_conservative_subtype }
+        add_to_variable = {
+			var = JAP_congress_authority_initial_mult_var
+			value = 0.20
+			tooltip = JAP_congress_authority_initial_mult_var_change_tt
+		}
+		JAP_congress_update_initial_authority = yes
     }
 }
 
@@ -5581,6 +5720,21 @@ country_event = { # [loc_seiyukai_enemy_0]握紧权力
     option = { # 怪奇的结局。
         name = JAP_pnr_midgame.37.a
         ai_chance = { factor = 1 }
+        if = {
+            limit = { has_country_leader = { character = JAP_pnr_suzuki_kisaburo ruling_only = yes } }
+            JAP_pnr_fusanosuke_kuhara = { promote_character = social_conservative_subtype }
+            hidden_effect = { retire_character = JAP_pnr_suzuki_kisaburo }
+        }
+        else = {
+            JAP_pnr_suzuki_kisaburo = { promote_character = social_conservative_subtype }
+            hidden_effect = { retire_character = JAP_pnr_fusanosuke_kuhara }
+        }
+        add_to_variable = {
+			var = JAP_congress_authority_initial_mult_var
+			value = 0.20
+			tooltip = JAP_congress_authority_initial_mult_var_change_tt
+		}
+		JAP_congress_update_initial_authority = yes
     }
 }
 
@@ -10129,8 +10283,8 @@ country_event = { # [JAP.GetNameDef]对华政策更新
         custom_effect_tooltip = JAP_pnr_foreign_events.60.a_tt
         hidden_effect = {
             JAP = {
-                country_event = { id = JAP_pnr_foreign_events.64 days = 35 random_days = 15 }
-                country_event = { id = JAP_pnr_foreign_events.100 days = 180 random_days = 21 }
+                country_event = { id = JAP_pnr_foreign_events.64 days = 20 random_days = 15 }
+                country_event = { id = JAP_pnr_foreign_events.100 days = 210 random_days = 21 }
             }
         }
     }
@@ -11789,10 +11943,70 @@ country_event = { # Calculate Cong result
         else_if = {
             limit = { check_variable = { shibun_alliance_var > 8 } }
             random_list = {
+                1 = { set_country_flag = foreign_events_45_b }
                 9 = { set_country_flag = foreign_events_45_a }
+            }
+        }
+        else_if = {
+            limit = { check_variable = { shibun_alliance_var > 7 } }
+            random_list = {
+                2 = { set_country_flag = foreign_events_45_b }
+                8 = { set_country_flag = foreign_events_45_a }
+            }
+        }
+        else_if = {
+            limit = { check_variable = { shibun_alliance_var > 6 } }
+            random_list = {
+                3 = { set_country_flag = foreign_events_45_b }
+                7 = { set_country_flag = foreign_events_45_a }
+            }
+        }
+        else_if = {
+            limit = { check_variable = { shibun_alliance_var > 5 } }
+            random_list = {
+                4 = { set_country_flag = foreign_events_45_b }
+                6 = { set_country_flag = foreign_events_45_a }
+            }
+        }
+        else_if = {
+            limit = { check_variable = { shibun_alliance_var > 4 } }
+            random_list = {
+                5 = { set_country_flag = foreign_events_45_b }
+                5 = { set_country_flag = foreign_events_45_a }
+            }
+        }
+        else_if = {
+            limit = { check_variable = { shibun_alliance_var > 3 } }
+            random_list = {
+                6 = { set_country_flag = foreign_events_45_b }
+                4 = { set_country_flag = foreign_events_45_a }
+            }
+        }
+        else_if = {
+            limit = { check_variable = { shibun_alliance_var > 2 } }
+            random_list = {
+                7 = { set_country_flag = foreign_events_45_b }
+                3 = { set_country_flag = foreign_events_45_a }
+            }
+        }
+        else_if = {
+            limit = { check_variable = { shibun_alliance_var > 1 } }
+            random_list = {
+                8 = { set_country_flag = foreign_events_45_b }
+                2 = { set_country_flag = foreign_events_45_a }
+            }
+        }
+        else_if = {
+            limit = { check_variable = { shibun_alliance_var > 0 } }
+            random_list = {
+                9 = { set_country_flag = foreign_events_45_b }
                 1 = { set_country_flag = foreign_events_45_a }
             }
         }
-
+        else = {
+            set_country_flag = foreign_events_45_b
+        }
+        country_event = { id = JAP_pnr_foreign_events.45 days = 7 }
+		var:597.owner = { country_event = { id = JAP_pnr_foreign_events.45 days = 7 } }
 	}
 }
