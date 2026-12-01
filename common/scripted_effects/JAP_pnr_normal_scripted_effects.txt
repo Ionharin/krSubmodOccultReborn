@@ -78,7 +78,8 @@ JAP_pnr_release_QIE_effect = {
         limit = { JAP_pnr_is_pan_asia_country_flag_trigger = no }
         QIE = {
             set_cosmetic_tag = QIE_pnr_jap_puppet_monarch_cosmetic_tag
-            load_focus_tree = PAP_pnr_puppet_wushan
+            load_focus_tree = panAsia_chi_focus
+            complete_national_focus = panasia_chinese_reborn
             if = {
                 limit = { JAP = { has_idea = JAP_pnr_confusiusm_blood_idea } }
                 JAP_pnr_kong_decheng = {
@@ -93,7 +94,7 @@ JAP_pnr_release_QIE_effect = {
             else = {
                 if = {
                     limit = { QIE = { NOT = { has_country_leader = { character = QIE_aisin_gioro_puyi } } } }
-                    hidden_effect = { recruit_character = QIE_aisin_gioro_puyi }
+                    hidden_effect = {  QIE_aisin_gioro_puyi = { set_nationality = QIE } }
                 }
                 add_country_leader_role = {
                     character = QIE_aisin_gioro_puyi
@@ -101,26 +102,24 @@ JAP_pnr_release_QIE_effect = {
                     country_leader = {
                        ideology = paternal_autocrat_subtype
                         expire = "1965.1.1.1"
-                        trait = { QIE_restored_emperor3 }
+                        traits = { QIE_restored_emperor3 }
                     }
                 }
-                QIE_aisin_gioro_puyi = {
-                    set_country_leader_portrait = { 
-                        ideology = paternal_autocrat_subtype 
-                        portrait = GFX_portrait_QIE_aisin_gioro_puyi_civilian_large_uniform 
-                    }
+                # country-scope effect (we are in QIE); ideology takes the ideology group, not the subtype
+                set_country_leader_portrait = {
+                    ideology = paternal_autocrat
+                    portrait = GFX_portrait_QIE_aisin_gioro_puyi_civilian_large_uniform
                 }
             }
             set_politics = { ruling_party = paternal_autocrat elections_allowed = no }
-            mark_focus_tree_layout_dirty = yes
         }
     }
     else = {
        QIE = {
             set_cosmetic_tag = QIE_pnr_jap_puppet_monarch_cosmetic_tag
-            load_focus_tree = PAP_pnr_puppet_wushan
+            load_focus_tree = panAsia_chi_focus
+            complete_national_focus = panasia_chinese_reborn
             set_politics = { ruling_party = authoritarian_democrat elections_allowed = no }
-            mark_focus_tree_layout_dirty = yes
         } 
     }
 }

@@ -858,539 +858,577 @@ JAP_hero_et_gangster_bop_category = { #BOP
 }
 
 JAP_pnr_shanghai_strike_category = { #1936.2 ANQ support
-### Eastern China Crisis ###
-	JAP_pnr_1936_chinese_tax_conference_decision = {
-		icon = GFX_decision_government
-		is_good = no
-		cancel_trigger = { QIE = { has_country_flag = JAP_pnr_1936_chinese_tax_conference_decision_success_flag } }
-		available = { hidden_trigger = { always = no } }
-		days_mission_timeout = 90
-		fire_only_once = yes
-		selectable_mission = no
-		priority = 200
-	}
-	JAP_pnr_south_china_melee_anq_decision = { # ANQ support
-		icon = GFX_decision_decision_generic_chinese_officers
-		#allowed = { always = no }
-		visible = { 
-			ANQ = { exists = yes }
-			NOT = { has_global_flag = LEP_league_war_over }
+	### Eastern China Crisis ###
+		JAP_pnr_1936_chinese_tax_conference_decision = {
+			icon = GFX_decision_government
+			is_good = no
+			cancel_trigger = { QIE = { has_country_flag = JAP_pnr_1936_chinese_tax_conference_decision_success_flag } }
+			available = { hidden_trigger = { always = no } }
+			days_mission_timeout = 90
+			fire_only_once = yes
+			selectable_mission = no
+			priority = 200
 		}
-		fire_only_once = yes
-		available = {
-			ANQ = { exists = yes }
-			ANQ = { has_war = yes }
-			ANQ = {
-				OR = {
-					has_country_flag = ANQ_was_funded_during_civil_war_flag
-					has_country_flag = ANQ_friendly_japan
+		JAP_pnr_south_china_melee_anq_decision = { # ANQ support
+			icon = GFX_decision_decision_generic_chinese_officers
+			#allowed = { always = no }
+			visible = { 
+				ANQ = { exists = yes }
+				NOT = { has_global_flag = LEP_league_war_over }
+			}
+			fire_only_once = yes
+			available = {
+				ANQ = { exists = yes }
+				ANQ = { has_war = yes }
+				ANQ = {
+					OR = {
+						has_country_flag = ANQ_was_funded_during_civil_war_flag
+						has_country_flag = ANQ_friendly_japan
+					}
+				}
+				has_global_flag = LEP_war
+				NOT = { has_global_flag = LEP_league_war_over }
+				num_of_civilian_factories_available_for_projects > 1
+			}
+			ai_will_do = { factor = 10 }
+			priority = 99
+			custom_cost_text = CP_10
+			custom_cost_trigger = { command_power > 9.99 }
+			days_remove = 120
+			modifier = {
+				civilian_factory_use = 2
+				experience_gain_army = 0.02
+			}
+			complete_effect = {
+				ANQ = { add_offsite_building = { type = industrial_complex level = 1 } }
+				add_relation_modifier = { target = ANQ modifier = volunteer_limit_plus_2 }
+				ANQ = { set_country_flag = JAP_pnr_supported_by_JAP_flag }
+				hidden_effect = { add_command_power = -10 }
+			}
+			remove_effect = {
+				ANQ = { add_offsite_building = { type = industrial_complex level = -1 } }
+				remove_relation_modifier = { target = ANQ modifier = volunteer_limit_plus_2 }
+			}
+		}
+		JAP_pnr_tongma_sunchuanfang = {
+			icon = GFX_decision_generic_political_rally
+			allowed = { always = no }
+			visible = { 
+				ANQ = { exists = yes }
+				NOT = { has_global_flag = LEP_league_war_over }
+			}
+			cancel_trigger = { has_global_flag = LEP_collapse }
+			cost = 15
+			fire_only_once = yes
+			ai_will_do = { factor = 100 }
+			priority = 99
+			days_remove = 14
+			available = { NOT = { has_global_flag = LEP_collapse } }
+			complete_effect = {
+				ANQ = { set_country_flag = JAP_pnr_supported_by_JAP_flag }
+			}
+			remove_effect = {
+				LEP = { effect_tooltip = { country_event = { id = league_collapse_events.7 } } }
+			}
+			fixed_random_seed = no
+		}
+		JAP_pnr_zhangtie_dazibao = {
+			icon = GFX_decision_generic_nationalism
+			allowed = { always = no }
+			visible = { 
+				ANQ = { exists = yes }
+				NOT = { has_global_flag = LEP_league_war_over }
+			}
+			cost = 15
+			fire_only_once = yes
+			ai_will_do = { factor = 100 }
+			priority = 99
+			days_remove = 14
+			available = { ANQ = { exists = yes } NOT = { has_global_flag = LEP_league_war_over } }
+			complete_effect = {
+				ANQ = { set_country_flag = JAP_pnr_supported_by_JAP_flag }
+			}
+			remove_effect = {
+				ANQ = {
+					add_to_temp_variable = { ANQ_credibility_factor_change = 5 tooltip = ANQ_increase_credibility_tt }
+					ANQ_recalculate_chens_credibility = yes
+					custom_effect_tooltip = tooltip_white_line
+					add_war_support = 0.05
+					country_event = { id = JAP_pnr_foreign_events.2 days = 1 }
 				}
 			}
-			has_global_flag = LEP_war
-			NOT = { has_global_flag = LEP_league_war_over }
-			num_of_civilian_factories_available_for_projects > 1
+			fixed_random_seed = no
 		}
-		ai_will_do = { factor = 10 }
-		priority = 99
-		custom_cost_text = CP_10
-		custom_cost_trigger = { command_power > 9.99 }
-		days_remove = 120
-		modifier = {
-			civilian_factory_use = 2
-			experience_gain_army = 0.02
+		JAP_pnr_ti_chendiaoyuan_xuanchuan = {
+			icon = GFX_decision_generic_political_address
+			allowed = { always = no }
+			visible = { 
+				ANQ = { exists = yes }
+				NOT = { has_global_flag = LEP_league_war_over }
+			}
+			cancel_trigger = { has_global_flag = LEP_league_war_over }
+			cost = 20
+			ai_will_do = { factor = 100 }
+			priority = 99
+			days_remove = 20
+			days_re_enable = 49
+			available = { ANQ = { exists = yes } NOT = { has_global_flag = LEP_league_war_over } }
+			complete_effect = {
+				ANQ = { set_country_flag = JAP_pnr_supported_by_JAP_flag }
+			}
+			remove_effect = {
+				ANQ = {
+					add_to_temp_variable = { ANQ_credibility_factor_change = 5 tooltip = ANQ_increase_credibility_tt }
+					ANQ_recalculate_chens_credibility = yes
+					custom_effect_tooltip = tooltip_white_line
+					606 = {
+						create_unit = { division = "name = \"Bubing Xie\" division_template = \"Bubing Xie\" start_experience_factor = 0.4 start_equipment_factor = 0.4" owner = ANQ }
+					}
+					1050 = {
+						create_unit = { division = "name = \"Bubing Xie\" division_template = \"Bubing Xie\" start_experience_factor = 0.4 start_equipment_factor = 0.4" owner = ANQ }
+					}
+					country_event = { id = JAP_pnr_foreign_events.3 days = 1 }
+				}			
+			}
+			fixed_random_seed = no
 		}
-		complete_effect = {
-			ANQ = { add_offsite_building = { type = industrial_complex level = 1 } }
-			add_relation_modifier = { target = ANQ modifier = volunteer_limit_plus_2 }
-			ANQ = { set_country_flag = JAP_pnr_supported_by_JAP_flag }
-			hidden_effect = { add_command_power = -10 }
+		JAP_pnr_xiang_anq_tigong_jimifei = {
+			icon = GFX_decision_generic_welfare
+			visible = { 
+				ANQ = { exists = yes }
+				NOT = { has_global_flag = LEP_league_war_over }
+			}
+			available = {
+				ANQ = { exists = yes }
+				ANQ = { has_country_flag = ANQ_friendly_japan }
+			}
+			cancel_trigger = { has_global_flag = LEP_league_war_over }
+			cost = 20
+			ai_will_do = { factor = 100 }
+			priority = 99
+			days_remove = 21
+			days_re_enable = 21
+			visible = { 
+				has_global_flag = LEP_collapse
+			}
+			complete_effect = {
+				ANQ = { set_country_flag = JAP_pnr_supported_by_JAP_flag }
+			}
+			remove_effect = {
+				ANQ = {
+					add_command_power = 20
+					add_political_power = 35
+					add_to_variable = {
+						var = china_league_war_morale
+						value = 15
+						tooltip = china_league_war_morale_var_increse_tt
+					}	
+				}
+			}
+			fixed_random_seed = no
 		}
-		remove_effect = {
-			ANQ = { add_offsite_building = { type = industrial_complex level = -1 } }
-			remove_relation_modifier = { target = ANQ modifier = volunteer_limit_plus_2 }
+		JAP_pnr_xiang_anq_tigong_junhuo = {
+			icon = GFX_decision_generic_prepare_civil_war
+			visible = { 
+				ANQ = { exists = yes }
+				NOT = { has_global_flag = LEP_league_war_over }
+			}
+			available = {
+				ANQ = { exists = yes }
+				ANQ = { has_country_flag = ANQ_friendly_japan }
+			}
+			cancel_trigger = { has_global_flag = LEP_league_war_over }
+			custom_cost_text = 500_guns
+			custom_cost_trigger = {
+				NOT = { has_equipment = { infantry_equipment < 500 } }
+			}
+			fire_only_once = yes
+			ai_will_do = { factor = 100 }
+			priority = 99
+			days_remove = 21
+			days_re_enable = 77
+			visible = {
+				has_global_flag = LEP_collapse
+			}
+			complete_effect = {
+				ANQ = { set_country_flag = JAP_pnr_supported_by_JAP_flag }
+			}
+			remove_effect = {
+				army_experience = 10
+				send_equipment = { target = ANQ type = infantry_equipment amount = 500 }
+			}
+			fixed_random_seed = no
 		}
-	}
-	JAP_pnr_tongma_sunchuanfang = {
-		icon = GFX_decision_generic_political_rally
-		allowed = { always = no }
-		visible = { 
-			ANQ = { exists = yes }
-			NOT = { has_global_flag = LEP_league_war_over }
-		}
-		cancel_trigger = { has_global_flag = LEP_collapse }
-		cost = 15
-		fire_only_once = yes
-		ai_will_do = { factor = 100 }
-		priority = 99
-		days_remove = 14
-		available = { NOT = { has_global_flag = LEP_collapse } }
-		complete_effect = {
-			ANQ = { set_country_flag = JAP_pnr_supported_by_JAP_flag }
-		}
-		remove_effect = {
-			LEP = { effect_tooltip = { country_event = { id = league_collapse_events.7 } } }
-		}
-		fixed_random_seed = no
-	}
-	JAP_pnr_zhangtie_dazibao = {
-		icon = GFX_decision_generic_nationalism
-		allowed = { always = no }
-		visible = { 
-			ANQ = { exists = yes }
-			NOT = { has_global_flag = LEP_league_war_over }
-		}
-		cost = 15
-		fire_only_once = yes
-		ai_will_do = { factor = 100 }
-		priority = 99
-		days_remove = 14
-		available = { ANQ = { exists = yes } NOT = { has_global_flag = LEP_league_war_over } }
-		complete_effect = {
-			ANQ = { set_country_flag = JAP_pnr_supported_by_JAP_flag }
-		}
-		remove_effect = {
-			ANQ = {
-				add_to_temp_variable = { ANQ_credibility_factor_change = 5 tooltip = ANQ_increase_credibility_tt }
-				ANQ_recalculate_chens_credibility = yes
+	### Confuciusm ###
+		JAP_pnr_confuciusm_crsis_start = {
+			icon = GFX_decision_eng_trade_unions_demand
+			days_mission_timeout = 28
+			priority = 120
+			fire_only_once = yes
+			selectable_mission = yes
+			is_good = yes
+			allowed = { always = no }
+			ai_will_do = { base = 0 }
+			complete_effect = {
+				activate_mission = JAP_pnr_save_the_kong_decheng_decision
+				activate_targeted_decision = { decision = JAP_pnr_youshui_kong_lingjun_decision target = var:1064.owner }
+				activate_targeted_decision = { decision = JAP_pnr_calling_saint_way_decision target = var:1064.owner }
+				activate_targeted_decision = { decision = JAP_pnr_prepare_anti_confucianism_decision target = var:1064.owner }
+				activate_targeted_decision = { decision = JAP_pnr_offer_palaces_fix_loan_decision target = var:1064.owner }
 				custom_effect_tooltip = tooltip_white_line
-				add_war_support = 0.05
-				country_event = { id = JAP_pnr_foreign_events.2 days = 1 }
+				custom_effect_tooltip = JAP_pnr_shibun_alliance_tt
+			}
+			timeout_effect = {
+				add_political_power = 30
 			}
 		}
-		fixed_random_seed = no
-	}
-	JAP_pnr_ti_chendiaoyuan_xuanchuan = {
-		icon = GFX_decision_generic_political_address
-		allowed = { always = no }
-		visible = { 
-			ANQ = { exists = yes }
-			NOT = { has_global_flag = LEP_league_war_over }
+		JAP_pnr_save_the_kong_decheng_decision = {
+			icon = GFX_decisions_generic_counter_infiltration
+			is_good = no
+			days_mission_timeout = 120
+			fire_only_once = yes
+			priority = 200
+			available = {
+				custom_trigger_tooltip = {
+					check_variable = { shibun_alliance_var > 10 }
+					tooltip = shibun_alliance_var_fin_tt
+				}
+			}
+			allowed = { always = no }
+			timeout_effect = {
+				hidden_effect = { country_event = JAP_pnr_hidden.7 }
+			}
+			complete_effect = {
+				country_event = { id = JAP_pnr_foreign_events.45 days = 7 }
+				var:597.owner = { country_event = { id = JAP_pnr_foreign_events.45 days = 7 } }
+			}
+			fixed_random_seed = no
 		}
-		cancel_trigger = { has_global_flag = LEP_league_war_over }
-		cost = 20
-		ai_will_do = { factor = 100 }
-		priority = 99
-		days_remove = 20
-		days_re_enable = 49
-		available = { ANQ = { exists = yes } NOT = { has_global_flag = LEP_league_war_over } }
-		complete_effect = {
-			ANQ = { set_country_flag = JAP_pnr_supported_by_JAP_flag }
+		JAP_pnr_youshui_kong_lingjun_decision = {
+			icon = GFX_decision_generic_agreement
+			allowed = { always = no }
+			priority = 50
+			cost = 5
+			days_remove = 35
+			available = { has_active_mission = JAP_pnr_save_the_kong_decheng_decision }
+			visible = { has_active_mission = JAP_pnr_save_the_kong_decheng_decision }
+			remove_effect = {
+				custom_effect_tooltip = shibun_alliance_var_increase_tt
+				add_to_variable = { shibun_alliance_var = 1 }
+			}
+			ai_will_do = { factor = 10 }
 		}
-		remove_effect = {
-			ANQ = {
-				add_to_temp_variable = { ANQ_credibility_factor_change = 5 tooltip = ANQ_increase_credibility_tt }
-				ANQ_recalculate_chens_credibility = yes
+		JAP_pnr_calling_saint_way_decision = {
+			icon = GFX_decision_hol_radio_oranje
+			allowed = { always = no }
+			priority = 50
+			cost = 5
+			days_remove = 21
+			days_re_enable = 28
+			available = { has_active_mission = JAP_pnr_save_the_kong_decheng_decision }
+			visible = { has_active_mission = JAP_pnr_save_the_kong_decheng_decision }
+			remove_effect = {
+				custom_effect_tooltip = shibun_alliance_var_increase_tt
+				add_to_variable = { shibun_alliance_var = 1 }
+				var:597.owner = { add_popularity = { ideology = authoritarian_democrat popularity = 0.02 } }
+			}
+			ai_will_do = { factor = 10 }
+		}
+		JAP_pnr_prepare_anti_confucianism_decision = {
+			icon = GFX_decision_radar
+			allowed = { always = no }
+			priority = 50
+			cost = 5
+			days_remove = 28
+			available = { has_active_mission = JAP_pnr_save_the_kong_decheng_decision }
+			visible = { has_active_mission = JAP_pnr_save_the_kong_decheng_decision }
+			fire_only_once = yes
+			remove_effect = {
+				custom_effect_tooltip = shibun_alliance_var_increase_tt
+				add_to_variable = { shibun_alliance_var = 1 }
+				var:597.owner = { add_stability = -0.01 }
+			}
+			ai_will_do = { factor = 10 }
+		}
+		JAP_pnr_offer_palaces_fix_loan_decision = {
+			icon = GFX_decision_generic_welfare
+			allowed = { always = no }
+			priority = 50
+			cost = 10
+			days_remove = 28
+			available = { has_active_mission = JAP_pnr_save_the_kong_decheng_decision }
+			visible = { has_active_mission = JAP_pnr_save_the_kong_decheng_decision }
+			fire_only_once = yes
+			remove_effect = {
+				custom_effect_tooltip = shibun_alliance_var_increase_tt
+				add_to_variable = { shibun_alliance_var = 2 }
+				var:597.owner = { add_political_power = 10 }
+			}
+			ai_will_do = { factor = 10 }
+		}
+	### Common Diplomancy ### 
+		### For LEC ###
+		JAP_pnr_give_pressure_to_the_lec_decision = { #给LEC上个弱智原版buff，后面重置LEC一定要给改了！
+			icon = GFX_decision_generic_political_address
+			allowed = { always = no }
+			priority = 90
+			available = {
+				has_war = no
+				LEC = {
+					exists = yes
+					NOT = { has_country_flag = LEC_new_high_commissioner }
+				}
+			}
+			cost = 25
+			days_remove = 35
+			days_re_enable = 42
+			complete_effect = {
+				LEC = { effect_tooltip = { add_timed_idea = { idea = LEC_japanese_up days = 35 } } }
+				hidden_effect = {  }
+			}
+		}
+		JAP_pnr_bribing_embassy_official_decision = { #如果你在读这个，那我可以告诉你LEC肯定我要重做的。现在这个决议都是权宜之计。
+			icon = GFX_decision_cash_flow
+			allowed = { always = no }
+			priority = 90
+			available = {
+				has_war = no
+				LEC = {
+					exists = yes
+					NOT = { has_country_flag = LEC_new_high_commissioner }
+				}
+			}
+			cost = 30
+			days_remove = 21
+			days_re_enable = 70
+			remove_effect = {
+				LEC = {
+					effect_tooltip = {
+						LEC_change_currency_reserves = yes
+						add_timed_idea = { idea = LEC_german_down days = 50 }
+						add_popularity = { ideology = social_liberal popularity = -0.01 }
+					}
+				}
+				hidden_effect = {  }
+			}
+		}
+		JAP_pnr_gathering_flowers_of_the_sea_decision = { #LEC没重置之前直接粗暴吞并；重置后记得改
+			icon = GFX_decision_cash_flow
+			allowed = { always = no }
+			priority = 90
+			available = {
+				has_war = no
+				LEC = {
+					exists = yes
+					NOT = { is_ally_with = JAP }
+				}
+			}
+			cost = 30
+			days_remove = 49
+			fire_only_once = yes
+			remove_effect = {
+				create_wargoal = {
+					type = annex_everything
+					target = LEC
+				}
 				custom_effect_tooltip = tooltip_white_line
-				606 = {
-					create_unit = { division = "name = \"Bubing Xie\" division_template = \"Bubing Xie\" start_experience_factor = 0.4 start_equipment_factor = 0.4" owner = ANQ }
+				every_other_country = {
+					limit = {
+						LEC_is_legation_council_member = yes
+						has_guaranteed = LEC
+						is_valid_peace_target = yes
+					}
+					country_event = japan_foreign_events.90
 				}
-				1050 = {
-					create_unit = { division = "name = \"Bubing Xie\" division_template = \"Bubing Xie\" start_experience_factor = 0.4 start_equipment_factor = 0.4" owner = ANQ }
-				}
-				country_event = { id = JAP_pnr_foreign_events.3 days = 1 }
-			}			
-		}
-		fixed_random_seed = no
-	}
-	JAP_pnr_xiang_anq_tigong_jimifei = {
-		icon = GFX_decision_generic_welfare
-		visible = { 
-			ANQ = { exists = yes }
-			NOT = { has_global_flag = LEP_league_war_over }
-		}
-		available = {
-			ANQ = { exists = yes }
-			ANQ = { has_country_flag = ANQ_friendly_japan }
-		}
-		cancel_trigger = { has_global_flag = LEP_league_war_over }
-		cost = 20
-		ai_will_do = { factor = 100 }
-		priority = 99
-		days_remove = 21
-		days_re_enable = 21
-		visible = { 
-			has_global_flag = LEP_collapse
-		}
-		complete_effect = {
-			ANQ = { set_country_flag = JAP_pnr_supported_by_JAP_flag }
-		}
-		remove_effect = {
-			ANQ = {
-				add_command_power = 20
-				add_political_power = 35
-				add_to_variable = {
-					var = china_league_war_morale
-					value = 15
-					tooltip = china_league_war_morale_var_increse_tt
-				}	
+				hidden_effect = {  }
 			}
 		}
-		fixed_random_seed = no
-	}
-	JAP_pnr_xiang_anq_tigong_junhuo = {
-		icon = GFX_decision_generic_prepare_civil_war
-		visible = { 
-			ANQ = { exists = yes }
-			NOT = { has_global_flag = LEP_league_war_over }
-		}
-		available = {
-			ANQ = { exists = yes }
-			ANQ = { has_country_flag = ANQ_friendly_japan }
-		}
-		cancel_trigger = { has_global_flag = LEP_league_war_over }
-		custom_cost_text = 500_guns
-		custom_cost_trigger = {
-			NOT = { has_equipment = { infantry_equipment < 500 } }
-		}
-		fire_only_once = yes
-		ai_will_do = { factor = 100 }
-		priority = 99
-		days_remove = 21
-		days_re_enable = 77
-		visible = {
-			has_global_flag = LEP_collapse
-		}
-		complete_effect = {
-			ANQ = { set_country_flag = JAP_pnr_supported_by_JAP_flag }
-		}
-		remove_effect = {
-			army_experience = 10
-			send_equipment = { target = ANQ type = infantry_equipment amount = 500 }
-		}
-		fixed_random_seed = no
-	}
-### Confuciusm ###
-	JAP_pnr_confuciusm_crsis_start = {
-		icon = GFX_decision_eng_trade_unions_demand
-		days_mission_timeout = 28
-		priority = 120
-		fire_only_once = yes
-		selectable_mission = yes
-		is_good = yes
-		allowed = { always = no }
-		ai_will_do = { base = 0 }
-		complete_effect = {
-			activate_mission = JAP_pnr_save_the_kong_decheng_decision
-			activate_targeted_decision = { decision = JAP_pnr_youshui_kong_lingjun_decision target = var:1064.owner }
-			activate_targeted_decision = { decision = JAP_pnr_calling_saint_way_decision target = var:1064.owner }
-			activate_targeted_decision = { decision = JAP_pnr_prepare_anti_confucianism_decision target = var:1064.owner }
-			activate_targeted_decision = { decision = JAP_pnr_offer_palaces_fix_loan_decision target = var:1064.owner }
-			custom_effect_tooltip = tooltip_white_line
-			custom_effect_tooltip = JAP_pnr_shibun_alliance_tt
-		}
-		timeout_effect = {
-			add_political_power = 30
-		}
-	}
-	JAP_pnr_save_the_kong_decheng_decision = {
-		icon = GFX_decisions_generic_counter_infiltration
-        is_good = no
-		days_mission_timeout = 120
-		fire_only_once = yes
-		priority = 200
-        available = {
-			custom_trigger_tooltip = {
-				check_variable = { shibun_alliance_var > 10 }
-				tooltip = shibun_alliance_var_fin_tt
+		JAP_pnr_jiang_tianjin_jiaoyu_CHN_decision = { #全新的夺取天津决议，在美国崩溃后的组合拳
+			icon = GFX_decision_hand_grab
+			allowed = { always = no }
+			priority = 90
+			visible = { 609 = { is_controlled_by_ROOT_or_ally = yes } }
+			available = {
+				CHN = { NOT = { has_war_with = var:609.owner } }
+			}
+			cost = 0
+			fire_only_once = yes
+			complete_effect = {
+				effect_tooltip = { 609 = { transfer_state_to = CHN } }
+				custom_effect_tooltip = jap_pnr_chinese_diplomancy_result_var_increase_tt
+				add_to_variable = { jap_pnr_chinese_diplomancy_result_var = 15 }
 			}
 		}
-        allowed = { always = no }
-		timeout_effect = {
-			hidden_effect = { country_event = JAP_pnr_hidden.7 }
-		}
-		complete_effect = {
-			country_event = { id = JAP_pnr_foreign_events.45 days = 7 }
-			var:597.owner = { country_event = { id = JAP_pnr_foreign_events.45 days = 7 } }
-		}
-		fixed_random_seed = no
-	}
-	JAP_pnr_youshui_kong_lingjun_decision = {
-		icon = GFX_decision_generic_agreement
-		allowed = { always = no }
-		priority = 50
-		cost = 5
-		days_remove = 35
-		available = { has_active_mission = JAP_pnr_save_the_kong_decheng_decision }
-		visible = { has_active_mission = JAP_pnr_save_the_kong_decheng_decision }
-		remove_effect = {
-			custom_effect_tooltip = shibun_alliance_var_increase_tt
-			add_to_variable = { shibun_alliance_var = 1 }
-		}
-		ai_will_do = { factor = 10 }
-	}
-	JAP_pnr_calling_saint_way_decision = {
-		icon = GFX_decision_hol_radio_oranje
-		allowed = { always = no }
-		priority = 50
-		cost = 5
-		days_remove = 21
-		days_re_enable = 28
-		available = { has_active_mission = JAP_pnr_save_the_kong_decheng_decision }
-		visible = { has_active_mission = JAP_pnr_save_the_kong_decheng_decision }
-		remove_effect = {
-			custom_effect_tooltip = shibun_alliance_var_increase_tt
-			add_to_variable = { shibun_alliance_var = 1 }
-			var:597.owner = { add_popularity = { ideology = authoritarian_democrat popularity = 0.02 } }
-		}
-		ai_will_do = { factor = 10 }
-	}
-	JAP_pnr_prepare_anti_confucianism_decision = {
-		icon = GFX_decision_radar
-		allowed = { always = no }
-		priority = 50
-		cost = 5
-		days_remove = 28
-		available = { has_active_mission = JAP_pnr_save_the_kong_decheng_decision }
-		visible = { has_active_mission = JAP_pnr_save_the_kong_decheng_decision }
-		fire_only_once = yes
-		remove_effect = {
-			custom_effect_tooltip = shibun_alliance_var_increase_tt
-			add_to_variable = { shibun_alliance_var = 1 }
-			var:597.owner = { add_stability = -0.01 }
-		}
-		ai_will_do = { factor = 10 }
-	}
-	JAP_pnr_offer_palaces_fix_loan_decision = {
-		icon = GFX_decision_generic_welfare
-		allowed = { always = no }
-		priority = 50
-		cost = 10
-		days_remove = 28
-		available = { has_active_mission = JAP_pnr_save_the_kong_decheng_decision }
-		visible = { has_active_mission = JAP_pnr_save_the_kong_decheng_decision }
-		fire_only_once = yes
-		remove_effect = {
-			custom_effect_tooltip = shibun_alliance_var_increase_tt
-			add_to_variable = { shibun_alliance_var = 2 }
-			var:597.owner = { add_political_power = 10 }
-		}
-		ai_will_do = { factor = 10 }
-	}
-### Common Diplomancy ### 
-	### For LEC ###
-	JAP_pnr_give_pressure_to_the_lec_decision = { #给LEC上个弱智原版buff，后面重置LEC一定要给改了！
-		icon = GFX_decision_generic_political_address
-		allowed = { always = no }
-		priority = 90
-		available = {
-			has_war = no
-			LEC = {
-				exists = yes
-				NOT = { has_country_flag = LEC_new_high_commissioner }
+		### 和 CHN（关内合法政府）的谈判与危机 ###
+		JAP_pnr_shougou_zhongwen_baozhi_decision = {
+			icon = GFX_decision_ger_mefo_bills
+			visible = {
+				check_variable = { chinese_diplomancy_officer > 0 }
+				CHN = { NOT = { is_ally_with = JAP } }
+				has_completed_focus = JAP_pnr_reassess_mainland_policy
+			}
+			priority = 91
+			available = { CHN = { NOT = { has_war_with = JAP } } }
+			cost = 15
+			days_remove = 100
+			days_re_enable = 1
+			modifier = { political_power_cost = 0.03 }
+			complete_effect = {
+				custom_effect_tooltip = jap_pnr_chinese_diplomancy_result_var_increase_tt
+				add_to_variable = { jap_pnr_chinese_diplomancy_result_var = 5 }
 			}
 		}
-		cost = 25
-		days_remove = 35
-		days_re_enable = 42
-		complete_effect = {
-			LEC = { effect_tooltip = { add_timed_idea = { idea = LEC_japanese_up days = 35 } } }
-			hidden_effect = {  }
-		}
-	}
-	JAP_pnr_bribing_embassy_official_decision = { #如果你在读这个，那我可以告诉你LEC肯定我要重做的。现在这个决议都是权宜之计。
-		icon = GFX_decision_cash_flow
-		allowed = { always = no }
-		priority = 90
-		available = {
-			has_war = no
-			LEC = {
-				exists = yes
-				NOT = { has_country_flag = LEC_new_high_commissioner }
+		JAP_pnr_chongqi_1936_guanshui_tanpan_decision = {
+			icon = GFX_decision_government
+			days_mission_timeout = 28
+			priority = 120
+			fire_only_once = yes
+			selectable_mission = yes
+			is_good = yes
+			allowed = { always = no }
+			available = {
+				CHN = { NOT = { has_war_with = JAP } }
+				FNG = { NOT = { has_war_with = JAP } }
+			}
+			ai_will_do = { base = 100 }
+			complete_effect = {
+				CHN = { country_event = { id = JAP_pnr_foreign_events.61 days = 3 } }
+			}
+			timeout_effect = {
+				add_political_power = 30
 			}
 		}
-		cost = 30
-		days_remove = 21
-		days_re_enable = 70
-		remove_effect = {
-			LEC = {
-				effect_tooltip = {
-					LEC_change_currency_reserves = yes
-					add_timed_idea = { idea = LEC_german_down days = 50 }
-					add_popularity = { ideology = social_liberal popularity = -0.01 }
+		JAP_pnr_zhifeng_tongche_tanpan_decision = {
+			icon = GFX_decision_generic_political_address
+			days_mission_timeout = 28
+			priority = 120
+			fire_only_once = yes
+			selectable_mission = yes
+			is_good = yes
+			allowed = { always = no }
+			available = {
+				CHN = { NOT = { has_war_with = JAP } }
+				FNG = { NOT = { has_war_with = JAP } }
+			}
+			ai_will_do = { base = 0 }
+			complete_effect = {
+				country_event = { id = JAP_pnr_foreign_events.101 days = 3 }
+			}
+			timeout_effect = {
+				add_political_power = 30
+			}
+		}
+		JAP_pnr_chengjie_guannei_yunshu_decision = {
+			icon = GFX_decision_train
+			allowed = { always = no }
+			priority = 91
+			available = { CHN = { NOT = { has_war_with = JAP } } }
+			cancel_trigger = { CHN = { has_war_with = JAP } }
+			cost = 25
+			days_remove = 70
+			days_re_enable = 180
+			complete_effect = {
+				custom_effect_tooltip = jap_pnr_chinese_diplomancy_result_var_increase_tt
+				add_to_variable = { jap_pnr_chinese_diplomancy_result_var = 10 }
+			}
+			remove_effect = {
+				CHN = {
+					add_one_random_infrastructure = yes
+					add_one_random_infrastructure = yes
 				}
 			}
-			hidden_effect = {  }
 		}
-	}
-	JAP_pnr_gathering_flowers_of_the_sea_decision = { #LEC没重置之前直接粗暴吞并；重置后记得改成按五鬼闹上海的结局出事件链
-		icon = GFX_decision_cash_flow
-		allowed = { always = no }
-		priority = 90
-		available = {
-			has_war = no
-			LEC = {
-				exists = yes
-				NOT = { is_ally_with = JAP }
-			}
-		}
-		cost = 30
-		days_remove = 49
-		fire_only_once = yes
-		remove_effect = {
-			create_wargoal = {
-				type = annex_everything
-				target = LEC
-			}
-			custom_effect_tooltip = tooltip_white_line
-			every_other_country = {
-				limit = {
-					LEC_is_legation_council_member = yes
-					has_guaranteed = LEC
-					is_valid_peace_target = yes
-				}
-				country_event = japan_foreign_events.90
-			}
-			hidden_effect = {  }
-		}
-	}
-	JAP_pnr_jiang_tianjin_jiaoyu_CHN_decision = { #全新的夺取天津决议，在美国崩溃后的组合拳
-		icon = GFX_decision_hand_grab
-		allowed = { always = no }
-		priority = 90
-		visible = { 609 = { is_controlled_by_ROOT_or_ally = yes } }
-		available = {
-			CHN = { NOT = { has_war_with = var:609.owner } }
-		}
-		cost = 0
-		fire_only_once = yes
-		complete_effect = {
-			effect_tooltip = { 609 = { transfer_state_to = CHN } }
-			custom_effect_tooltip = jap_pnr_chinese_diplomancy_result_var_increase_tt
-        	add_to_variable = { jap_pnr_chinese_diplomancy_result_var = 15 }
-		}
-	}
-	### 和 CHN（关内合法政府）的谈判与危机 ###
-	JAP_pnr_shougou_zhongwen_baozhi_decision = {
-		icon = GFX_decision_ger_mefo_bills
-		visible = {
-			check_variable = { chinese_diplomancy_officer > 0 }
-			CHN = { NOT = { is_ally_with = JAP } }
-			has_completed_focus = JAP_pnr_reassess_mainland_policy
-		}
-		priority = 91
-		available = { CHN = { NOT = { has_war_with = JAP } } }
-		cost = 15
-		days_remove = 100
-		days_re_enable = 1
-		modifier = { political_power_cost = 0.03 }
-		complete_effect = {
-			custom_effect_tooltip = jap_pnr_chinese_diplomancy_result_var_increase_tt
-        	add_to_variable = { jap_pnr_chinese_diplomancy_result_var = 5 }
-		}
-	}
-	JAP_pnr_chongqi_1936_guanshui_tanpan_decision = {
-		icon = GFX_decision_government
-		days_mission_timeout = 28
-		priority = 120
-		fire_only_once = yes
-		selectable_mission = yes
-		is_good = yes
-		allowed = { always = no }
-		available = {
-			CHN = { NOT = { has_war_with = JAP } }
-			FNG = { NOT = { has_war_with = JAP } }
-		}
-		ai_will_do = { base = 100 }
-		complete_effect = {
-			CHN = { country_event = { id = JAP_pnr_foreign_events.61 days = 3 } }
-		}
-		timeout_effect = {
-			add_political_power = 30
-		}
-	}
-	JAP_pnr_zhifeng_tongche_tanpan_decision = {
-		icon = GFX_decision_generic_political_address
-		days_mission_timeout = 28
-		priority = 120
-		fire_only_once = yes
-		selectable_mission = yes
-		is_good = yes
-		allowed = { always = no }
-		available = {
-			CHN = { NOT = { has_war_with = JAP } }
-			FNG = { NOT = { has_war_with = JAP } }
-		}
-		ai_will_do = { base = 0 }
-		complete_effect = {
-			country_event = { id = JAP_pnr_foreign_events.101 days = 3 }
-		}
-		timeout_effect = {
-			add_political_power = 30
-		}
-	}
-	JAP_pnr_chengjie_guannei_yunshu_decision = {
-		icon = GFX_decision_train
-		allowed = { always = no }
-		priority = 91
-		available = { CHN = { NOT = { has_war_with = JAP } } }
-		cancel_trigger = { CHN = { has_war_with = JAP } }
-		cost = 25
-		days_remove = 70
-		days_re_enable = 180
-		complete_effect = {
-			custom_effect_tooltip = jap_pnr_chinese_diplomancy_result_var_increase_tt
-        	add_to_variable = { jap_pnr_chinese_diplomancy_result_var = 10 }
-		}
-		remove_effect = {
-			CHN = {
-				add_one_random_infrastructure = yes
-				add_one_random_infrastructure = yes
-			}
-		}
-	}
 
 ### After War Split China ###
-	JAP_pnr_split_QIE_decision = { #大中华帝国或者华北国
-		icon = GFX_decision_jap_conquer_china
-		visible = {
-			OR = {
-				AND = {
-					QIE = { exists = no }
-					592 = { is_owned_by_ROOT_or_subject = yes } #Guangzhou
-					608 = { is_owned_by_ROOT_or_subject = yes } #Beijing
-					613 = { is_owned_by_ROOT_or_subject = yes } #Nanjing
-					650 = { is_owned_by_ROOT_or_subject = yes } #Chongqing
-					716 = { is_owned_by_ROOT_or_subject = yes } #Shenyang
-					1048 = { is_owned_by_ROOT_or_subject = yes } #Wuhan
-					1072 = { is_owned_by_ROOT_or_subject = yes } #Taiyuan
-					597 = { is_owned_by_ROOT_or_subject = yes } #Jinan
-					325 = { is_owned_by_ROOT_or_subject = yes } #Kunming
-					283 = { is_owned_by_ROOT_or_subject = yes } #Lanzhou
-					743 = { is_owned_by_ROOT_or_subject = yes } #Shanghai
-				}
-				AND = {
-					has_global_flag = china_united
-					CHN = { is_subject_of = JAP }
+		JAP_pnr_split_QIE_decision = { #大中华帝国或者华北国
+			icon = GFX_decision_jap_conquer_china
+			visible = {
+				OR = {
+					AND = {
+						QIE = { exists = no }
+						592 = { is_owned_by_ROOT_or_subject = yes } #Guangzhou
+						608 = { is_owned_by_ROOT_or_subject = yes } #Beijing
+						613 = { is_owned_by_ROOT_or_subject = yes } #Nanjing
+						650 = { is_owned_by_ROOT_or_subject = yes } #Chongqing
+						716 = { is_owned_by_ROOT_or_subject = yes } #Shenyang
+						1048 = { is_owned_by_ROOT_or_subject = yes } #Wuhan
+						1072 = { is_owned_by_ROOT_or_subject = yes } #Taiyuan
+						597 = { is_owned_by_ROOT_or_subject = yes } #Jinan
+						325 = { is_owned_by_ROOT_or_subject = yes } #Kunming
+						283 = { is_owned_by_ROOT_or_subject = yes } #Lanzhou
+						743 = { is_owned_by_ROOT_or_subject = yes } #Shanghai
+					}
+					AND = {
+						has_global_flag = china_united
+						CHN = { is_subject_of = JAP }
+					}
 				}
 			}
+			available = {
+				has_war = no
+			}
+			complete_effect = { JAP_pnr_release_QIE_effect = yes }
 		}
-		available = {
-			has_war = no
-		}
-		complete_effect = { JAP_pnr_release_QIE_effect = yes }
-	}
 
 }
 
 JAP_pnr_landreform_category = { # LAND REFORM
     JAP_pnr_landreform_countdown = {
         icon = GFX_decision_eng_blackshirt_march
-        is_good = no
+        is_good = yes
+		selectable_mission = yes
 		days_mission_timeout = 1085
 		fire_only_once = yes
 		priority = 100
 		#cancel_trigger = { has_country_flag = pnr_landreform_end_flag }
         activation = { NOT = { has_country_flag = pnr_landreform_end_flag } }
-        available = { has_country_flag = pnr_landreform_end_flag }
+        available = {
+			custom_trigger_tooltip = {
+				tooltip = JAP_pnr_landreform_countdown_complete_tt
+				check_variable = { JAP_pnr_landreform_result_var > 40 }
+			}
+		}
         allowed = { always = no }
 		timeout_effect = {
-			custom_effect_tooltip = pnr_reduce_lost_decade_tt
-            effect_tooltip = {
-				add_power_balance_value = {
-					id = JAP_hero_et_gangster_bop
-					value = 0.2
-					tooltip_side = JAP_pnr_bop_hero
+			hidden_effect = {
+				set_country_flag = pnr_landreform_end_flag
+				custom_effect_tooltip = tooltip_white_line
+				if = {
+					limit = { check_variable = { JAP_pnr_landreform_result_var > 119 } }
+					add_ideas = JAP_pnr_land_reform_result_idea_4
 				}
+				else_if = {
+					limit = { check_variable = { JAP_pnr_landreform_result_var > 100 } }
+					add_ideas = JAP_pnr_land_reform_result_idea_3
+				}
+				else_if = {
+					limit = { check_variable = { JAP_pnr_landreform_result_var > 80 } }
+					add_ideas = JAP_pnr_land_reform_result_idea_2
+				}
+				else_if = {
+					limit = { check_variable = { JAP_pnr_landreform_result_var > 60 } }
+					add_ideas = JAP_pnr_land_reform_result_idea_1
+				}
+				else_if = {
+					limit = { check_variable = { JAP_pnr_landreform_result_var > 40 } }
+					add_ideas = JAP_pnr_land_reform_result_idea_0
+				}
+				else_if = {
+					limit = { check_variable = { JAP_pnr_landreform_result_var > 20 } }
+					add_political_power = 100
+					add_stability = 0.10
+				}
+				else = {
+					add_stability = 0.05
+				}
+			}
+		}
+		complete_effect = {
+			custom_effect_tooltip = pnr_reduce_lost_decade_tt
+			add_power_balance_value = {
+				id = JAP_hero_et_gangster_bop
+				value = 0.2
+				tooltip_side = JAP_pnr_bop_hero
 			}
 			set_country_flag = pnr_landreform_end_flag
 			custom_effect_tooltip = tooltip_white_line
@@ -2669,7 +2707,7 @@ JAP_pnr_black_monday_development_category = {
 			fixed_random_seed = no
 		}
 
-
+	
 
 		JAP_pnr_adopt_brown_blast_furnace = {
 			icon = GFX_decision_steel
@@ -4757,7 +4795,6 @@ JAP_pnr_asia_co_prosperity_sphere_category = { # Faction Decisions
 		}
 		fixed_random_seed = no
 	}
-
 
 ### Imeprial Factional Decisions ###
 	JAP_pnr_control_members_finance = {

@@ -400,7 +400,7 @@ JAP_pnr_kasumigaseki_diplomacy_category = {
 			#remove_targeted_decision = { target = TIB decision = JAP_pnr_muslim_buddhism_volunteer_TIB_decision }
 		}
 	}
-### Indonicia War ###
+### Vitnam War ###
 	JAP_pnr_indonicia_support_volunteer_2_decision = {
 		icon = GFX_decision_generic_civil_support
 		allowed = { always = no }
@@ -486,6 +486,31 @@ JAP_pnr_kasumigaseki_diplomacy_category = {
 		days_remove = 49
 		remove_effect = {
 			VIN = { country_event = { id = indochina_events.29 days = 3 } }
+		}
+	}
+### Indonicia War ###
+	JAP_pnr_support_INS_volunteer_decision = {
+		icon = GFX_decision_onmap_recruit_operative
+		allowed = { always = no }
+		visible = { check_variable = { JAP_pnr_kd_events^9 = 1 } }
+		fire_only_once = yes
+		available = {
+			INS = { exists = yes }
+			INS = { has_war_with = DEI }
+		}
+		ai_will_do = { factor = 50 }
+		priority = 99
+		cost = 10
+		days_remove = 120
+		modifier = {
+			experience_gain_army = 0.01
+		}
+		complete_effect = {
+			add_relation_modifier = { target = INS modifier = volunteer_limit_plus_2 }
+			INS = { set_country_flag = JAP_pnr_supported_by_JAP_flag }
+		}
+		remove_effect = {
+			remove_relation_modifier = { target = INS modifier = volunteer_limit_plus_2 }
 		}
 	}
 ### Indian Civil War ###

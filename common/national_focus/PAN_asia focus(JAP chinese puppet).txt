@@ -1,5 +1,5 @@
 focus_tree = {
-	id = panAsia
+	id = panAsia_chi_focus
 	country = {
 		factor = 0
 	}
@@ -8,10 +8,13 @@ focus_tree = {
 		id = panasia_chinese_reborn
 		x = 11
 		y = 2
-		cost = 3
+		cost = 0
 		icon = GFX_focus_generic_asia_liberation
 		continue_if_invalid = no
 		cancel_if_invalid = yes
+		available = {
+			always = no
+		}
 	}
 	focus = {
 		id = panasia_repairing_the_post_war_economy
@@ -33,12 +36,12 @@ focus_tree = {
 		id = panasia_support_entrepreneurs
 		x = 10
 		y = 9
-		cost = 7
+		cost = 6
 		icon = GFX_goal_capitalist_system
 		continue_if_invalid = no
 		cancel_if_invalid = yes
 		prerequisite = {
-			focus = panasia_repairing_the_post_war_economy
+			focus = pnr_seize_funds_during_war
 		}
 	}
 	focus = {
@@ -46,7 +49,7 @@ focus_tree = {
 		x = 9
 		y = 5
 		cost = 6
-		icon = GFX_goal_QIE_confucianism
+		icon = GFX_goal_China_twelve_symbols
 		continue_if_invalid = no
 		cancel_if_invalid = yes
 		mutually_exclusive = {
@@ -58,20 +61,22 @@ focus_tree = {
 	}
 	focus = {
 		id = panasia_the_dream_of_pan_asia
-		x = 14
-		y = 9
-		cost = 7
+		x = 15
+		y = 7
+		cost = 5
+		icon = GFX_goal_chi_towards_true_love
 		continue_if_invalid = no
 		cancel_if_invalid = yes
 		prerequisite = {
-			focus = panasia_remember_the_great_man
+			focus = panasia_learn_from_excellent_cultures
 		}
 	}
 	focus = {
 		id = panasia_the_revolution_not_yet_completed
 		x = 15
 		y = 8
-		cost = 0
+		cost = 6
+		icon = GFX_focus_generic_worker_expansion
 		continue_if_invalid = no
 		cancel_if_invalid = yes
 		prerequisite = {
@@ -80,29 +85,24 @@ focus_tree = {
 	}
 	focus = {
 		id = panasia_the_colour_is_yellow
-		x = 10
+		x = 12
 		y = 3
-		cost = 7
+		cost = 5
 		icon = GFX_focus_JAP_pnr_greater_east_asian_harmony
 		continue_if_invalid = no
 		cancel_if_invalid = yes
-		mutually_exclusive = {
-			focus = panasia_surging_red_tide
-		}
 		prerequisite = {
 			focus = panasia_chinese_reborn
 		}
 	}
 	focus = {
 		id = panasia_surging_red_tide
-		x = 12
+		x = 10
 		y = 3
-		cost = 0
+		cost = 5
+		icon = GFX_goal_QIE_confucianism
 		continue_if_invalid = no
 		cancel_if_invalid = yes
-		mutually_exclusive = {
-			focus = panasia_the_colour_is_yellow
-		}
 		prerequisite = {
 			focus = panasia_chinese_reborn
 		}
@@ -111,18 +111,19 @@ focus_tree = {
 		id = panasia_seeking_economic_alliance
 		x = 12
 		y = 9
-		cost = 0
+		cost = 6
+		icon = GFX_goal_ANQ_okura_bank_loans_2
 		continue_if_invalid = no
 		cancel_if_invalid = yes
 		prerequisite = {
-			focus = panasia_repairing_the_post_war_economy
+			focus = pnr_seize_funds_during_war
 		}
 	}
 	focus = {
 		id = panasia_land_of_benevolent_rule_and_peace
 		x = 9
 		y = 8
-		cost = 7
+		cost = 6
 		icon = GFX_focus_pnr_generic_chinese_destiny
 		continue_if_invalid = no
 		cancel_if_invalid = yes
@@ -134,19 +135,26 @@ focus_tree = {
 		id = panasia_seeking_national_legitimacy
 		x = 11
 		y = 4
-		cost = 0
+		cost = 6
+		icon = GFX_focus_CHI_a_new_middle_kingdom
 		continue_if_invalid = no
 		cancel_if_invalid = yes
 		prerequisite = {
-			focus = panasia_the_colour_is_yellow
 			focus = panasia_surging_red_tide
+		}
+		completion_reward = {
+			add_political_power = 50
+		}
+		prerequisite = {
+			focus = panasia_the_colour_is_yellow
 		}
 	}
 	focus = {
 		id = panasia_revolution_over_nation
 		x = 13
 		y = 5
-		cost = 0
+		cost = 6
+		icon = GFX_goal_ANQ_panasian
 		continue_if_invalid = no
 		cancel_if_invalid = yes
 		mutually_exclusive = {
@@ -160,7 +168,8 @@ focus_tree = {
 		id = panasia_sacrifice_oneself_for_idea
 		x = 8
 		y = 6
-		cost = 0
+		cost = 5
+		icon = GFX_goal_authoritarian
 		continue_if_invalid = no
 		cancel_if_invalid = yes
 		prerequisite = {
@@ -171,7 +180,8 @@ focus_tree = {
 		id = panasia_universal_love
 		x = 10
 		y = 6
-		cost = 0
+		cost = 5
+		icon = GFX_goal_GXC_liangguang_piedmontism
 		continue_if_invalid = no
 		cancel_if_invalid = yes
 		prerequisite = {
@@ -182,7 +192,7 @@ focus_tree = {
 		id = panasia_founding_a_new_nation
 		x = 7
 		y = 8
-		cost = 0
+		cost = 6
 		icon = GFX_focus_pnr_generic_nike_goddness
 		continue_if_invalid = no
 		cancel_if_invalid = yes
@@ -194,7 +204,8 @@ focus_tree = {
 		id = panasia_reject_heterodoxy
 		x = 9
 		y = 7
-		cost = 0
+		cost = 5
+		icon = GFX_goal_LEP_coercion
 		continue_if_invalid = no
 		cancel_if_invalid = yes
 		prerequisite = {
@@ -205,7 +216,8 @@ focus_tree = {
 		id = panasia_power_of_the_masses
 		x = 12
 		y = 6
-		cost = 0
+		cost = 5
+		icon = GFX_goal_JAP_pan_asian
 		continue_if_invalid = no
 		cancel_if_invalid = yes
 		prerequisite = {
@@ -216,7 +228,8 @@ focus_tree = {
 		id = panasia_remember_the_great_man
 		x = 13
 		y = 7
-		cost = 0
+		cost = 5
+		icon = GFX_goal_chi_sun_legacy
 		continue_if_invalid = no
 		cancel_if_invalid = yes
 		prerequisite = {
@@ -227,7 +240,8 @@ focus_tree = {
 		id = panasia_grateful_liberator
 		x = 13
 		y = 8
-		cost = 0
+		cost = 6
+		icon = GFX_goal_japan_helmet
 		continue_if_invalid = no
 		cancel_if_invalid = yes
 		prerequisite = {
@@ -238,7 +252,8 @@ focus_tree = {
 		id = panasia_learn_from_excellent_cultures
 		x = 14
 		y = 6
-		cost = 0
+		cost = 5
+		icon = GFX_goal_PAN_Create_the_Universidad_de_Panama
 		continue_if_invalid = no
 		cancel_if_invalid = yes
 		prerequisite = {
@@ -249,7 +264,8 @@ focus_tree = {
 		id = panasia_follow_the_sage_feet
 		x = 7
 		y = 7
-		cost = 0
+		cost = 5
+		icon = GFX_goal_china_chinese_art_of_warfare
 		continue_if_invalid = no
 		cancel_if_invalid = yes
 		prerequisite = {
@@ -260,12 +276,42 @@ focus_tree = {
 		id = pnr_seize_funds_during_war
 		x = 11
 		y = 8
-		cost = 0
+		cost = 5
 		icon = GFX_focus_pnr_generic_seizing_money_0
 		continue_if_invalid = no
 		cancel_if_invalid = yes
 		prerequisite = {
 			focus = panasia_repairing_the_post_war_economy
+		}
+	}
+	focus = {
+		id = panasia_we_are_child_of_confusium
+		x = 8
+		y = 9
+		cost = 6
+		icon = GFX_goal_SHD_confucianism
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		prerequisite = {
+			focus = panasia_founding_a_new_nation
+		}
+		prerequisite = {
+			focus = panasia_land_of_benevolent_rule_and_peace
+		}
+	}
+	focus = {
+		id = panasia_ala_our_dream_for_this_world
+		x = 14
+		y = 9
+		cost = 6
+		icon = GFX_focus_CHI_cradle_of_civilization
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		prerequisite = {
+			focus = panasia_grateful_liberator
+		}
+		prerequisite = {
+			focus = panasia_the_revolution_not_yet_completed
 		}
 	}
 }
