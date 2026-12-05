@@ -190,7 +190,11 @@ focus_tree = {
 			focus = JAP_pnr_phasianus_versicolor
 		}
 		completion_reward = {
-			add_war_support = 0.1
+			add_named_threat = {
+				threat = 4
+				name = JAP_pnr_pruning_hooks_into_spears
+			}
+			add_ideas = JAP_rising_sun_idea_1
 		}
 		relative_position_id = JAP_pnr_the_peace_of_asia
 	}
@@ -859,6 +863,21 @@ focus_tree = {
 			focus = JAP_pnr_special_relationship_between_china_and_japan
 			focus = JAP_pnr_no_hope_of_reconciliation_remains
 		}
+		completion_reward = {
+			add_ideas = JAP_pnr_stand_with_fengtian_idea
+			activate_targeted_decision = {
+				decision = FNG_JAP_pnr_army_training
+				target = FNG
+			}
+			activate_targeted_decision = {
+				decision = FNG_JAP_pnr_support_offensive
+				target = FNG
+			}
+			activate_targeted_decision = {
+				decision = FNG_JAP_pnr_provide_planes
+				target = FNG
+			}
+		}
 		relative_position_id = JAP_pnr_kasumigaseki_diplomacy
 	}
 	focus = {
@@ -878,6 +897,10 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_ideas = JAP_pnr_yanshou_zhongli
+			hidden_effect = {
+				clr_country_flag = pnr_unlock_JAP_pnr_guirendengche_qinglong_zaoqiu_catgory
+				FNG = { set_country_flag = JAP_pnr_continental_policy_contacted_flag }
+			}
 		}
 		relative_position_id = JAP_pnr_kasumigaseki_diplomacy
 	}
@@ -943,6 +966,19 @@ focus_tree = {
 			focus = JAP_pnr_the_light_of_eastern_democracy
 		}
 		relative_position_id = JAP_pnr_the_peace_of_asia
+	}
+	focus = {
+		id = JAP_pnr_yellow_race_stands_united
+		x = -8
+		y = 28
+		cost = 3
+		icon = GFX_goal_ideology_social_democrat
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_stability = 0.1
+		}
+		relative_position_id = JAP_pnr_kasumigaseki_diplomacy
 	}
 	focus = {
 		id = JAP_pnr_smash_the_legation_city
@@ -1131,6 +1167,42 @@ focus_tree = {
 		relative_position_id = JAP_pnr_kasumigaseki_diplomacy
 	}
 	focus = {
+		id = JAP_pnr_unable_to_move_a_single_step
+		x = 38
+		y = 16
+		cost = 3
+		icon = GFX_goal_generic_more_territorial_claims
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			every_army_leader = {
+				add_timed_unit_leader_trait = {
+					trait = trait_determined
+					days = 180
+				}
+			}
+		}
+		available = {
+			has_country_flag = pnr_mainland_campaign_has_reached_stalemate
+		}
+	}
+	focus = {
+		id = JAP_pnr_pick_up_the_bamboo_spear
+		x = -3
+		y = 8
+		cost = 3
+		icon = GFX_goal_JAP_Yokuseiha
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		allow_branch = {
+			has_country_flag = pnr_sei_min_tomei_flag
+		}
+		prerequisite = {
+			focus = JAP_pnr_phasianus_versicolor
+		}
+		relative_position_id = JAP_pnr_unable_to_move_a_single_step
+	}
+	focus = {
 		id = JAP_pnr_operation_night_sakura
 		x = -2
 		y = 2
@@ -1308,7 +1380,8 @@ focus_tree = {
 			focus = JAP_pnr_surrounding_from_the_north
 		}
 		completion_reward = {
-			custom_effect_tooltip = JAP_pnr_northern_breakwater_tt
+			custom_effect_tooltip = pnr_more_actions_in_kd_tt
+			custom_effect_tooltip = JAP_pnr_kd_events7
 		}
 		available = {
 			has_completed_focus = JAP_pnr_asian_solidarity_agreement
@@ -1440,26 +1513,6 @@ focus_tree = {
 			}
 		}
 		relative_position_id = JAP_pnr_kasumigaseki_diplomacy
-	}
-	focus = {
-		id = JAP_pnr_unable_to_move_a_single_step
-		x = 38
-		y = 16
-		cost = 3
-		icon = GFX_goal_generic_more_territorial_claims
-		continue_if_invalid = no
-		cancel_if_invalid = yes
-		completion_reward = {
-			every_army_leader = {
-				add_timed_unit_leader_trait = {
-					trait = trait_determined
-					days = 180
-				}
-			}
-		}
-		available = {
-			has_country_flag = pnr_mainland_campaign_has_reached_stalemate
-		}
 	}
 	focus = {
 		id = JAP_pnr_the_peace_of_nakatsukuni
@@ -1760,9 +1813,6 @@ focus_tree = {
 		prerequisite = {
 			focus = JAP_pnr_reassess_mainland_policy
 		}
-		completion_reward = {
-			unlock_decision_category_tooltip = JAP_pnr_shanghai_strike_category
-		}
 		available = {
 			has_global_flag = LEP_collapse
 		}
@@ -1866,6 +1916,23 @@ focus_tree = {
 		cancel_if_invalid = yes
 		prerequisite = {
 			focus = JAP_pnr_resist_the_tyrannical_monarch
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					has_idea = JAP_rising_sun_idea_3
+				}
+				swap_ideas = {
+					remove_idea = JAP_rising_sun_idea_3
+					add_idea = JAP_rising_sun_idea_4
+				}
+			}
+			else = {
+				swap_ideas = {
+					remove_idea = JAP_rising_sun_idea_1
+					add_idea = JAP_rising_sun_idea_2
+				}
+			}
 		}
 		relative_position_id = JAP_pnr_pruning_hooks_into_spears
 	}
@@ -2265,6 +2332,18 @@ focus_tree = {
 		prerequisite = {
 			focus = JAP_pnr_smash_the_legation_city
 		}
+		completion_reward = {
+			unlock_decision_tooltip = JAP_pnr_pan_asianism
+			unlock_decision_tooltip = JAP_pnr_harmony_and_reconciliation
+			unlock_decision_tooltip = JAP_pnr_unity_through_peace
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = pnr_reduce_lost_decade_tt
+			add_power_balance_value = {
+				id = JAP_hero_et_gangster_bop
+				value = 0.2
+				tooltip_side = JAP_pnr_bop_hero
+			}
+		}
 		relative_position_id = JAP_pnr_kasumigaseki_diplomacy
 	}
 	focus = {
@@ -2282,6 +2361,10 @@ focus_tree = {
 			focus = JAP_pnr_smash_the_legation_city
 		}
 		completion_reward = {
+			unlock_decision_tooltip = JAP_pnr_pan_asianism
+			unlock_decision_tooltip = JAP_pnr_harmony_and_reconciliation
+			unlock_decision_tooltip = JAP_pnr_unity_through_peace
+			custom_effect_tooltip = tooltip_white_line
 			custom_effect_tooltip = pnr_reduce_lost_decade_tt
 			add_power_balance_value = {
 				id = JAP_hero_et_gangster_bop
@@ -2814,6 +2897,26 @@ focus_tree = {
 		relative_position_id = JAP_pnr_neo_state_shinto
 	}
 	focus = {
+		id = JAP_pnr_black_monday_arrives_in_the_east
+		x = 25
+		y = 0
+		cost = 7
+		icon = GFX_goal_bankruptcy
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_stability = -0.05
+			country_event = {
+				id = JAP_pnr_earlygame.13
+				days = 7
+			}
+		}
+		available = {
+			has_country_flag = RUS_Black_Monday_Happened
+			#has_country_flag = JAP_pnr_1936_election_has_concluded
+		}
+	}
+	focus = {
 		id = JAP_pnr_theory_of_military_civilian_vertical_integration
 		x = -3
 		y = 1
@@ -3073,6 +3176,10 @@ focus_tree = {
 			focus = JAP_pnr_destiny_of_dragon
 		}
 		completion_reward = {
+			add_timed_idea = {
+				idea = RUS_anti_partisan_guard
+				days = 730
+			}
 			every_owned_state = {
 				limit = {
 					is_china_claim_area = yes
@@ -3184,6 +3291,30 @@ focus_tree = {
 		cancel_if_invalid = yes
 		prerequisite = {
 			focus = JAP_pnr_pruning_hooks_into_spears
+		}
+		completion_reward = {
+			every_state = {
+				limit = {
+					is_core_of = SSI
+					is_claim_or_core_of_ROOT = no
+					owner = {
+						NOT = {
+							is_ally_with = ROOT
+						}
+						NOT = {
+							has_non_aggression_pact_with = ROOT
+						}
+						NOT = {
+							has_guaranteed = ROOT
+						}
+						NOT = {
+							is_guaranteed_by = ROOT
+						}
+						is_in_same_economic_sphere_as_ROOT = no
+					}
+				}
+				add_claim_by = ROOT
+			}
 		}
 		relative_position_id = JAP_pnr_pruning_hooks_into_spears
 	}
@@ -3906,6 +4037,7 @@ focus_tree = {
 				amount = 100
 				producer = JAP
 			}
+			add_one_random_dockyard = yes
 		}
 		relative_position_id = JAP_pnr_the_shadow_of_war
 	}
@@ -4206,26 +4338,6 @@ focus_tree = {
 		relative_position_id = JAP_pnr_the_shadow_of_war
 	}
 	focus = {
-		id = JAP_pnr_black_monday_arrives_in_the_east
-		x = 25
-		y = 0
-		cost = 7
-		icon = GFX_goal_bankruptcy
-		continue_if_invalid = no
-		cancel_if_invalid = yes
-		completion_reward = {
-			add_stability = -0.05
-			country_event = {
-				id = JAP_pnr_earlygame.13
-				days = 7
-			}
-		}
-		available = {
-			has_country_flag = RUS_Black_Monday_Happened
-			#has_country_flag = JAP_pnr_1936_election_has_concluded
-		}
-	}
-	focus = {
 		id = JAP_pnr_heavy_artillery_production_expansion
 		x = 0
 		y = 2
@@ -4359,13 +4471,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			JAP_pnr_fleet_plan_landing_and_anti_landing_effect = yes
-			add_tech_bonus = {
-				name = JAP_pnr_landing_and_anti_landing
-				bonus = 0.75
-				ahead_reduction = 1
-				uses = 1
-				category = marine_tech
-			}
+			enable_tech_marine_bonus = yes
 		}
 		relative_position_id = JAP_pnr_the_shadow_of_war
 	}
@@ -6111,22 +6217,6 @@ focus_tree = {
 		relative_position_id = JAP_pnr_asian_solidarity_agreement
 	}
 	focus = {
-		id = JAP_pnr_pick_up_the_bamboo_spear
-		x = -3
-		y = 8
-		cost = 3
-		icon = GFX_goal_JAP_Yokuseiha
-		continue_if_invalid = no
-		cancel_if_invalid = yes
-		allow_branch = {
-			has_country_flag = pnr_sei_min_tomei_flag
-		}
-		prerequisite = {
-			focus = JAP_pnr_phasianus_versicolor
-		}
-		relative_position_id = JAP_pnr_unable_to_move_a_single_step
-	}
-	focus = {
 		id = JAP_pnr_work_to_stop_war
 		x = 1
 		y = 1
@@ -6222,7 +6312,6 @@ focus_tree = {
 		completion_reward = {
 			custom_effect_tooltip = pnr_more_actions_in_kd_tt
 			custom_effect_tooltip = JAP_pnr_kd_events2
-			custom_effect_tooltip = JAP_pnr_kd_events7
 		}
 		relative_position_id = JAP_pnr_kasumigaseki_diplomacy
 	}
@@ -7648,19 +7737,6 @@ focus_tree = {
 			add_ideas = JAP_pnr_restrained_enterprises
 		}
 		relative_position_id = JAP_pnr_second_restoration
-	}
-	focus = {
-		id = JAP_pnr_yellow_race_stands_united
-		x = -8
-		y = 28
-		cost = 3
-		icon = GFX_goal_ideology_social_democrat
-		continue_if_invalid = no
-		cancel_if_invalid = yes
-		completion_reward = {
-			add_stability = 0.1
-		}
-		relative_position_id = JAP_pnr_kasumigaseki_diplomacy
 	}
 	focus = {
 		id = JAP_pnr_ignite_the_embers_of_the_xinhai_revolution
@@ -10504,20 +10580,8 @@ focus_tree = {
 			focus = JAP_pnr_acquire_strategic_resources
 		}
 		completion_reward = {
-			if = {
-				limit = {
-					has_dlc_aat = no
-				}
-				add_political_power = 75
-			}
-			else = {
-				every_military_industrial_organization = {
-					limit = {
-						is_mio_available = yes
-					}
-					add_mio_funds_gain_factor = 0.1
-				}
-			}
+			add_political_power = 40
+			add_one_random_military_factory = yes
 		}
 		relative_position_id = JAP_pnr_the_shadow_of_war
 	}
@@ -10566,7 +10630,6 @@ focus_tree = {
 					level = 2
 				}
 			}
-			add_one_random_military_factory = yes
 		}
 		relative_position_id = JAP_pnr_the_shadow_of_war
 	}
@@ -10582,7 +10645,15 @@ focus_tree = {
 			focus = JAP_pnr_pax_nipponica
 		}
 		completion_reward = {
-			add_one_random_military_factory = yes
+			every_military_industrial_organization = {
+				limit = {
+					is_mio_available = yes
+				}
+				unlock_mio_trait_tooltip = {
+					trait = JAP_mio_armor_shared_5
+					show_modifiers = yes
+				}
+			}
 		}
 		relative_position_id = JAP_pnr_the_shadow_of_war
 	}
@@ -12863,6 +12934,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_one_random_synthetic_refinery = yes
+			add_one_random_synthetic_refinery = yes
 			custom_effect_tooltip = tooltip_white_line
 			add_tech_bonus = {
 				name = JAP_pnr_suppress_the_non_citizens
@@ -14443,11 +14515,14 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_to_variable = { JAP_pnr_mio_var = 1 }
-			add_tech_bonus = {
-				name = JAP_pnr_improve_production_efficiency
-				bonus = 0.66
-				uses = 1
-				category = cat_production
+			every_military_industrial_organization = {
+				limit = {
+					is_mio_available = yes
+				}
+				unlock_mio_trait_tooltip = {
+					trait = JAP_mio_armor_shared_3
+					show_modifiers = no
+				}
 			}
 			custom_effect_tooltip = tooltip_white_line
 			activate_targeted_decision = {
@@ -14523,7 +14598,7 @@ focus_tree = {
 			}
 			add_tech_bonus = {
 				name = JAP_nationalise_the_railways
-				bonus = 1
+				bonus = 0.5
 				ahead_reduction = 1.5
 				uses = 1
 				category = train_tech
@@ -14558,6 +14633,7 @@ focus_tree = {
 				JAP_mio_kokka_soudashou_var = 3
 			}
 			custom_effect_tooltip = JAP_pnr_industrial_control_law_tt
+			custom_effect_tooltip = tooltip_white_line
 			JAP_pnr_guide_invisible_finger_idea_update = yes
 			activate_targeted_decision = {
 				decision = JAP_pnr_nippon_carbide_industries
@@ -16107,7 +16183,7 @@ focus_tree = {
 		completion_reward = {
 			add_tech_bonus = {
 				name = JAP_pnr_support_the_army_front_line
-				bonus = 1
+				bonus = 0.75
 				uses = 1
 				category = cat_air_guns
 			}
@@ -16671,10 +16747,18 @@ focus_tree = {
 			focus = JAP_pnr_siege_of_the_ottomans
 		}
 		completion_reward = {
+			JAP_pnr_offensive_realpolitik_update = yes
 			give_guarantee = MON
 			RUS = {
-				give_guarantee = MON
+				add_opinion_modifier = {
+					target = JAP
+					modifier = KR_hates_govt
+				}
 			}
+		}
+		available = {
+			has_completed_focus = JAP_pnr_asian_solidarity_agreement
+			NOT = { has_war_with = RUS }
 		}
 		relative_position_id = JAP_pnr_kasumigaseki_diplomacy
 	}

@@ -2366,12 +2366,54 @@ country_event = { # 经济支援？
     timeout_days = 14
     option = { # 我们当然接受。
         name = JAP_pnr_kg.101.a
-        ai_chance = { factor = 1 }
+        ai_chance = {
+            base = 0
+            modifier = {
+                china_alignment_northern_zhili = yes
+                add = 70
+            }
+            modifier = {
+                china_alignment_southern_zhili = yes
+                add = 70
+            }
+            modifier = {
+                china_alignment_manchu_qing = yes
+                add = 70
+            }
+            modifier = {
+                china_alignment_beiyang = yes
+                add = 50
+            }
+            modifier = {
+                china_alignment_federalists = yes
+                add = 30
+            }
+            modifier = {
+                china_alignment_chinese_southern_republican = yes
+                add = 30
+            }
+            modifier = {
+                china_alignment_fengtian = yes
+                add = 30
+            }
+            modifier = {
+                china_alignment_left_kuomintang = yes
+                add = 0
+            }
+            modifier = {
+                china_alignment_right_kuomintang = yes
+                add = 0
+            }
+            modifier = {
+                china_alignment_geacps = yes
+                add = 1000
+            }
+        }
         set_country_flag = JAP_pnr_continental_policy_contacted_flag
     }
     option = { # [JAP.GetName]一定没安好心。
         name = JAP_pnr_kg.101.b
-        ai_chance = { factor = 1 }
+        ai_chance = { base = 30 }
     }
 }
 
@@ -7707,6 +7749,7 @@ country_event = { # 自己人
         activate_targeted_decision = { target = ETS decision = JAP_pnr_ets_yunshu_huangjin_decision }
         activate_targeted_decision = { target = ETS decision = JAP_pnr_ets_cong_kabuer_tigong_wuqi_decision }
         activate_targeted_decision = { target = ETS decision = JAP_pnr_ets_tigong_jinji_jiekuan_decision }
+        ETS = { country_event = japan_foreign_events.8 days = 3 }
         if = {
             limit = { has_completed_focus = JAP_pnr_siege_of_the_ottomans }
             activate_targeted_decision = { target = ETS decision = JAP_pnr_ets_chiyuan_tongbao_minzu_decision }
@@ -7838,18 +7881,20 @@ country_event = { # 日升时分
         }
         custom_effect_tooltip = tooltip_white_line
         activate_targeted_decision = { target = PRF decision = JAP_pnr_PRF_offer_mil_factory_decision }
+        activate_targeted_decision = { target = PRF decision = JAP_pnr_secret_support_weapon_to_PRF_decision }
         activate_targeted_decision = { target = HND decision = JAP_pnr_HND_offer_mil_factory_decision }
+        activate_targeted_decision = { target = HND decision = JAP_pnr_secret_support_weapon_to_HND_decision }
         if = {
             limit = { has_completed_focus = JAP_pnr_support_the_princely_federation }
             activate_targeted_decision = { target = PRF decision = JAP_pnr_PRF_support_volunteer_2_decision }
             activate_targeted_decision = { target = PRF decision = JAP_pnr_PRF_arm_training_decision }
-            activate_targeted_decision = { target = PRF decision = JAP_pnr_secret_support_weapon_to_PRF_decision }
+            activate_targeted_decision = { target = PRF decision = JAP_pnr_send_military_decision }
         }
         else_if = {
             limit = { has_completed_focus = JAP_pnr_support_the_azad_hind }
             activate_targeted_decision = { target = HND decision = JAP_pnr_HND_support_volunteer_2_decision }
             activate_targeted_decision = { target = HND decision = JAP_pnr_HND_arm_training_decision }
-            activate_targeted_decision = { target = HND decision = JAP_pnr_secret_support_weapon_to_HND_decision }
+            activate_targeted_decision = { target = HND decision = JAP_pnr_send_military_decision }
         }
     }
 }
@@ -7881,7 +7926,7 @@ country_event = { # 大暴风
         activate_targeted_decision = { target = KHI decision = JAP_pnr_cong_kabuer_zhiyuan_decision }
         activate_targeted_decision = { target = TRK decision = JAP_pnr_cong_kabuer_zhiyuan_decision }
         if = {
-            limit = { has_completed_focus = JAP_pnr_siege_of_the_ottomans }
+            limit = { has_completed_focus = JAP_pnr_northern_breakwater }
             activate_targeted_decision = { target = KHI decision = JAP_pnr_KHI_support_volunteer_1_decision }
             activate_targeted_decision = { target = TRK decision = JAP_pnr_TRK_support_volunteer_1_decision }
             activate_targeted_decision = { target = ETS decision = JAP_pnr_calling_ets_come_to_help_friends_decision }
@@ -7934,9 +7979,12 @@ country_event = { # 外道之王
         activate_targeted_decision = { target = TIB decision = JAP_pnr_muslim_buddhism_volunteer_TIB_decision }
         activate_targeted_decision = { target = XSM decision = JAP_pnr_muslim_buddhism_volunteer_XSM_decision }
         activate_targeted_decision = { target = SHX decision = JAP_pnr_muslim_buddhism_volunteer_SHX_decision }
+        activate_targeted_decision = { target = JAP decision = JAP_pnr_xibeizhanzheng_training_decision }
         if = {
             limit = { has_completed_focus = JAP_pnr_reassess_mainland_policy }
-            activate_targeted_decision = { target = JAP decision = JAP_pnr_xibeizhanzheng_training_decision }
+            activate_targeted_decision = { target = TIB decision = JAP_pnr_send_military_decision }
+            activate_targeted_decision = { target = XSM decision = JAP_pnr_send_military_decision }
+            activate_targeted_decision = { target = SHX decision = JAP_pnr_send_military_decision }
         }
         hidden_effect = {
             TIB = { add_ideas = jiance_xibeizhanzheng_idea }

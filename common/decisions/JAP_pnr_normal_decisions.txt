@@ -1338,6 +1338,88 @@ JAP_pnr_shanghai_strike_category = { #1936.2 ANQ support
 				}
 			}
 		}
+	### Propaganda war against China ###
+		JAP_pnr_pan_asianism = {
+			icon = GFX_decision_generic_speech
+			visible = {
+				any_enemy_country = { is_chinese_tag = yes }
+				OR = {
+					has_completed_focus = JAP_pnr_special_relationship_between_china_and_japan
+					has_completed_focus = JAP_pnr_no_hope_of_reconciliation_remains
+				}
+			}
+			cost = 30
+			ai_will_do = { base = 100 }
+			fire_only_once = yes
+			complete_effect = {
+				log = "[GetLogRoot]: Decision complete JAP_pan_asianism"
+				custom_effect_tooltip = JAP_peace_effects
+				effect_tooltip = { add_ideas = JAP_sabotage_1 }
+				hidden_effect = {
+					every_enemy_country = {
+						limit = {
+							is_in_array = { global.china_tags_array = THIS }
+						}
+						country_event = japan_foreign_events.604
+					}
+				}
+			}
+			fixed_random_seed = no
+		}
+		JAP_pnr_harmony_and_reconciliation = {
+			icon = GFX_decision_SWI_support_humanitarian_efforts
+			visible = {
+				any_enemy_country = { is_chinese_tag = yes }
+				OR = {
+					has_completed_focus = JAP_pnr_special_relationship_between_china_and_japan
+					has_completed_focus = JAP_pnr_no_hope_of_reconciliation_remains
+				}
+			}
+			cost = 30
+			ai_will_do = { base = 100 }
+			fire_only_once = yes
+			complete_effect = {
+				log = "[GetLogRoot]: Decision complete JAP_harmony_and_reconciliation"
+				custom_effect_tooltip = JAP_peace_effects
+				effect_tooltip = { add_ideas = JAP_sabotage_2 }
+				hidden_effect = {
+					every_enemy_country = {
+						limit = {
+							is_in_array = { global.china_tags_array = THIS }
+						}
+						country_event = japan_foreign_events.605
+					}
+				}
+			}
+			fixed_random_seed = no
+		}
+		JAP_pnr_unity_through_peace = {
+			icon = GFX_decision_hol_war_on_pacifism
+			visible = {
+				any_enemy_country = { is_chinese_tag = yes }
+				OR = {
+					has_completed_focus = JAP_pnr_special_relationship_between_china_and_japan
+					has_completed_focus = JAP_pnr_no_hope_of_reconciliation_remains
+				}
+			}
+			cost = 30
+			ai_will_do = { base = 100 }
+			fire_only_once = yes
+			complete_effect = {
+				log = "[GetLogRoot]: Decision complete JAP_unity_through_peace"
+				custom_effect_tooltip = JAP_peace_effects
+				effect_tooltip = { add_ideas = JAP_sabotage_3 }
+				hidden_effect = {
+					every_enemy_country = {
+						limit = {
+							is_in_array = { global.china_tags_array = THIS }
+						}
+						country_event = japan_foreign_events.606
+					}
+				}
+			}
+			fixed_random_seed = no
+		}
 	### After War Split China ###
 		JAP_pnr_split_QIE_decision = { #大中华帝国
 			icon = GFX_decision_jap_conquer_china

@@ -227,6 +227,48 @@ ideas = {
 				global_building_slots_factor = 0.05
 			}
 		}
+		JAP_pnr_kokka_soudashou_bonus_idea = {
+			picture = generic_planning
+			allowed = { always = no }
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.10
+			}
+		}
+		JAP_pnr_kokka_soudashou_bonus_idea_1 = {
+			picture = generic_planning
+			allowed = { always = no }
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.10
+				production_speed_buildings_factor = 0.05
+			}
+		}
+		JAP_pnr_kokka_soudashou_bonus_idea_2 = {
+			picture = generic_planning
+			allowed = { always = no }
+			modifier = {
+				production_speed_buildings_factor = 0.10
+				production_factory_efficiency_gain_factor = 0.10
+			}
+		}
+		JAP_pnr_kokka_soudashou_bonus_idea_3 = {
+			picture = generic_planning
+			allowed = { always = no }
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.10
+				production_speed_buildings_factor = 0.10
+				production_factory_max_efficiency_factor = 0.10
+			}
+		}
+		JAP_pnr_kokka_soudashou_bonus_idea_4 = {
+			picture = generic_planning
+			allowed = { always = no }
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.10
+				production_speed_buildings_factor = 0.10
+				production_factory_max_efficiency_factor = 0.10
+				industrial_capacity_factory = 0.10
+			}
+		}
 		JAP_pnr_asia_european_international_railway_idea = {
 			picture = NOR_passport_union_idea
 			allowed = { always = no }
@@ -592,7 +634,6 @@ ideas = {
 			modifier = {
 				send_volunteer_size = 3
 				guarantee_cost = -0.25
-				consumer_goods_factor = -0.10
 				opinion_gain_monthly_factor = 0.20
 				embargo_cost_factor = -0.20
 				experience_gain_army = 0.06
@@ -839,7 +880,10 @@ ideas = {
 			picture = JAP_pnr_japanese_investment
 			allowed = { always = no }
 			available = {
-				any_enemy_country = { is_chinese_tag = no }
+				any_other_country = {
+					is_chinese_tag = yes
+					NOT = { has_war_with = JAP }
+				}
 			}
 			modifier = {
 				enemy_justify_war_goal_time = 1.5

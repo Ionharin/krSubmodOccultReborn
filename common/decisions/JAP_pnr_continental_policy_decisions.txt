@@ -1,357 +1,27 @@
 JAP_pnr_continental_policy_category = {
-		JAP_pnr_support_chinese_separatists = {
-		icon = generic_prepare_civil_war
-
-		allowed = { always = yes }
-		available = {
-			FROM = {
-				NOT = { has_war_with = FNG }
-			}
-		}
-		
-
-		cost = 50
-		ai_will_do = { factor = 2 }
-
-		complete_effect = {
-			log = "[GetLogRoot][GetLogFrom]: Decision complete support_chinese_separatists"
-			FROM = {
-				country_event = japan_foreign_events.7
-			}
-			custom_effect_tooltip = chinese_tag_must_agree
-			effect_tooltip = {
-				FROM = {
-					add_ideas = JAP_chinese_separatist_support
-				}
-			}
-		}
-		fixed_random_seed = no
-	}
-
-	JAP_pnr_send_ETS_tartar_guy = {
-		icon = generic_prepare_civil_war
-
-		allowed = { always = yes }
-		available = {
-			NOT = { has_war_with = FROM }
-		}
-		
-		fire_only_once = yes
-		cost = 10
-		ai_will_do = { factor = 4 }
-
-		complete_effect = {
-			log = "[GetLogRoot][GetLogFrom]: Decision complete send_ETS_tartar_guy"
-			ETS = {
-				country_event = japan_foreign_events.8
-			}
-			custom_effect_tooltip = ETS_will_discuss_this
-		}
-		fixed_random_seed = no
-	}
-	JAP_pnr_pan_asianism = {
-		icon = generic_prepare_civil_war
-
-		allowed = { always = yes }
-		available = {
-			has_war_with = CHN
-			608 = { is_controlled_by_ROOT_or_ally = yes }
-			613 = { is_controlled_by_ROOT_or_ally = yes }
-		}
-		
-		cost = 40
-
-		ai_will_do = { base = 100 }
-
-		fire_only_once = yes
-
-		complete_effect = {
-			log = "[GetLogRoot]: Decision complete JAP_pan_asianism"
-			custom_effect_tooltip = JAP_peace_effects
-			effect_tooltip = { add_ideas = JAP_sabotage_1 }
-			hidden_effect = {
-				every_enemy_country = {
-					limit = {
-						is_in_array = { global.china_tags_array = THIS }
-					}
-					country_event = japan_foreign_events.604
-				}
-			}
-		}
-		fixed_random_seed = no
-	}
-	JAP_pnr_harmony_and_reconciliation = {
-		icon = generic_prepare_civil_war
-
-		allowed = { always = yes }
-		available = {
-			has_war_with = CHN
-			608 = { is_controlled_by_ROOT_or_ally = yes }
-			613 = { is_controlled_by_ROOT_or_ally = yes }
-		}
-		
-
-		cost = 40
-
-		ai_will_do = { base = 100 }
-
-		fire_only_once = yes
-
-		complete_effect = {
-			log = "[GetLogRoot]: Decision complete JAP_harmony_and_reconciliation"
-			custom_effect_tooltip = JAP_peace_effects
-			effect_tooltip = { add_ideas = JAP_sabotage_2 }
-			hidden_effect = {
-				every_enemy_country = {
-					limit = {
-						is_in_array = { global.china_tags_array = THIS }
-					}
-					country_event = japan_foreign_events.605
-				}
-			}
-		}
-		fixed_random_seed = no
-	}
-	JAP_pnr_unity_through_peace = {
-		icon = generic_prepare_civil_war
-
-		allowed = { always = yes }
-		available = {
-			has_war_with = CHN
-			608 = { is_controlled_by_ROOT_or_ally = yes }
-			613 = { is_controlled_by_ROOT_or_ally = yes }
-		}
-		
-
-		cost = 40
-
-		ai_will_do = { base = 100 }
-
-		fire_only_once = yes
-
-		complete_effect = {
-			log = "[GetLogRoot]: Decision complete JAP_unity_through_peace"
-			custom_effect_tooltip = JAP_peace_effects
-			effect_tooltip = { add_ideas = JAP_sabotage_3 }
-			hidden_effect = {
-				every_enemy_country = {
-					limit = {
-						is_in_array = { global.china_tags_array = THIS }
-					}
-					country_event = japan_foreign_events.606
-				}
-			}
-		}
-		fixed_random_seed = no
-	}
-	JAP_pnr_finish_off_stragglers = {
-		icon = GFX_decision_jap_conquer_china
-
-		allowed = { always = no } #activated by focus JAP_continental_warfare
-
-		available = {
-			NOT = { has_non_aggression_pact_with = FROM }
-			NOT = { has_guaranteed = FROM }
-			NOT = { is_guaranteed_by = FROM }
-			FROM = { is_working_with_JAP = no }
-		}
-
-		cancel_trigger = {
-			OR = {
-				NOT = { can_declare_war_on = FROM }
-				has_wargoal_against = FROM
-				has_global_flag = JAP_defeated_by_china
-				has_non_aggression_pact_with = FROM
-				has_guaranteed = FROM
-				is_guaranteed_by = FROM
-				FROM = { is_working_with_JAP = yes }
-			}
-		}
-
-		target_trigger = {
-			can_declare_war_on = FROM
-			NOT = { has_wargoal_against = FROM }
-			NOT = { has_global_flag = JAP_defeated_by_china }
-		}
-
-		cost = 35
-		days_remove = 30
-		war_with_target_on_remove = yes
-
-		ai_will_do = {
-			factor = 100
-			modifier = {
-				factor = 0
-				country_is_in_dangerous_war = yes
-			}
-			modifier = {
-				factor = 0
-				FROM = { default_attack_AI_trigger_consider_naval_strength = yes }
-			}
-		}
-
-		cancel_effect = {
-			log = "[GetLogRoot][GetLogFrom]: Decision cancel JAP_finish_off_stragglers"
-			clear_decision_attack_AI = yes
-			hidden_effect = { add_political_power = 35 }
-		}
-
-		complete_effect = {
-			log = "[GetLogRoot][GetLogFrom]: Decision complete JAP_finish_off_stragglers"
-			FROM = { incoming_war_notification_effect = yes }
-			setup_decision_attack_AI = yes
-		}
-
-		remove_effect = {
-			log = "[GetLogRoot][GetLogFrom]: Decision remove JAP_finish_off_stragglers"
-			clear_decision_attack_AI = yes
-			create_wargoal = {
-				target = FROM
-				type = annex_everything
-			}
-		}
-		fixed_random_seed = no
-	}
-	JAP_pnr_campaign_into_frontier = {
-		icon = GFX_decision_jap_conquer_china
-
-		allowed = { always = no } #activated by focus JAP_continental_warfare
-
-		available = {
-			second_weltkrieg_has_begun = yes
-			NOT = {
-				has_non_aggression_pact_with = FROM
-				has_guaranteed = FROM
-				is_guaranteed_by = FROM
-				is_ally_with = FROM
-			}
-			if = {
-				limit = {
-					FNG = {
-						exists = yes
-						is_working_with_JAP = yes
-					}
-				}
-				OR = {
-					#This decision exists basically because faction rules prevent non-leaders from declaring war.
-					FNG = { has_wargoal_against = FROM } #if FNG is independent, try to funnel decisions through them and their demand outskirts decisions.
-					FNG = {
-						has_global_flag = china_united
-						is_subject_of = JAP
-					}
-				}
-			}
-			else = {
-				has_global_flag = china_united
-				var:608.owner = { #Beijing
-					is_subject_of = ROOT
-				}
-			}
-		}
-
-		cancel_trigger = {
-			OR = {
-				NOT = { can_declare_war_on = FROM }
-				has_wargoal_against = FROM
-				has_global_flag = JAP_defeated_by_china
-				has_non_aggression_pact_with = FROM
-				has_guaranteed = FROM
-				is_guaranteed_by = FROM
-				is_ally_with = FROM
-			}
-		}
-
-		target_trigger = {
-			can_declare_war_on = FROM
-			NOT = { has_wargoal_against = FROM }
-			NOT = { has_global_flag = JAP_defeated_by_china }
-		}
-
-		cost = 35
-		days_remove = 30
-		war_with_target_on_remove = yes
-
-		ai_will_do = {
-			factor = 100
-			modifier = {
-				factor = 0
-				country_is_in_dangerous_war = yes
-			}
-			modifier = {
-				factor = 0
-				FROM = { default_attack_AI_trigger_consider_naval_strength = yes }
-			}
-		}
-
-		cancel_effect = {
-			log = "[GetLogRoot][GetLogFrom]: Decision cancel JAP_campaign_into_frontier"
-			clear_decision_attack_AI = yes
-			hidden_effect = { add_political_power = 35 }
-		}
-
-		complete_effect = {
-			log = "[GetLogRoot][GetLogFrom]: Decision complete JAP_campaign_into_frontier"
-			FROM = { incoming_war_notification_effect = yes }
-			setup_decision_attack_AI = yes
-		}
-
-		remove_effect = {
-			log = "[GetLogRoot][GetLogFrom]: Decision remove JAP_campaign_into_frontier"
-			clear_decision_attack_AI = yes
-			create_wargoal = {
-				target = FROM
-				type = annex_everything
-			}
-		}
-		fixed_random_seed = no
-	}
-
-	JAP_pnr_withdraw_continental_investment = {
-		icon = generic_agreement
-
-		visible = {
-			tag = JAP
-		}
-
-		available = {
-			always = no
-		}
-
-		ai_will_do = {
-			factor = 0
-		}
-	}
-	
+	#### Phase 0 ####
 	JAP_pnr_continental_policy_establish_economic_contact = {
 		icon = generic_agreement
+		cost = 20
 		days_remove = 14
-		days_re_enable = 120
+		days_re_enable = 90
 		target_array = global.JAP_pnr_continental_policy_targets_array
 		targets_dynamic = yes
 		target_trigger = { FROM = { exists = yes } }
-
+		available = { NOT = { FROM = { has_war_with = JAP } } }
 		visible = {
 			tag = JAP
 			check_variable = { JAP_pnr_continental_policy_selected_country = FROM }
 			FROM = { NOT = { has_country_flag = JAP_pnr_continental_policy_contacted_flag } }
 		}
-
-		available = {
-			always = yes
-		}
-
-		complete_effect = {
-		}
-
 		remove_effect = {
 			FROM = { country_event = { id = JAP_pnr_kg.101 } }
 		}
-
 		ai_will_do = {
 			factor = 0
 		}
 	}
-
+	#### Phase 1 ####
 	JAP_pnr_continental_policy_special_loan = {
 		icon = generic_agreement
 		days_remove = 120
@@ -373,7 +43,6 @@ JAP_pnr_continental_policy_category = {
 
 		available = {
 			num_of_civilian_factories_available_for_projects > 2
-			FROM = { has_country_flag = JAP_pnr_continental_policy_contacted_flag }
 		}
 
 		complete_effect = {
@@ -384,7 +53,6 @@ JAP_pnr_continental_policy_category = {
 			factor = 0
 		}
 	}
-
 	JAP_pnr_continental_policy_opium_and_guns = {
 		icon = generic_agreement
 		days_remove = 120
@@ -400,10 +68,6 @@ JAP_pnr_continental_policy_category = {
 			FROM = { has_country_flag = JAP_pnr_continental_policy_contacted_flag }
 		}
 
-		available = {
-			FROM = { has_country_flag = JAP_pnr_continental_policy_contacted_flag }
-		}
-
 		complete_effect = {
 			FROM = { country_event = { id = JAP_pnr_kg.103 days = 1 } }
 		}
@@ -412,7 +76,6 @@ JAP_pnr_continental_policy_category = {
 			factor = 0
 		}
 	}
-
 	JAP_pnr_continental_policy_technical_investment_agreement = {
 		icon = generic_agreement
 		days_remove = 120
@@ -428,10 +91,6 @@ JAP_pnr_continental_policy_category = {
 			FROM = { has_country_flag = JAP_pnr_continental_policy_contacted_flag }
 		}
 
-		available = {
-			FROM = { has_country_flag = JAP_pnr_continental_policy_contacted_flag }
-		}
-
 		complete_effect = {
 			FROM = { country_event = { id = JAP_pnr_kg.104 days = 1 } }
 		}
@@ -440,7 +99,7 @@ JAP_pnr_continental_policy_category = {
 			factor = 0
 		}
 	}
-
+	#### Phase 2 ####
 	JAP_pnr_continental_policy_encourage_righteous_war = {
 		icon = generic_agreement
 		days_remove = 120
@@ -456,10 +115,6 @@ JAP_pnr_continental_policy_category = {
 			FROM = { has_country_flag = JAP_pnr_continental_policy_contacted_flag }
 		}
 
-		available = {
-			FROM = { has_country_flag = JAP_pnr_continental_policy_contacted_flag }
-		}
-
 		complete_effect = {
 			FROM = { country_event = { id = JAP_pnr_kg.105 days = 1 } }
 		}
@@ -468,7 +123,6 @@ JAP_pnr_continental_policy_category = {
 			factor = 0
 		}
 	}
-
 	JAP_pnr_continental_policy_military_advisory_group = {
 		icon = generic_agreement
 		days_remove = 120
@@ -484,10 +138,6 @@ JAP_pnr_continental_policy_category = {
 			FROM = { has_country_flag = JAP_pnr_continental_policy_contacted_flag }
 		}
 
-		available = {
-			FROM = { has_country_flag = JAP_pnr_continental_policy_contacted_flag }
-		}
-
 		complete_effect = {
 			FROM = { country_event = { id = JAP_pnr_kg.106 days = 1 } }
 		}
@@ -496,7 +146,7 @@ JAP_pnr_continental_policy_category = {
 			factor = 0
 		}
 	}
-
+	#### Phase 3 ####
 	JAP_pnr_continental_policy_limited_military_intervention = {
 		icon = generic_agreement
 		days_remove = 120
@@ -505,24 +155,39 @@ JAP_pnr_continental_policy_category = {
 		target_array = global.JAP_pnr_continental_policy_targets_array
 		targets_dynamic = yes
 		target_trigger = { FROM = { exists = yes } }
-
 		visible = {
 			tag = JAP
 			check_variable = { JAP_pnr_continental_policy_selected_country = FROM }
 			FROM = { has_country_flag = JAP_pnr_continental_policy_contacted_flag }
 		}
-
-		available = {
-			FROM = { has_country_flag = JAP_pnr_continental_policy_contacted_flag }
-		}
-
 		complete_effect = {
 			FROM = { country_event = { id = JAP_pnr_kg.107 days = 1 } }
 		}
-
 		ai_will_do = {
 			factor = 0
 		}
 	}
-
+	JAP_pnr_continental_policy_clutching_the_chains = {
+		icon = generic_agreement
+		days_remove = 120
+		days_re_enable = 120
+		cost = 100
+		target_array = global.JAP_pnr_continental_policy_targets_array
+		targets_dynamic = yes
+		target_trigger = { FROM = { exists = yes } }
+		visible = {
+			tag = JAP
+			check_variable = { JAP_pnr_continental_policy_selected_country = FROM }
+			FROM = { has_country_flag = JAP_pnr_continental_policy_contacted_flag }
+			has_completed_focus = JAP_pnr_economy_not_military
+		}
+		remove_effect = {
+			set_autonomy = {
+				target = FROM
+				autonomy_state = autonomy_pnr_collaborative_government
+				end_wars = yes
+				end_civil_wars = yes
+			}
+		}
+	}
 }

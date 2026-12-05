@@ -827,6 +827,223 @@ JAP_pnr_kasumigaseki_diplomacy_category = {
 		}
 		ai_will_do = { factor = 10 }
 	}
+	JAP_pnr_send_military_decision = {
+		icon = GFX_decision_soldierly_discipline
+		allowed = { always = no }
+		available = {
+			FROM = {
+				OR = {
+					has_war = yes
+					has_civil_war = yes
+				}
+				NOT = { has_war_with = JAP }
+				exists = yes
+			}
+		}
+		cost = 30
+		days_remove = 28
+		fire_only_once = yes
+		complete_effect = {
+			custom_override_tooltip = {
+				tooltip = {
+					localization_key = tooltip_create_division_template
+					NAME = "Pan Asia Volunteer Legion"
+					LINE_1 = { localization_key = line_battalion_tt NAME = infantry ICON = GFX_unit_infantry_icon_small COUNT = 6 }
+				}
+				if = {
+					limit = { has_template = "Pan Asia Volunteer Legion" }
+					delete_unit_template_and_units = { division_template = "Pan Asia Volunteer Legion" disband = yes } #no cheating
+				}
+				division_template = {
+					name = "Pan Asia Volunteer Legion"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 1 y = 2 }
+					}
+				}
+			}
+			custom_effect_tooltip = tooltip_white_line
+			capital_scope = {
+				custom_override_tooltip = {
+					tooltip = {
+						localization_key = tooltip_spawn_unit
+						TYPE = "Pan Asia Volunteer Legion"
+					}
+					create_unit = {
+						division = "name = \"Han Ajia Giyuugun'\" division_template = \"Pan Asia Volunteer Legion\" start_experience_factor = 0.8"
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"Han Ajia Giyuugun'\" division_template = \"Pan Asia Volunteer Legion\" start_experience_factor = 0.8"
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"Han Ajia Giyuugun'\" division_template = \"Pan Asia Volunteer Legion\" start_experience_factor = 0.8"
+						owner = ROOT
+					}
+				}
+			}
+			FROM = { set_country_flag = JAP_pnr_supported_by_JAP_flag }
+		}
+		
+	}
+	JAP_pnr_finish_off_stragglers = {
+		icon = GFX_decision_jap_conquer_china
+		allowed = { always = no }
+		available = {
+			NOT = { has_non_aggression_pact_with = FROM }
+			NOT = { has_guaranteed = FROM }
+			NOT = { is_guaranteed_by = FROM }
+			FROM = { is_working_with_JAP = no }
+		}
+		cancel_trigger = {
+			OR = {
+				NOT = { can_declare_war_on = FROM }
+				has_wargoal_against = FROM
+				has_global_flag = JAP_defeated_by_china
+				has_non_aggression_pact_with = FROM
+				has_guaranteed = FROM
+				is_guaranteed_by = FROM
+				FROM = { is_working_with_JAP = yes }
+			}
+		}
+		target_trigger = {
+			can_declare_war_on = FROM
+			NOT = { has_wargoal_against = FROM }
+			NOT = { has_global_flag = JAP_defeated_by_china }
+		}
+		cost = 20
+		days_remove = 30
+		war_with_target_on_remove = yes
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				factor = 0
+				country_is_in_dangerous_war = yes
+			}
+			modifier = {
+				factor = 0
+				FROM = { default_attack_AI_trigger_consider_naval_strength = yes }
+			}
+		}
+
+		cancel_effect = {
+			log = "[GetLogRoot][GetLogFrom]: Decision cancel JAP_finish_off_stragglers"
+			clear_decision_attack_AI = yes
+			hidden_effect = { add_political_power = 35 }
+		}
+
+		complete_effect = {
+			log = "[GetLogRoot][GetLogFrom]: Decision complete JAP_finish_off_stragglers"
+			FROM = { incoming_war_notification_effect = yes }
+			setup_decision_attack_AI = yes
+		}
+
+		remove_effect = {
+			log = "[GetLogRoot][GetLogFrom]: Decision remove JAP_finish_off_stragglers"
+			clear_decision_attack_AI = yes
+			create_wargoal = {
+				target = FROM
+				type = annex_everything
+			}
+		}
+		fixed_random_seed = no
+	}
+	JAP_pnr_campaign_into_frontier = {
+		icon = GFX_decision_jap_conquer_china
+		allowed = { always = no } #activated by focus JAP_continental_warfare
+		available = {
+			second_weltkrieg_has_begun = yes
+			NOT = {
+				has_non_aggression_pact_with = FROM
+				has_guaranteed = FROM
+				is_guaranteed_by = FROM
+				is_ally_with = FROM
+			}
+			if = {
+				limit = {
+					FNG = {
+						exists = yes
+						is_working_with_JAP = yes
+					}
+				}
+				OR = {
+					#This decision exists basically because faction rules prevent non-leaders from declaring war.
+					FNG = { has_wargoal_against = FROM } #if FNG is independent, try to funnel decisions through them and their demand outskirts decisions.
+					FNG = {
+						has_global_flag = china_united
+						is_subject_of = JAP
+					}
+				}
+			}
+			else = {
+				has_global_flag = china_united
+				var:608.owner = { #Beijing
+					is_subject_of = ROOT
+				}
+			}
+		}
+
+		cancel_trigger = {
+			OR = {
+				NOT = { can_declare_war_on = FROM }
+				has_wargoal_against = FROM
+				has_global_flag = JAP_defeated_by_china
+				has_non_aggression_pact_with = FROM
+				has_guaranteed = FROM
+				is_guaranteed_by = FROM
+				is_ally_with = FROM
+			}
+		}
+
+		target_trigger = {
+			can_declare_war_on = FROM
+			NOT = { has_wargoal_against = FROM }
+			NOT = { has_global_flag = JAP_defeated_by_china }
+		}
+
+		cost = 35
+		days_remove = 30
+		war_with_target_on_remove = yes
+
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				factor = 0
+				country_is_in_dangerous_war = yes
+			}
+			modifier = {
+				factor = 0
+				FROM = { default_attack_AI_trigger_consider_naval_strength = yes }
+			}
+		}
+
+		cancel_effect = {
+			log = "[GetLogRoot][GetLogFrom]: Decision cancel JAP_campaign_into_frontier"
+			clear_decision_attack_AI = yes
+			hidden_effect = { add_political_power = 35 }
+		}
+
+		complete_effect = {
+			log = "[GetLogRoot][GetLogFrom]: Decision complete JAP_campaign_into_frontier"
+			FROM = { incoming_war_notification_effect = yes }
+			setup_decision_attack_AI = yes
+		}
+
+		remove_effect = {
+			log = "[GetLogRoot][GetLogFrom]: Decision remove JAP_campaign_into_frontier"
+			clear_decision_attack_AI = yes
+			create_wargoal = {
+				target = FROM
+				type = annex_everything
+			}
+		}
+		fixed_random_seed = no
+	}
 ### Diplomacy Sample ###
 	JAP_pnr_sample_mil_factory_decision = {
 			icon = GFX_decision_wrenches

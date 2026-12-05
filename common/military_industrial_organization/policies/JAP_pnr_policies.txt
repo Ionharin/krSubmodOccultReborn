@@ -1,0 +1,48 @@
+JAP_pnr_mio_policy_focus_on_research = {
+	name = JAP_pnr_mio_policy_focus_on_research
+	icon = GFX_idea_jap_duplicate_research
+	cost = 50
+    allowed = { 
+        OR = {
+            is_military_industrial_organization = JAP_edogawa_jukogyo_mio
+            is_military_industrial_organization = JAP_hitachi_mio
+            is_military_industrial_organization = JAP_sagami_mio
+            is_military_industrial_organization = JAP_mitsubishi_armor_mio
+            is_military_industrial_organization = JAP_ishikawajima_mio
+            is_military_industrial_organization = JAP_nissan_mio
+
+            is_military_industrial_organization = JAP_mitsubishi_air_mio
+            is_military_industrial_organization = JAP_hiro_mio
+            is_military_industrial_organization = JAP_hikari_mio
+            is_military_industrial_organization = JAP_kawanishi_mio
+            is_military_industrial_organization = JAP_aichi_mio
+            is_military_industrial_organization = JAP_nakajima_mio
+            is_military_industrial_organization = JAP_tachikawa_mio
+
+            is_military_industrial_organization = JAP_kure_naval_mio
+            is_military_industrial_organization = JAP_maizuru_naval_mio
+            is_military_industrial_organization = JAP_kobe_naval_mio
+            is_military_industrial_organization = JAP_sasebo_naval_mio
+            is_military_industrial_organization = JAP_kawasaki_mio
+            is_military_industrial_organization = JAP_yokosuka_mio
+            is_military_industrial_organization = JAP_ishikawajima_navy_mio
+
+            is_military_industrial_organization = JAP_rikken_mio
+            is_military_industrial_organization = JAP_isuzu_mio
+            is_military_industrial_organization = JAP_panasonic_mio
+            is_military_industrial_organization = JAP_kokura_mio
+            is_military_industrial_organization = JAP_osaka_mio
+            is_military_industrial_organization = JAP_toriimatsu_mio
+            is_military_industrial_organization = JAP_nippon_sharyo_mio
+            is_military_industrial_organization = JAP_pnr_toyoda_mio
+        }
+    }
+	available = {
+		has_mio_flag = { flag = mio_has_merge_as_leader_flag value > 2 }
+	}
+	organization_modifier = {
+		military_industrial_organization_research_bonus = 0.30
+        military_industrial_organization_funds_gain = -0.40
+	}
+	ai_will_do = { base = 0 }
+}

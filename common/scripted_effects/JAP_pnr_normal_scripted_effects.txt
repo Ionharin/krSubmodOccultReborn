@@ -881,7 +881,7 @@ JAP_pnr_check_red_conspiracy_threshold_events = { # Trigger JAP_pnr_rs.1
     JAP_pnr_mio_check_technologies = { # Check num of TECH
         set_temp_variable = {
             JAP_pnr_mio_check_technologies_var = FROM.num_researched_technologies
-            tooltip = JAP_mio_check_industrial_complex_tt
+            tooltip = JAP_mio_check_research_project_tt
         }
         if = {
             limit = { check_variable = { JAP_pnr_mio_check_technologies_var < 75 } }
@@ -894,14 +894,85 @@ JAP_pnr_check_red_conspiracy_threshold_events = { # Trigger JAP_pnr_rs.1
     }
 
     JAP_pnr_normal_zaibatsu_size_bonus_effect = { # Complete KOKKA SOUDASHOU THEN PRODUCTION MOOOORE
-        set_variable = { JAP.JAP_pnr_total_mio_size_var = 0 }
-        every_military_industrial_organization = {
-            limit = { owner = { tag = JAP } }
-            set_temp_variable = { current_mio_size_var = THIS.size }
-            PREV = {
-                add_to_variable = { JAP.JAP_pnr_total_mio_size_var = current_mio_size_var }
-            }
-        }
+		if = {
+			limit = {
+				OR = {
+					is_mio_trait_completed = JAP_mio_armor_kokka_soudashou
+					is_mio_trait_completed = JAP_mio_air_kokka_soudashou
+					is_mio_trait_completed = JAP_mio_navy_kokka_soudashou
+                    is_mio_trait_completed = JAP_mio_materiel_kokka_soudashou
+				}
+			}
+			JAP = {
+				if = {
+					limit = { check_variable = { JAP_mio_kokka_soudashou_bonus_var > 4 } }
+					if = {
+						limit = { has_idea = JAP_pnr_kokka_soudashou_bonus_idea_4 }
+						modify_timed_idea = { idea = JAP_pnr_kokka_soudashou_bonus_idea_4 days = 60 }
+					}
+					else = {
+						JAP_pnr_kokka_soudashou_clear_bonus_ideas_effect = yes
+						add_timed_idea = { idea = JAP_pnr_kokka_soudashou_bonus_idea_4 days = 60 }
+					}
+				}
+				else_if = {
+					limit = { check_variable = { JAP_mio_kokka_soudashou_bonus_var > 3 } }
+					if = {
+						limit = { has_idea = JAP_pnr_kokka_soudashou_bonus_idea_3 }
+						modify_timed_idea = { idea = JAP_pnr_kokka_soudashou_bonus_idea_3 days = 60 }
+					}
+					else = {
+						JAP_pnr_kokka_soudashou_clear_bonus_ideas_effect = yes
+						add_timed_idea = { idea = JAP_pnr_kokka_soudashou_bonus_idea_3 days = 60 }
+					}
+				}
+				else_if = {
+					limit = { check_variable = { JAP_mio_kokka_soudashou_bonus_var > 2 } }
+					if = {
+						limit = { has_idea = JAP_pnr_kokka_soudashou_bonus_idea_2 }
+						modify_timed_idea = { idea = JAP_pnr_kokka_soudashou_bonus_idea_2 days = 60 }
+					}
+					else = {
+						JAP_pnr_kokka_soudashou_clear_bonus_ideas_effect = yes
+						add_timed_idea = { idea = JAP_pnr_kokka_soudashou_bonus_idea_2 days = 60 }
+					}
+				}
+				else_if = {
+					limit = { check_variable = { JAP_mio_kokka_soudashou_bonus_var > 1 } }
+					if = {
+						limit = { has_idea = JAP_pnr_kokka_soudashou_bonus_idea_1 }
+						modify_timed_idea = { idea = JAP_pnr_kokka_soudashou_bonus_idea_1 days = 60 }
+					}
+					else = {
+						JAP_pnr_kokka_soudashou_clear_bonus_ideas_effect = yes
+						add_timed_idea = { idea = JAP_pnr_kokka_soudashou_bonus_idea_1 days = 60 }
+					}
+				}
+				else_if = {
+					limit = { check_variable = { JAP_mio_kokka_soudashou_bonus_var > 0 } }
+					if = {
+						limit = { has_idea = JAP_pnr_kokka_soudashou_bonus_idea }
+						modify_timed_idea = { idea = JAP_pnr_kokka_soudashou_bonus_idea days = 60 }
+					}
+					else = {
+						JAP_pnr_kokka_soudashou_clear_bonus_ideas_effect = yes
+						add_timed_idea = { idea = JAP_pnr_kokka_soudashou_bonus_idea days = 60 }
+					}
+				}
+			}
+		}
+    }
+
+    JAP_pnr_kokka_soudashou_clear_bonus_ideas_effect = { # Remove every level of the kokka soudashou bonus
+		hidden_effect = {
+			remove_ideas = {
+				JAP_pnr_kokka_soudashou_bonus_idea
+				JAP_pnr_kokka_soudashou_bonus_idea_1
+				JAP_pnr_kokka_soudashou_bonus_idea_2
+				JAP_pnr_kokka_soudashou_bonus_idea_3
+				JAP_pnr_kokka_soudashou_bonus_idea_4
+			}
+		}
     }
 
     JAP_pnr_mio_merge_control_effect = { #For MIO merge
