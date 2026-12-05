@@ -1338,9 +1338,8 @@ JAP_pnr_shanghai_strike_category = { #1936.2 ANQ support
 				}
 			}
 		}
-
-### After War Split China ###
-		JAP_pnr_split_QIE_decision = { #大中华帝国或者华北国
+	### After War Split China ###
+		JAP_pnr_split_QIE_decision = { #大中华帝国
 			icon = GFX_decision_jap_conquer_china
 			visible = {
 				OR = {
@@ -1369,7 +1368,296 @@ JAP_pnr_shanghai_strike_category = { #1936.2 ANQ support
 			}
 			complete_effect = { JAP_pnr_release_QIE_effect = yes }
 		}
-
+		JAP_pnr_split_HNN_decision = { #湖广自治政府
+			icon = GFX_decision_jap_conquer_china
+			visible = {
+				OR = {
+					AND = {
+						HNN = { exists = no }
+						592 = { is_owned_by_ROOT_or_subject = yes } #Guangzhou
+						608 = { is_owned_by_ROOT_or_subject = yes } #Beijing
+						613 = { is_owned_by_ROOT_or_subject = yes } #Nanjing
+						650 = { is_owned_by_ROOT_or_subject = yes } #Chongqing
+						716 = { is_owned_by_ROOT_or_subject = yes } #Shenyang
+						1048 = { is_owned_by_ROOT_or_subject = yes } #Wuhan
+						1072 = { is_owned_by_ROOT_or_subject = yes } #Taiyuan
+						597 = { is_owned_by_ROOT_or_subject = yes } #Jinan
+						325 = { is_owned_by_ROOT_or_subject = yes } #Kunming
+						283 = { is_owned_by_ROOT_or_subject = yes } #Lanzhou
+						743 = { is_owned_by_ROOT_or_subject = yes } #Shanghai
+					}
+					AND = {
+						has_global_flag = china_united
+						CHN = { is_subject_of = JAP }
+					}
+				}
+			}
+			available = {
+				has_war = no
+			}
+			complete_effect = { JAP_pnr_release_HNN_effect = yes }
+		}
+		JAP_pnr_split_ANQ_decision = { #华东共和国
+			icon = GFX_decision_jap_conquer_china
+			visible = {
+				OR = {
+					AND = {
+						ANQ = { exists = no }
+						592 = { is_owned_by_ROOT_or_subject = yes } #Guangzhou
+						608 = { is_owned_by_ROOT_or_subject = yes } #Beijing
+						613 = { is_owned_by_ROOT_or_subject = yes } #Nanjing
+						650 = { is_owned_by_ROOT_or_subject = yes } #Chongqing
+						716 = { is_owned_by_ROOT_or_subject = yes } #Shenyang
+						1048 = { is_owned_by_ROOT_or_subject = yes } #Wuhan
+						1072 = { is_owned_by_ROOT_or_subject = yes } #Taiyuan
+						597 = { is_owned_by_ROOT_or_subject = yes } #Jinan
+						325 = { is_owned_by_ROOT_or_subject = yes } #Kunming
+						283 = { is_owned_by_ROOT_or_subject = yes } #Lanzhou
+						743 = { is_owned_by_ROOT_or_subject = yes } #Shanghai
+					}
+					AND = {
+						has_global_flag = china_united
+						CHN = { is_subject_of = JAP }
+					}
+				}
+			}
+			available = {
+				has_war = no
+			}
+			complete_effect = { JAP_pnr_release_ANQ_effect = yes }
+		}
+		JAP_pnr_split_KUM_decision = { #大光明国
+			icon = GFX_decision_jap_conquer_china
+			visible = {
+				OR = {
+					AND = {
+						KUM = { exists = no }
+						592 = { is_owned_by_ROOT_or_subject = yes } #Guangzhou
+						608 = { is_owned_by_ROOT_or_subject = yes } #Beijing
+						613 = { is_owned_by_ROOT_or_subject = yes } #Nanjing
+						650 = { is_owned_by_ROOT_or_subject = yes } #Chongqing
+						716 = { is_owned_by_ROOT_or_subject = yes } #Shenyang
+						1048 = { is_owned_by_ROOT_or_subject = yes } #Wuhan
+						1072 = { is_owned_by_ROOT_or_subject = yes } #Taiyuan
+						597 = { is_owned_by_ROOT_or_subject = yes } #Jinan
+						325 = { is_owned_by_ROOT_or_subject = yes } #Kunming
+						283 = { is_owned_by_ROOT_or_subject = yes } #Lanzhou
+						743 = { is_owned_by_ROOT_or_subject = yes } #Shanghai
+					}
+					AND = {
+						has_global_flag = china_united
+						CHN = { is_subject_of = JAP }
+					}
+				}
+			}
+			available = {
+				has_war = no
+			}
+			complete_effect = { JAP_pnr_release_KUM_effect = yes }
+		}
+		JAP_pnr_split_GXC_decision = { #广东
+			icon = GFX_decision_jap_conquer_china
+			visible = {
+				OR = {
+					AND = {
+						GXC = { exists = no }
+						592 = { is_owned_by_ROOT_or_subject = yes } #Guangzhou
+						608 = { is_owned_by_ROOT_or_subject = yes } #Beijing
+						613 = { is_owned_by_ROOT_or_subject = yes } #Nanjing
+						650 = { is_owned_by_ROOT_or_subject = yes } #Chongqing
+						716 = { is_owned_by_ROOT_or_subject = yes } #Shenyang
+						1048 = { is_owned_by_ROOT_or_subject = yes } #Wuhan
+						1072 = { is_owned_by_ROOT_or_subject = yes } #Taiyuan
+						597 = { is_owned_by_ROOT_or_subject = yes } #Jinan
+						325 = { is_owned_by_ROOT_or_subject = yes } #Kunming
+						283 = { is_owned_by_ROOT_or_subject = yes } #Lanzhou
+						743 = { is_owned_by_ROOT_or_subject = yes } #Shanghai
+					}
+					AND = {
+						has_global_flag = china_united
+						CHN = { is_subject_of = JAP }
+					}
+				}
+			}
+			available = {
+				has_war = no
+			}
+			complete_effect = { JAP_pnr_release_GXC_effect = yes }
+		}
+		JAP_pnr_split_LEP_decision = { #后明大中国
+			icon = GFX_decision_jap_conquer_china
+			visible = {
+				OR = {
+					AND = {
+						LEP = { exists = no }
+						592 = { is_owned_by_ROOT_or_subject = yes } #Guangzhou
+						608 = { is_owned_by_ROOT_or_subject = yes } #Beijing
+						613 = { is_owned_by_ROOT_or_subject = yes } #Nanjing
+						650 = { is_owned_by_ROOT_or_subject = yes } #Chongqing
+						716 = { is_owned_by_ROOT_or_subject = yes } #Shenyang
+						1048 = { is_owned_by_ROOT_or_subject = yes } #Wuhan
+						1072 = { is_owned_by_ROOT_or_subject = yes } #Taiyuan
+						597 = { is_owned_by_ROOT_or_subject = yes } #Jinan
+						325 = { is_owned_by_ROOT_or_subject = yes } #Kunming
+						283 = { is_owned_by_ROOT_or_subject = yes } #Lanzhou
+						743 = { is_owned_by_ROOT_or_subject = yes } #Shanghai
+					}
+					AND = {
+						has_global_flag = china_united
+						CHN = { is_subject_of = JAP }
+					}
+				}
+			}
+			available = {
+				has_war = no
+			}
+			complete_effect = { JAP_pnr_release_LEP_effect = yes }
+		}
+		JAP_pnr_split_YUN_decision = { #中原经济特区
+			icon = GFX_decision_jap_conquer_china
+			visible = {
+				OR = {
+					AND = {
+						YUN = { exists = no }
+						592 = { is_owned_by_ROOT_or_subject = yes } #Guangzhou
+						608 = { is_owned_by_ROOT_or_subject = yes } #Beijing
+						613 = { is_owned_by_ROOT_or_subject = yes } #Nanjing
+						650 = { is_owned_by_ROOT_or_subject = yes } #Chongqing
+						716 = { is_owned_by_ROOT_or_subject = yes } #Shenyang
+						1048 = { is_owned_by_ROOT_or_subject = yes } #Wuhan
+						1072 = { is_owned_by_ROOT_or_subject = yes } #Taiyuan
+						597 = { is_owned_by_ROOT_or_subject = yes } #Jinan
+						325 = { is_owned_by_ROOT_or_subject = yes } #Kunming
+						283 = { is_owned_by_ROOT_or_subject = yes } #Lanzhou
+						743 = { is_owned_by_ROOT_or_subject = yes } #Shanghai
+					}
+					AND = {
+						has_global_flag = china_united
+						CHN = { is_subject_of = JAP }
+					}
+				}
+			}
+			available = {
+				has_war = no
+			}
+			complete_effect = { JAP_pnr_release_YUN_effect = yes }
+		}
+		JAP_pnr_split_SHD_decision = { #山东都督府
+			icon = GFX_decision_jap_conquer_china
+			visible = {
+				OR = {
+					AND = {
+						SHD = { exists = no }
+						592 = { is_owned_by_ROOT_or_subject = yes } #Guangzhou
+						608 = { is_owned_by_ROOT_or_subject = yes } #Beijing
+						613 = { is_owned_by_ROOT_or_subject = yes } #Nanjing
+						650 = { is_owned_by_ROOT_or_subject = yes } #Chongqing
+						716 = { is_owned_by_ROOT_or_subject = yes } #Shenyang
+						1048 = { is_owned_by_ROOT_or_subject = yes } #Wuhan
+						1072 = { is_owned_by_ROOT_or_subject = yes } #Taiyuan
+						597 = { is_owned_by_ROOT_or_subject = yes } #Jinan
+						325 = { is_owned_by_ROOT_or_subject = yes } #Kunming
+						283 = { is_owned_by_ROOT_or_subject = yes } #Lanzhou
+						743 = { is_owned_by_ROOT_or_subject = yes } #Shanghai
+					}
+					AND = {
+						has_global_flag = china_united
+						CHN = { is_subject_of = JAP }
+					}
+				}
+			}
+			available = {
+				has_war = no
+			}
+			complete_effect = { JAP_pnr_release_SHD_effect = yes }
+		}
+		JAP_pnr_split_XSM_decision = { #回疆乐土
+			icon = GFX_decision_jap_conquer_china
+			visible = {
+				OR = {
+					AND = {
+						XSM = { exists = no }
+						592 = { is_owned_by_ROOT_or_subject = yes } #Guangzhou
+						608 = { is_owned_by_ROOT_or_subject = yes } #Beijing
+						613 = { is_owned_by_ROOT_or_subject = yes } #Nanjing
+						650 = { is_owned_by_ROOT_or_subject = yes } #Chongqing
+						716 = { is_owned_by_ROOT_or_subject = yes } #Shenyang
+						1048 = { is_owned_by_ROOT_or_subject = yes } #Wuhan
+						1072 = { is_owned_by_ROOT_or_subject = yes } #Taiyuan
+						597 = { is_owned_by_ROOT_or_subject = yes } #Jinan
+						325 = { is_owned_by_ROOT_or_subject = yes } #Kunming
+						283 = { is_owned_by_ROOT_or_subject = yes } #Lanzhou
+						743 = { is_owned_by_ROOT_or_subject = yes } #Shanghai
+					}
+					AND = {
+						has_global_flag = china_united
+						CHN = { is_subject_of = JAP }
+					}
+				}
+			}
+			available = {
+				has_war = no
+			}
+			complete_effect = { JAP_pnr_release_XSM_effect = yes }
+		}
+		JAP_pnr_split_SHX_decision = { #西北都督府
+			icon = GFX_decision_jap_conquer_china
+			visible = {
+				OR = {
+					AND = {
+						SHX = { exists = no }
+						592 = { is_owned_by_ROOT_or_subject = yes } #Guangzhou
+						608 = { is_owned_by_ROOT_or_subject = yes } #Beijing
+						613 = { is_owned_by_ROOT_or_subject = yes } #Nanjing
+						650 = { is_owned_by_ROOT_or_subject = yes } #Chongqing
+						716 = { is_owned_by_ROOT_or_subject = yes } #Shenyang
+						1048 = { is_owned_by_ROOT_or_subject = yes } #Wuhan
+						1072 = { is_owned_by_ROOT_or_subject = yes } #Taiyuan
+						597 = { is_owned_by_ROOT_or_subject = yes } #Jinan
+						325 = { is_owned_by_ROOT_or_subject = yes } #Kunming
+						283 = { is_owned_by_ROOT_or_subject = yes } #Lanzhou
+						743 = { is_owned_by_ROOT_or_subject = yes } #Shanghai
+					}
+					AND = {
+						has_global_flag = china_united
+						CHN = { is_subject_of = JAP }
+					}
+				}
+			}
+			available = {
+				has_war = no
+			}
+			complete_effect = { JAP_pnr_release_SHX_effect = yes }
+		}
+		JAP_pnr_split_SZC_decision = { #西南诸省联邦
+			icon = GFX_decision_jap_conquer_china
+			visible = {
+				OR = {
+					AND = {
+						SZC = { exists = no }
+						592 = { is_owned_by_ROOT_or_subject = yes } #Guangzhou
+						608 = { is_owned_by_ROOT_or_subject = yes } #Beijing
+						613 = { is_owned_by_ROOT_or_subject = yes } #Nanjing
+						650 = { is_owned_by_ROOT_or_subject = yes } #Chongqing
+						716 = { is_owned_by_ROOT_or_subject = yes } #Shenyang
+						1048 = { is_owned_by_ROOT_or_subject = yes } #Wuhan
+						1072 = { is_owned_by_ROOT_or_subject = yes } #Taiyuan
+						597 = { is_owned_by_ROOT_or_subject = yes } #Jinan
+						325 = { is_owned_by_ROOT_or_subject = yes } #Kunming
+						283 = { is_owned_by_ROOT_or_subject = yes } #Lanzhou
+						743 = { is_owned_by_ROOT_or_subject = yes } #Shanghai
+					}
+					AND = {
+						has_global_flag = china_united
+						CHN = { is_subject_of = JAP }
+					}
+				}
+			}
+			available = {
+				has_war = no
+			}
+			complete_effect = { JAP_pnr_release_SZC_effect = yes }
+		}
 }
 
 JAP_pnr_landreform_category = { # LAND REFORM
@@ -2491,41 +2779,68 @@ JAP_pnr_black_monday_development_category = {
 			}
 		}
 	### Industrial Reborn Decisions ###
-		JAP_pnr_subsidize_japan_beer_mineral_spring = {
-			icon = GFX_decision_gre_investment_decisions
+		JAP_pnr_commission_tokyo_tatemono = { #东京建物
+			icon = GFX_decision_generic_construction
+			cost = 40
+			days_remove = 100
+			allowed = { always = no }
+			available = { num_of_civilian_factories_available_for_projects > 2 }
+			modifier = { civilian_factory_use = 3 }
+			remove_effect = {
+				535 = { add_extra_state_shared_building_slots = 1 }
+				534 = { add_extra_state_shared_building_slots = 1 }
+				1105 = { add_extra_state_shared_building_slots = 1 }
+			}
+			ai_will_do = { factor = 50 }
+			fixed_random_seed = no
+		}		
+		JAP_pnr_develop_kokura_steel = { #发展小仓制钢
+			icon = GFX_decision_steel
 			cost = 40
 			days_remove = 70
 			allowed = { always = no }
+			highlight_states = {
+				highlight_state_targets = { state = 282 }
+			}
+			available = { num_of_civilian_factories_available_for_projects > 1 }
+			modifier = { civilian_factory_use = 2 }
+			remove_effect = {
+				282 = {
+					add_resource = { type = steel amount = 20 }
+				}
+			}
+			ai_will_do = { factor = 10 }
+			fixed_random_seed = no
+		}
+		### 左线疯狂地造厂 ###
+		JAP_pnr_subsidize_japan_beer_mineral_spring = { #麦酒矿泉
+			icon = GFX_decision_gre_investment_decisions
+			cost = JAP_pnr_industry_decision_cost_var
+			days_remove = 100
+			allowed = { always = no }
+			highlight_states = {
+				highlight_state_targets = { state = 531 }
+			}
+			available = { num_of_civilian_factories_available_for_projects > 2 }
 			modifier = { civilian_factory_use = 3 }
 			remove_effect = {
 				531 = {
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
 				}
 			}
-			ai_will_do = { factor = 0 }
+			ai_will_do = { factor = 10 }
 			fixed_random_seed = no
 		}
-		JAP_pnr_support_showa_aircraft_industry = {
-			icon = GFX_decision_generic_factory
-			cost = 40
-			days_remove = 70
-			allowed = { always = no }
-			modifier = { civilian_factory_use = 3 }
-			remove_effect = {
-				282 = {
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
-				}
-			}
-			ai_will_do = { factor = 0 }
-			fixed_random_seed = no
-		}
-		JAP_pnr_aid_dainippon_celluloid = {
+		JAP_pnr_aid_dainippon_celluloid = { #大日本赛璐璐
 			icon = GFX_decision_hol_attract_foreign_investors
-			cost = 40
-			days_remove = 70
+			cost = JAP_pnr_industry_decision_cost_var
+			days_remove = 100
 			allowed = { always = no }
+			highlight_states = {
+				highlight_state_targets = { state = 1104 }
+			}
+			available = { num_of_civilian_factories_available_for_projects > 2 }
 			modifier = { civilian_factory_use = 3 }
 			remove_effect = {
 				1104 = {
@@ -2533,89 +2848,151 @@ JAP_pnr_black_monday_development_category = {
 					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
 				}
 			}
-			ai_will_do = { factor = 0 }
+			ai_will_do = { factor = 10 }
 			fixed_random_seed = no
-		}
-		JAP_pnr_commission_tokyo_tatemono = {
-			icon = GFX_decision_generic_construction
-			cost = 40
-			days_remove = 90
-			allowed = { always = no }
-			modifier = { civilian_factory_use = 3 }
-			remove_effect = {
-				535 = { add_extra_state_shared_building_slots = 1 }
-				534 = { add_extra_state_shared_building_slots = 1 }
-				1105 = { add_extra_state_shared_building_slots = 1 }
-			}
-			ai_will_do = { factor = 0 }
-			fixed_random_seed = no
-		}
-		JAP_pnr_invest_in_teikoku_sen_i = {
+		}		
+		JAP_pnr_invest_in_teikoku_sen_i = { #帝国纤维
 			icon = GFX_decision_wrenches
-			cost = 40
+			cost = JAP_pnr_industry_decision_cost_var
 			days_remove = 70
 			allowed = { always = no }
-			modifier = { civilian_factory_use = 3 }
+			highlight_states = {
+				highlight_state_targets = { state = 532 }
+			}
+			available = { num_of_civilian_factories_available_for_projects > 1 }
+			modifier = { civilian_factory_use = 2 }
 			remove_effect = {
 				532 = {
 					add_extra_state_shared_building_slots = 1
 					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 				}
 			}
-			ai_will_do = { factor = 0 }
+			ai_will_do = { factor = 10 }
 			fixed_random_seed = no
 		}
-		JAP_pnr_expand_sumitomo_special_metals = {
-			icon = GFX_decision_generic_factory
-			cost = 40
+		JAP_pnr_priority_loans_for_tokyo_methanol = { #东京甲醇
+			icon = GFX_decision_generic_research
+			cost = JAP_pnr_industry_decision_cost_var
 			days_remove = 70
 			allowed = { always = no }
-			modifier = { civilian_factory_use = 3 }
-			remove_effect = {
-				531 = {
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
-					add_resource = { type = steel amount = 8 }
-					add_resource = { type = aluminium amount = 4 }
-				}
+			highlight_states = {
+				highlight_state_targets = { state = 282 }
 			}
-			ai_will_do = { factor = 0 }
-			fixed_random_seed = no
-		}
-		JAP_pnr_develop_kokura_steel = {
-			icon = GFX_decision_steel
-			cost = 40
-			days_remove = 70
-			allowed = { always = no }
-			modifier = { civilian_factory_use = 3 }
+			available = { num_of_civilian_factories_available_for_projects > 1 }
+			modifier = { civilian_factory_use = 2 }
 			remove_effect = {
 				282 = {
-					add_resource = { type = steel amount = 20 }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 				}
 			}
-			ai_will_do = { factor = 0 }
+			ai_will_do = { factor = 10 }
 			fixed_random_seed = no
 		}
-		JAP_pnr_loan_to_kurashiki_spinning = {
+		JAP_pnr_loan_to_kurashiki_spinning = { #纺织
 			icon = GFX_decision_gre_investment_decisions
-			cost = 40
+			cost = JAP_pnr_industry_decision_cost_var
 			days_remove = 70
 			allowed = { always = no }
-			modifier = { civilian_factory_use = 3 }
+			highlight_states = {
+				highlight_state_targets = { state = 534 }
+			}
+			available = { num_of_civilian_factories_available_for_projects > 1 }
+			modifier = { civilian_factory_use = 2 }
 			remove_effect = {
 				534 = {
 					add_extra_state_shared_building_slots = 1
 					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 				}
 			}
+			ai_will_do = { factor = 10 }
+			fixed_random_seed = no
+		}
+		JAP_pnr_commission_hokuyo_shokai = { #北洋商会
+			icon = GFX_decision_gre_paying_ifc_debt
+			cost = JAP_pnr_industry_decision_cost_var
+			days_remove = 70
+			allowed = { always = no }
+			highlight_states = {
+				highlight_state_targets = { state = 531 }
+			}
+			available = { num_of_civilian_factories_available_for_projects > 1 }
+			modifier = { civilian_factory_use = 2 }
+			remove_effect = {
+				531 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			ai_will_do = { factor = 10 }
+			fixed_random_seed = no
+		}
+		JAP_pnr_invest_chichibu_cement = { #秩父水泥
+			icon = GFX_decision_generic_construction
+			cost = JAP_pnr_industry_decision_cost_var
+			days_remove = 100
+			allowed = { always = no }
+			highlight_states = {
+				highlight_state_targets = { state = 532 }
+			}
+			available = { num_of_civilian_factories_available_for_projects > 2 }
+			modifier = { civilian_factory_use = 3 }
+			remove_effect = {
+				532 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
 			ai_will_do = { factor = 0 }
 			fixed_random_seed = no
 		}
-		JAP_pnr_support_dainichi_wire = {
-			icon = GFX_decision_electrify
+		### 右线疯狂地强化MIO ###
+		JAP_pnr_support_showa_aircraft_industry = { #昭和飞行工业
+			icon = GFX_decision_generic_factory
 			cost = 40
 			days_remove = 70
 			allowed = { always = no }
+			highlight_states = {
+				highlight_state_targets = { state = 282 }
+			}
+			available = { num_of_civilian_factories_available_for_projects > 1 }
+			modifier = { civilian_factory_use = 2 }
+			remove_effect = {
+				282 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+			}
+			ai_will_do = { factor = 10 }
+			fixed_random_seed = no
+		}
+		JAP_pnr_expand_sumitomo_special_metals = { #住友特殊金属
+			icon = GFX_decision_generic_factory
+			cost = 40
+			days_remove = 100
+			allowed = { always = no }
+			highlight_states = {
+				highlight_state_targets = { state = 531 }
+			}
+			available = { num_of_civilian_factories_available_for_projects > 2 }
+			modifier = { civilian_factory_use = 3 }
+			remove_effect = {
+				531 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+					add_resource = { type = steel amount = 8 }
+					add_resource = { type = aluminium amount = 8 }
+				}
+			}
+			ai_will_do = { factor = 10 }
+			fixed_random_seed = no
+		}
+		JAP_pnr_support_dainichi_wire = { #大日电线
+			icon = GFX_decision_electrify
+			cost = 40
+			days_remove = 100
+			allowed = { always = no }
+			available = { num_of_civilian_factories_available_for_projects > 2 }
 			modifier = { civilian_factory_use = 3 }
 			remove_effect = {
 				282 = {
@@ -2627,44 +3004,18 @@ JAP_pnr_black_monday_development_category = {
 					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 				}
 			}
-			ai_will_do = { factor = 0 }
+			ai_will_do = { factor = 10 }
 			fixed_random_seed = no
 		}
-		JAP_pnr_priority_loans_for_tokyo_methanol = {
-			icon = GFX_decision_generic_research
-			cost = 40
-			days_remove = 70
-			allowed = { always = no }
-			modifier = { civilian_factory_use = 3 }
-			remove_effect = {
-				282 = {
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-				}
-			}
-			ai_will_do = { factor = 0 }
-			fixed_random_seed = no
-		}
-		JAP_pnr_commission_hokuyo_shokai = {
-			icon = GFX_decision_gre_paying_ifc_debt
-			cost = 40
-			days_remove = 70
-			allowed = { always = no }
-			modifier = { civilian_factory_use = 3 }
-			remove_effect = {
-				531 = {
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-				}
-			}
-			ai_will_do = { factor = 0 }
-			fixed_random_seed = no
-		}
-		JAP_pnr_yamaoka_gas_trading = {
+		JAP_pnr_yamaoka_gas_trading = { #山冈瓦斯
 			icon = GFX_decision_gre_investment_decisions
-			cost = 70
-			days_remove = 140
+			cost = 40
+			days_remove = 100
 			allowed = { always = no }
+			highlight_states = {
+				highlight_state_targets = { state = 531 }
+			}
+			available = { num_of_civilian_factories_available_for_projects > 2 }
 			modifier = { civilian_factory_use = 3 }
 			remove_effect = {
 				531 = {
@@ -2673,29 +3024,18 @@ JAP_pnr_black_monday_development_category = {
 					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 				}
 			}
-			ai_will_do = { factor = 0 }
+			ai_will_do = { factor = 10 }
 			fixed_random_seed = no
 		}
-		JAP_pnr_invest_chichibu_cement = {
-			icon = GFX_decision_generic_construction
-			cost = 70
-			days_remove = 140
-			allowed = { always = no }
-			modifier = { civilian_factory_use = 3 }
-			remove_effect = {
-				532 = {
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
-				}
-			}
-			ai_will_do = { factor = 0 }
-			fixed_random_seed = no
-		}
-		JAP_pnr_nippon_carbide_industries = {
+		JAP_pnr_nippon_carbide_industries = { #电石工业株式会社
 			icon = GFX_decision_wrenches
-			cost = 70
-			days_remove = 140
+			cost = 40
+			days_remove = 100
 			allowed = { always = no }
+			highlight_states = {
+				highlight_state_targets = { state = 534 }
+			}
+			available = { num_of_civilian_factories_available_for_projects > 2 }
 			modifier = { civilian_factory_use = 3 }
 			remove_effect = {
 				534 = {
@@ -2703,10 +3043,48 @@ JAP_pnr_black_monday_development_category = {
 					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
 				}
 			}
-			ai_will_do = { factor = 0 }
+			ai_will_do = { factor = 10 }
 			fixed_random_seed = no
 		}
-
+		JAP_pnr_high_speed_engine_industry = { #高速发动机工业
+			icon = GFX_decision_generic_trucks
+			cost = 40
+			days_remove = 70
+			allowed = { always = no }
+			highlight_states = {
+				highlight_state_targets = { state = 282 }
+			}
+			available = { num_of_civilian_factories_available_for_projects > 2 }
+			modifier = { civilian_factory_use = 3 }
+			remove_effect = {
+				282 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			ai_will_do = { factor = 10 }
+			fixed_random_seed = no
+		}
+		JAP_pnr_japanese_diesel_engine_industry = { #日本柴油机工业
+			icon = GFX_decision_generic_trucks
+			cost = 40
+			days_remove = 100
+			allowed = { always = no }
+			highlight_states = {
+				highlight_state_targets = { state = 282 }
+			}
+			available = { num_of_civilian_factories_available_for_projects > 2 }
+			modifier = { civilian_factory_use = 3 }
+			remove_effect = {
+				282 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			ai_will_do = { factor = 10 }
+			fixed_random_seed = no
+		}
 	
 
 		JAP_pnr_adopt_brown_blast_furnace = {
@@ -4775,24 +5153,51 @@ JAP_pnr_asia_co_prosperity_sphere_category = { # Faction Decisions
 		}
 		fixed_random_seed = no
 	}
-	JAP_pnr_announce_somebody_crime_decision = {
+	JAP_pnr_promoting_economic_cooperation_decision = {
+		icon = GFX_decision_generic_political_discourse
+		priority = 30
+		allowed = { tag = JAP }
+		visible = {
+			has_completed_focus = JAP_pnr_asian_solidarity_agreement
+			FROM = { exists = yes }
+			FROM = { JAP_pnr_is_valid_control_finance_target = yes }
+		}
+		target_array = allies
+		target_trigger = {
+			FROM = {
+				JAP_pnr_is_valid_control_finance_target = yes
+				NOT = { has_idea = JAP_japanese_investments }
+			}
+		}
+		cost = 10
+		ai_will_do = { base = 1000 }
+		complete_effect = {
+			FROM = { add_ideas = JAP_japanese_investments }
+		}
+		remove_effect = {
+			log = "[GetLogRoot][GetLogFrom]: Decision remove JAP_pnr_promoting_economic_cooperation_decision"
+		}
+		fixed_random_seed = no
+	}
+	JAP_pnr_punish_the_betrayter_of_faction = {
 		icon = GFX_decision_generic_assassination
-		priority = 100
 		allowed = { always = no }
-		custom_cost_trigger = { check_variable = { JAP_pnr_pan_asia_modifier_point_var > 0 } }
-		custom_cost_text = JAP_pnr_pan_asia_modifier_point_1_cost
+		priority = 99
+		visible = {
+			is_subject = no
+			has_war_with = FROM
+		}
 		targeted_modifier = {
 			tag = FROM
 			attack_bonus_against = 0.05
 			breakthrough_bonus_against = 0.05
 		}
-		available = { has_war_with = FROM }
-		days_remove = 180
+		custom_cost_trigger = { check_variable = { JAP_pnr_pan_asia_modifier_point_var > 0 } }
+		custom_cost_text = JAP_pnr_pan_asia_modifier_point_1_cost
+		days_remove = 365
+		fire_only_once = yes
 		ai_will_do = { base = 1000 }
 		complete_effect = { subtract_from_variable = { JAP_pnr_pan_asia_modifier_point_var = 1 } }
-		remove_effect = {
-			log = "[GetLogRoot][GetLogFrom]: Decision remove JAP_pnr_announce_somebody_crime_decision"
-		}
 		fixed_random_seed = no
 	}
 
@@ -4821,7 +5226,7 @@ JAP_pnr_asia_co_prosperity_sphere_category = { # Faction Decisions
 		}
 		priority = 50
 		allowed = { tag = JAP }
-		cost = 20
+		cost = 30
 		days_remove = 90
 		modifier = { consumer_goods_factor = 0.05 }
 		remove_effect = {
@@ -4863,7 +5268,7 @@ JAP_pnr_asia_co_prosperity_sphere_category = { # Faction Decisions
 				has_idea = JAP_pnr_japanese_control_our_economy_idea
 			}
 		}
-		cost = 10
+		cost = 15
 		fire_only_once = yes
 		priority = 49
 		ai_will_do = {
@@ -4881,11 +5286,10 @@ JAP_pnr_asia_co_prosperity_sphere_category = { # Faction Decisions
 		}
 		fixed_random_seed = no
 	}
-
 ### Union Factional Decisions ### 怎么推演都不太可能的善良人格来了
 	JAP_pnr_invest_factional_country_decision = {
 		icon = GFX_decision_gre_investment_decisions
-		visible = { has_completed_focus = JAP_pnr_economic_mutual_assistance_agreement }
+		visible = { has_completed_focus = JAP_pnr_technologies_help }
 		available = {
 			hidden_trigger = {
 				FROM = { exists = yes }

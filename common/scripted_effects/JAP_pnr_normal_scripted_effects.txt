@@ -50,7 +50,7 @@ JAP_pnr_decrease_black_monday_debuff_modifier_effect = { #diff BM debuff
 
 #### Release Chinese Puppet ####
 
-JAP_pnr_release_QIE_effect = {
+JAP_pnr_release_QIE_effect = { #大中华帝国
     QIE = {
         every_core_state = { remove_core_of = QIE }
         hidden_effect = {
@@ -74,54 +74,553 @@ JAP_pnr_release_QIE_effect = {
         limit = { QIE = { exists = no } }
         release_puppet = QIE
     }
-    if = {
-        limit = { JAP_pnr_is_pan_asia_country_flag_trigger = no }
-        QIE = {
-            set_cosmetic_tag = QIE_pnr_jap_puppet_monarch_cosmetic_tag
-            load_focus_tree = panAsia_chi_focus
-            complete_national_focus = panasia_chinese_reborn
+    QIE = {
+        set_cosmetic_tag = QIE_pnr_jap_puppet_monarch_cosmetic_tag
+        load_focus_tree = panAsia_chi_focus
+        complete_national_focus = panasia_chinese_reborn
+        if = {
+            limit = { JAP = { has_idea = JAP_pnr_confusiusm_blood_idea } }
+            JAP_pnr_kong_decheng = {
+                set_nationality = QIE
+                promote_character = paternal_autocrat_subtype
+                add_country_leader_trait = {
+                    ideology = paternal_autocrat_subtype
+                    trait = QIE_restored_emperor3
+                }
+            }              
+        }
+        else = {
             if = {
-                limit = { JAP = { has_idea = JAP_pnr_confusiusm_blood_idea } }
-                JAP_pnr_kong_decheng = {
-                    set_nationality = QIE
-                    promote_character = paternal_autocrat_subtype
-                    add_country_leader_trait = {
-                        ideology = paternal_autocrat_subtype
-                        trait = QIE_restored_emperor3
-                    }
-                }              
+                limit = { QIE = { NOT = { has_country_leader = { character = QIE_aisin_gioro_puyi } } } }
+                hidden_effect = {  QIE_aisin_gioro_puyi = { set_nationality = QIE } }
             }
-            else = {
-                if = {
-                    limit = { QIE = { NOT = { has_country_leader = { character = QIE_aisin_gioro_puyi } } } }
-                    hidden_effect = {  QIE_aisin_gioro_puyi = { set_nationality = QIE } }
-                }
-                add_country_leader_role = {
-                    character = QIE_aisin_gioro_puyi
-                    promote_leader = yes
-                    country_leader = {
-                       ideology = paternal_autocrat_subtype
-                        expire = "1965.1.1.1"
-                        traits = { QIE_restored_emperor3 }
-                    }
-                }
-                # country-scope effect (we are in QIE); ideology takes the ideology group, not the subtype
-                set_country_leader_portrait = {
-                    ideology = paternal_autocrat
-                    portrait = GFX_portrait_QIE_aisin_gioro_puyi_civilian_large_uniform
+            add_country_leader_role = {
+                character = QIE_aisin_gioro_puyi
+                promote_leader = yes
+                country_leader = {
+                   ideology = paternal_autocrat_subtype
+                    expire = "1965.1.1.1"
+                    traits = { QIE_restored_emperor3 }
                 }
             }
-            set_politics = { ruling_party = paternal_autocrat elections_allowed = no }
+            set_country_leader_portrait = {
+                ideology = paternal_autocrat
+                portrait = GFX_portrait_QIE_aisin_gioro_puyi_civilian_large_uniform
+            }
+        }
+        set_politics = { ruling_party = paternal_autocrat elections_allowed = no }
+        hidden_effect = {
+            add_ideas = CHN_pnr_con_weak_gov_idea
+            JAP_pnr_normal_party_name_setting_effect = yes
+            PNR_remove_jap_puppet_kr_national_spirits = yes
         }
     }
-    else = {
-       QIE = {
-            set_cosmetic_tag = QIE_pnr_jap_puppet_monarch_cosmetic_tag
-            load_focus_tree = panAsia_chi_focus
-            complete_national_focus = panasia_chinese_reborn
-            set_politics = { ruling_party = authoritarian_democrat elections_allowed = no }
-        } 
+}
+
+JAP_pnr_release_LEP_effect = { #大中国
+    LEP = {
+        every_core_state = { remove_core_of = LEP }
+        hidden_effect = {
+            every_state = {
+                limit = { is_claimed_by = LEP }
+                remove_claim_by = LEP
+            }
+        }
     }
+    LEP = {
+      595 = { add_core_of = LEP }
+      596 = { add_core_of = LEP }
+      600 = { add_core_of = LEP }
+      613 = { add_core_of = LEP }
+      1014 = { add_core_of = LEP }
+      1044 = { add_core_of = LEP }
+      1046 = { add_core_of = LEP }
+      1066 = { add_core_of = LEP }
+      1067 = { add_core_of = LEP }
+      1069 = { add_core_of = LEP }
+    }
+    if = {
+        limit = { LEP = { exists = no } }
+        release_puppet = LEP
+    }
+    LEP = {
+        set_cosmetic_tag = LEP_pnr_jap_puppet_monarch_cosmetic_tag
+        load_focus_tree = panAsia_chi_focus
+        complete_national_focus = panasia_chinese_reborn
+        JAP_pnr_kong_decheng = {
+            set_nationality = LEP
+            promote_character = paternal_autocrat_subtype
+            add_country_leader_trait = {
+                ideology = paternal_autocrat_subtype
+                trait = QIE_restored_emperor3
+            }
+        }              
+        set_politics = { ruling_party = paternal_autocrat elections_allowed = no }
+        hidden_effect = {
+            add_ideas = CHN_pnr_con_weak_gov_idea
+            JAP_pnr_normal_party_name_setting_effect = yes
+            PNR_remove_jap_puppet_kr_national_spirits = yes
+        }
+    }
+}
+
+JAP_pnr_release_HNN_effect = { #湖广自治政府
+    HNN = {
+        every_core_state = { remove_core_of = HNN }
+        hidden_effect = {
+            every_state = {
+                limit = { is_claimed_by = HNN }
+                remove_claim_by = HNN
+            }
+        }
+    }
+    HNN = {
+      602 = { add_core_of = HNN }
+      620 = { add_core_of = HNN }
+      1013 = { add_core_of = HNN }
+      1048 = { add_core_of = HNN }
+      1049 = { add_core_of = HNN }
+    }
+    if = {
+        limit = { HNN = { exists = no } }
+        release_puppet = HNN
+    }
+    HNN = {
+        set_cosmetic_tag = HNN_pnr_jap_puppet_cosmetic_tag
+        load_focus_tree = panAsia_chi_focus
+        complete_national_focus = panasia_chinese_reborn
+        SSI = {
+            HNN_pnr_zhang_renli = {
+                set_nationality = HNN
+                promote_character = authoritarian_democrat_subtype
+            }
+        }              
+        set_politics = { ruling_party = authoritarian_democrat elections_allowed = no }
+        hidden_effect = {
+            add_ideas = CHN_pnr_con_weak_gov_idea
+            JAP_pnr_normal_party_name_setting_effect = yes
+            PNR_remove_jap_puppet_kr_national_spirits = yes
+        }
+    }
+}
+
+JAP_pnr_release_ANQ_effect = { #华东共和国  哈哈你肯定想到OTL里东北的那个华东共和国了
+    ANQ = {
+        every_core_state = { remove_core_of = ANQ }
+        hidden_effect = {
+            every_state = {
+                limit = { is_claimed_by = ANQ }
+                remove_claim_by = ANQ
+            }
+        }
+    }
+    ANQ = {
+      1050 = { add_core_of = ANQ }
+      606 = { add_core_of = ANQ }
+      1047 = { add_core_of = ANQ }
+      598 = { add_core_of = ANQ }
+    }
+    if = {
+        limit = { ANQ = { exists = no } }
+        release_puppet = ANQ
+    }
+    ANQ = {
+        set_cosmetic_tag = ANQ_pnr_jap_puppet_cosmetic_tag
+        load_focus_tree = panAsia_chi_focus
+        complete_national_focus = panasia_chinese_reborn
+        SSI = {
+            ANQ_pnr_jiang_kanghu = {
+                set_nationality = ANQ
+                promote_character = social_democrat_subtype
+            }
+        }              
+        set_politics = { ruling_party = social_democrat elections_allowed = no }
+        hidden_effect = {
+            add_ideas = CHN_pnr_con_weak_gov_idea
+            JAP_pnr_normal_party_name_setting_effect = yes
+            PNR_remove_jap_puppet_kr_national_spirits = yes
+        }
+    }
+}
+
+JAP_pnr_release_YUN_effect = { #中原经济特区
+    YUN = {
+        every_core_state = { remove_core_of = YUN }
+        hidden_effect = {
+            every_state = {
+                limit = { is_claimed_by = YUN }
+                remove_claim_by = YUN
+            }
+        }
+    }
+    YUN = {
+      799 = { add_core_of = YUN }
+      607 = { add_core_of = YUN }
+      1059 = { add_core_of = YUN }
+      1058 = { add_core_of = YUN }
+    }
+    if = {
+        limit = { YUN = { exists = no } }
+        release_puppet = YUN
+    }
+    YUN = {
+        set_cosmetic_tag = YUN_pnr_jap_puppet_cosmetic_tag
+        load_focus_tree = panAsia_chi_focus
+        complete_national_focus = panasia_chinese_reborn
+        SSI = {
+            YUN_pnr_chen_jingzhai = {
+                set_nationality = YUN
+                promote_character = authoritarian_democrat_subtype
+            }
+        }              
+        set_politics = { ruling_party = authoritarian_democrat elections_allowed = no }
+        hidden_effect = {
+            add_ideas = CHN_pnr_con_weak_gov_idea
+            JAP_pnr_normal_party_name_setting_effect = yes
+            PNR_remove_jap_puppet_kr_national_spirits = yes
+        }
+    }
+}
+
+JAP_pnr_release_GXC_effect = { #广东自治政府
+    GXC = {
+        every_core_state = { remove_core_of = GXC }
+        hidden_effect = {
+            every_state = {
+                limit = { is_claimed_by = GXC }
+                remove_claim_by = GXC
+            }
+        }
+    }
+    GXC = {
+      592 = { add_core_of = GXC }
+      593 = { add_core_of = GXC }
+      800 = { add_core_of = GXC }
+      1012 = { add_core_of = GXC }
+      1056 = { add_core_of = GXC }
+    }
+    if = {
+        limit = { GXC = { exists = no } }
+        release_puppet = GXC
+    }
+    GXC = {
+        set_cosmetic_tag = GXC_pnr_jap_puppet_cosmetic_tag
+        load_focus_tree = panAsia_chi_focus
+        complete_national_focus = panasia_chinese_reborn
+        SSI = {
+            GXC_pnr_peng_dongyuan = {
+                set_nationality = GXC
+                promote_character = authoritarian_democrat_subtype
+            }
+        }              
+        set_politics = { ruling_party = authoritarian_democrat elections_allowed = no }
+        hidden_effect = {
+            add_ideas = CHN_pnr_con_weak_gov_idea
+            JAP_pnr_normal_party_name_setting_effect = yes
+            PNR_remove_jap_puppet_kr_national_spirits = yes
+        }
+    }
+}
+
+JAP_pnr_release_KUM_effect = { #大光明国
+    KUM = {
+        every_core_state = { remove_core_of = KUM }
+        hidden_effect = {
+            every_state = {
+                limit = { is_claimed_by = KUM }
+                remove_claim_by = KUM
+            }
+        }
+    }
+    KUM = {
+      348 = { add_core_of = KUM }
+      621 = { add_core_of = KUM }
+      616 = { add_core_of = KUM }
+    }
+    if = {
+        limit = { KUM = { exists = no } }
+        release_puppet = KUM
+    }
+    KUM = {
+        set_cosmetic_tag = KUM_pnr_jap_puppet_cosmetic_tag
+        load_focus_tree = panAsia_chi_focus
+        complete_national_focus = panasia_chinese_reborn
+        SSI = {
+            KUM_pnr_yu_pinqing = {
+                set_nationality = KUM
+                promote_character = authoritarian_democrat_subtype
+            }
+        }              
+        set_politics = { ruling_party = authoritarian_democrat elections_allowed = no }
+        hidden_effect = {
+            add_ideas = CHN_pnr_con_weak_gov_idea
+            JAP_pnr_normal_party_name_setting_effect = yes
+            PNR_remove_jap_puppet_kr_national_spirits = yes
+        }
+    }
+}
+
+JAP_pnr_release_LEP_effect = { #后明大中国
+    LEP = {
+        every_core_state = { remove_core_of = LEP }
+        hidden_effect = {
+            every_state = {
+                limit = { is_claimed_by = LEP }
+                remove_claim_by = LEP
+            }
+        }
+    }
+    LEP = {
+      595 = { add_core_of = LEP }
+      596 = { add_core_of = LEP }
+      600 = { add_core_of = LEP }
+      613 = { add_core_of = LEP }
+      1014 = { add_core_of = LEP }
+      1044 = { add_core_of = LEP }
+      1046 = { add_core_of = LEP }
+      1066 = { add_core_of = LEP }
+      1067 = { add_core_of = LEP }
+      1069 = { add_core_of = LEP }
+    }
+    if = {
+        limit = { LEP = { exists = no } }
+        release_puppet = LEP
+    }
+    LEP = {
+        set_cosmetic_tag = LEP_pnr_jap_puppet_monarch_cosmetic_tag
+        load_focus_tree = panAsia_chi_focus
+        complete_national_focus = panasia_chinese_reborn
+        SSI = {
+            LEP_pnr_zhu_yuxun = {
+                set_nationality = LEP
+                promote_character = authoritarian_democrat_subtype
+            }
+        }              
+        set_politics = { ruling_party = authoritarian_democrat elections_allowed = no }
+        hidden_effect = {
+            add_ideas = CHN_pnr_con_weak_gov_idea
+            JAP_pnr_normal_party_name_setting_effect = yes
+            PNR_remove_jap_puppet_kr_national_spirits = yes
+        }
+    }
+}
+
+JAP_pnr_release_SHD_effect = { #山东军政府
+    SHD = {
+        every_core_state = { remove_core_of = SHD }
+        hidden_effect = {
+            every_state = {
+                limit = { is_claimed_by = SHD }
+                remove_claim_by = SHD
+            }
+        }
+    }
+    SHD = {
+      597 = { add_core_of = SHD }
+      1064 = { add_core_of = SHD }
+      1065 = { add_core_of = SHD }
+    }
+    if = {
+        limit = { SHD = { exists = no } }
+        release_puppet = SHD
+    }
+    SHD = {
+        set_cosmetic_tag = SHD_pnr_jap_puppet_cosmetic_tag
+        load_focus_tree = panAsia_chi_focus
+        complete_national_focus = panasia_chinese_reborn
+        SSI = {
+            SHD_pnr_zhao_baoyuan = {
+                set_nationality = SHD
+                promote_character = authoritarian_democrat_subtype
+            }
+        }              
+        set_politics = { ruling_party = authoritarian_democrat elections_allowed = no }
+        hidden_effect = {
+            add_ideas = CHN_pnr_con_weak_gov_idea
+            JAP_pnr_normal_party_name_setting_effect = yes
+            PNR_remove_jap_puppet_kr_national_spirits = yes
+        }
+    }
+}
+
+JAP_pnr_release_XSM_effect = { #回疆乐土
+    XSM = {
+        every_core_state = { remove_core_of = XSM }
+        hidden_effect = {
+            every_state = {
+                limit = { is_claimed_by = XSM }
+                remove_claim_by = XSM
+            }
+        }
+    }
+    XSM = {
+      774 = { add_core_of = XSM }
+      1120 = { add_core_of = XSM }
+      1045 = { add_core_of = XSM }
+      283 = { add_core_of = XSM }
+    }
+    if = {
+        limit = { XSM = { exists = no } }
+        release_puppet = XSM
+    }
+    XSM = {
+        set_cosmetic_tag = XSM_pnr_jap_puppet_cosmetic_tag
+        load_focus_tree = panAsia_chi_focus
+        complete_national_focus = panasia_chinese_reborn
+        SSI = {
+            XSM_pnr_wang_dianzhong = {
+                set_nationality = XSM
+                promote_character = authoritarian_democrat_subtype
+            }
+        }              
+        set_politics = { ruling_party = authoritarian_democrat elections_allowed = no }
+        hidden_effect = {
+            add_ideas = CHN_pnr_con_weak_gov_idea
+            JAP_pnr_normal_party_name_setting_effect = yes
+            PNR_remove_jap_puppet_kr_national_spirits = yes
+        }
+    }
+}
+
+JAP_pnr_release_SHX_effect = { #西北都督府
+    SHX = {
+        every_core_state = { remove_core_of = SHX }
+        hidden_effect = {
+            every_state = {
+                limit = { is_claimed_by = SHX }
+                remove_claim_by = SHX
+            }
+        }
+    }
+    SHX = {
+      622 = { add_core_of = SHX }
+      1072 = { add_core_of = SHX }
+      615 = { add_core_of = SHX }
+    }
+    if = {
+        limit = { SHX = { exists = no } }
+        release_puppet = SHX
+    }
+    SHX = {
+        set_cosmetic_tag = SHX_pnr_jap_puppet_cosmetic_tag
+        load_focus_tree = panAsia_chi_focus
+        complete_national_focus = panasia_chinese_reborn
+        SSI = {
+            SHX_pnr_su_tiren = {
+                set_nationality = SHX
+                promote_character = authoritarian_democrat_subtype
+            }
+        }              
+        set_politics = { ruling_party = authoritarian_democrat elections_allowed = no }
+        hidden_effect = {
+            add_ideas = CHN_pnr_con_weak_gov_idea
+            JAP_pnr_normal_party_name_setting_effect = yes
+            PNR_remove_jap_puppet_kr_national_spirits = yes
+        }
+    }
+}
+
+JAP_pnr_release_SZC_effect = { #西南诸省联邦
+    SZC = {
+        every_core_state = { remove_core_of = SZC }
+        hidden_effect = {
+            every_state = {
+                limit = { is_claimed_by = SZC }
+                remove_claim_by = SZC
+            }
+        }
+    }
+    SZC = {
+      325 = { add_core_of = SZC }
+      594 = { add_core_of = SZC }
+      599 = { add_core_of = SZC }
+      601 = { add_core_of = SZC }
+      603 = { add_core_of = SZC }
+      605 = { add_core_of = SZC }
+      650 = { add_core_of = SZC }
+      661 = { add_core_of = SZC }
+      788 = { add_core_of = SZC }
+      816 = { add_core_of = SZC }
+      1015 = { add_core_of = SZC }
+      1051 = { add_core_of = SZC }
+      1052 = { add_core_of = SZC }
+      1054 = { add_core_of = SZC }
+      1055 = { add_core_of = SZC }
+    }
+    if = {
+        limit = { SZC = { exists = no } }
+        release_puppet = SZC
+    }
+    SZC = {
+        set_cosmetic_tag = SZC_pnr_jap_puppet_cosmetic_tag
+        load_focus_tree = panAsia_chi_focus
+        complete_national_focus = panasia_chinese_reborn
+        SSI = {
+            SZC_pnr_chi_zongmo = {
+                set_nationality = SZC
+                promote_character = authoritarian_democrat_subtype
+            }
+        }              
+        set_politics = { ruling_party = authoritarian_democrat elections_allowed = no }
+        hidden_effect = {
+            add_ideas = CHN_pnr_con_weak_gov_idea
+            JAP_pnr_normal_party_name_setting_effect = yes
+            PNR_remove_jap_puppet_kr_national_spirits = yes
+        }
+    }
+}
+
+JAP_pnr_normal_party_name_setting_effect = {
+    set_party_name = {
+		ideology = totalist
+		long_name = CHN_pnr_totalist_party
+		name = CHN_pnr_totalist_party
+	}
+	set_party_name = {
+	    ideology = radical_socialist
+  		long_name = CHN_pnr_totalist_party
+  		name = CHN_pnr_totalist_party
+  	}
+  	set_party_name = {
+  		ideology = syndicalist
+  		long_name = CHN_pnr_totalist_party
+  		name = CHN_pnr_totalist_party
+  	}
+    set_party_name = {
+  	    ideology = social_democrat
+  		long_name = CHN_pnr_social_democrat_party
+  		name = CHN_pnr_social_democrat_party
+  	}
+  	set_party_name = {
+  		ideology = social_liberal
+  		long_name = CHN_pnr_social_democrat_party
+  		name = CHN_pnr_social_democrat_party
+  	}
+  	set_party_name = {
+  		ideology = authoritarian_democrat
+  		long_name = CHN_pnr_social_democrat_party
+  		name = CHN_pnr_social_democrat_party
+  	}
+  	set_party_name = {
+  		ideology = market_liberal
+  		long_name = CHN_pnr_social_democrat_party
+  		name = CHN_pnr_social_democrat_party
+  	}
+  	set_party_name = {
+  		ideology = social_conservative
+  		long_name = CHN_pnr_social_democrat_party
+  		name = CHN_pnr_social_democrat_party
+  	}
+  	set_party_name = {
+  		ideology = paternal_autocrat
+  		long_name = CHN_pnr_social_democrat_party
+  		name = CHN_pnr_social_democrat_party
+  	}
+  	set_party_name = {
+  		ideology = national_populist
+  		long_name = CHN_pnr_national_populist_party
+  		name = CHN_pnr_national_populist_party
+  	}
 }
 
 #### Ideas Update ####

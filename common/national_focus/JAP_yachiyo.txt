@@ -412,7 +412,7 @@ focus_tree = {
 		id = JAP_pnr_the_new_order_of_aisa
 		x = -4
 		y = 5
-		cost = 3
+		cost = 2
 		icon = GFX_focus_JAP_pnr_the_new_order_of_aisa
 		continue_if_invalid = no
 		cancel_if_invalid = yes
@@ -689,6 +689,10 @@ focus_tree = {
 			focus = JAP_pnr_reassess_mainland_policy
 		}
 		completion_reward = {
+			FNG_JAP_investment_medium = yes
+			FNG = {
+				add_one_random_civilian_factory = yes
+			}
 			activate_targeted_decision = {
 				target = FNG
 				decision = FNG_JAP_pnr_zizhu_difangzhuyishili
@@ -5344,22 +5348,13 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_to_variable = {
-				JAP_pnr_fix_black_monday_countdown_var = -3
+				JAP_pnr_fix_black_monday_countdown_var = -5
 			}
 			custom_effect_tooltip = pnr_election_force_we_are_follow_wave_tt
 			add_to_variable = {
 				JAP_pnr_election_party_true_factor^7 = 1
 			}
 			JAP_pnr_decrease_black_monday_debuff_modifier_effect = yes
-			custom_effect_tooltip = tooltip_white_line
-			activate_targeted_decision = {
-				decision = JAP_pnr_commission_hokuyo_shokai
-				target = ROOT
-			}
-			activate_targeted_decision = {
-				decision = JAP_pnr_invest_chichibu_cement
-				target = ROOT
-			}
 		}
 		available = {
 			NOT = {
@@ -5380,9 +5375,6 @@ focus_tree = {
 			focus = JAP_pnr_fiscal_austerity
 		}
 		completion_reward = {
-			add_to_variable = {
-				JAP_pnr_fix_black_monday_countdown_var = -6
-			}
 			custom_effect_tooltip = pnr_election_force_we_are_follow_wave_tt
 			add_to_variable = {
 				JAP_pnr_election_party_true_factor^6 = 1
@@ -5394,15 +5386,6 @@ focus_tree = {
 				}
 			}
 			JAP_pnr_decrease_black_monday_debuff_modifier_effect = yes
-			custom_effect_tooltip = tooltip_white_line
-			activate_targeted_decision = {
-				decision = JAP_pnr_nippon_carbide_industries
-				target = THIS
-			}
-			activate_targeted_decision = {
-				decision = JAP_pnr_yamaoka_gas_trading
-				target = THIS
-			}
 		}
 		available = {
 			NOT = {
@@ -6071,7 +6054,7 @@ focus_tree = {
 		id = JAP_pnr_war_that_costs_not_a_single_penny
 		x = -5
 		y = 4
-		cost = 3
+		cost = 2
 		icon = GFX_focus_JAP_pnr_war_that_costs_not_a_single_penny
 		continue_if_invalid = no
 		cancel_if_invalid = yes
@@ -6160,7 +6143,7 @@ focus_tree = {
 		id = JAP_pnr_the_battle_for_global_raw_materials
 		x = -3
 		y = 4
-		cost = 3
+		cost = 2
 		icon = GFX_focus_INS_military_equipment_contracts
 		continue_if_invalid = no
 		cancel_if_invalid = yes
@@ -6185,7 +6168,7 @@ focus_tree = {
 		id = JAP_pnr_shared_prosperity
 		x = 3
 		y = 4
-		cost = 3
+		cost = 2
 		icon = GFX_goal_generic_bridge
 		continue_if_invalid = no
 		cancel_if_invalid = yes
@@ -6247,7 +6230,7 @@ focus_tree = {
 		id = JAP_pnr_greater_east_asia_economic_bureau
 		x = 4
 		y = 5
-		cost = 3
+		cost = 2
 		icon = GFX_goal_ANQ_okura_bank_loans_2
 		continue_if_invalid = no
 		cancel_if_invalid = yes
@@ -6280,7 +6263,7 @@ focus_tree = {
 		id = JAP_pnr_economic_mutual_assistance_agreement
 		x = 3
 		y = 2
-		cost = 3
+		cost = 2
 		icon = GFX_goal_generic_loans
 		continue_if_invalid = no
 		cancel_if_invalid = yes
@@ -6299,10 +6282,6 @@ focus_tree = {
 				JAP_yen_economic_sphere_member_mult_var = 0.0016
 			}
 			JAP_pnr_recalculate_yen_economic_sphere_economic_integration = yes
-			unlock_decision_tooltip = {
-				decision = JAP_pnr_invest_factional_country_decision
-				show_effect_tooltip = yes
-			}
 		}
 		relative_position_id = JAP_pnr_asian_solidarity_agreement
 	}
@@ -6366,7 +6345,7 @@ focus_tree = {
 		id = JAP_pnr_economic_isolation
 		x = -3
 		y = 2
-		cost = 3
+		cost = 2
 		icon = GFX_focus_generic_annex_country
 		continue_if_invalid = no
 		cancel_if_invalid = yes
@@ -6500,7 +6479,7 @@ focus_tree = {
 		id = JAP_pnr_squeeze_out_excess_water
 		x = -4
 		y = 3
-		cost = 3
+		cost = 2
 		icon = GFX_focus_JAP_pnr_economy_control
 		continue_if_invalid = no
 		cancel_if_invalid = yes
@@ -6534,7 +6513,7 @@ focus_tree = {
 		id = JAP_pnr_technologies_help
 		x = 4
 		y = 3
-		cost = 3
+		cost = 2
 		icon = GFX_goal_generic_lightbulb
 		continue_if_invalid = no
 		cancel_if_invalid = yes
@@ -6548,6 +6527,10 @@ focus_tree = {
 				JAP_yen_economic_sphere_member_mult_var = 0.0018
 			}
 			JAP_pnr_recalculate_yen_economic_sphere_economic_integration = yes
+			unlock_decision_tooltip = {
+				decision = JAP_pnr_invest_factional_country_decision
+				show_effect_tooltip = yes
+			}
 		}
 		relative_position_id = JAP_pnr_asian_solidarity_agreement
 	}
@@ -12528,8 +12511,13 @@ focus_tree = {
 		completion_reward = {
 			add_resource = {
 				type = steel
-				amount = 12
+				amount = 10
 				state = 1105
+			}
+			custom_effect_tooltip = tooltip_white_line
+			activate_targeted_decision = {
+				decision = JAP_pnr_develop_kokura_steel
+				target = ROOT
 			}
 		}
 		relative_position_id = JAP_pnr_the_shadow_of_war
@@ -14014,9 +14002,6 @@ focus_tree = {
 			focus = JAP_pnr_fiscal_austerity
 		}
 		completion_reward = {
-			add_to_variable = {
-				JAP_pnr_fix_black_monday_countdown_var = -6
-			}
 			custom_effect_tooltip = pnr_election_force_we_are_follow_wave_tt
 			add_to_variable = {
 				JAP_pnr_election_party_true_factor^6 = 1
@@ -14054,9 +14039,6 @@ focus_tree = {
 			focus = JAP_pnr_fiscal_austerity
 		}
 		completion_reward = {
-			add_to_variable = {
-				JAP_pnr_fix_black_monday_countdown_var = -6
-			}
 			custom_effect_tooltip = pnr_election_force_we_are_follow_wave_tt
 			add_to_variable = {
 				JAP_pnr_election_party_true_factor^6 = 1
@@ -14068,15 +14050,6 @@ focus_tree = {
 				}
 			}
 			JAP_pnr_decrease_black_monday_debuff_modifier_effect = yes
-			custom_effect_tooltip = tooltip_white_line
-			activate_targeted_decision = {
-				decision = JAP_pnr_support_dainichi_wire
-				target = ROOT
-			}
-			activate_targeted_decision = {
-				decision = JAP_pnr_support_showa_aircraft_industry
-				target = ROOT
-			}
 		}
 		available = {
 			NOT = {
@@ -14097,9 +14070,6 @@ focus_tree = {
 			focus = JAP_pnr_fiscal_austerity
 		}
 		completion_reward = {
-			add_to_variable = {
-				JAP_pnr_fix_black_monday_countdown_var = -6
-			}
 			custom_effect_tooltip = pnr_election_force_we_are_follow_wave_tt
 			add_to_variable = {
 				JAP_pnr_election_party_true_factor^6 = 1
@@ -14131,9 +14101,6 @@ focus_tree = {
 			focus = JAP_pnr_consumer_savings_awareness_campaign
 		}
 		completion_reward = {
-			add_to_variable = {
-				JAP_pnr_fix_black_monday_countdown_var = -6
-			}
 			custom_effect_tooltip = pnr_election_force_we_are_follow_wave_tt
 			add_to_variable = {
 				JAP_pnr_election_party_true_factor^6 = 1
@@ -14202,18 +14169,13 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_to_variable = {
-				JAP_pnr_fix_black_monday_countdown_var = -3
+				JAP_pnr_fix_black_monday_countdown_var = -5
 			}
 			custom_effect_tooltip = pnr_election_force_we_are_follow_wave_tt
 			add_to_variable = {
 				JAP_pnr_election_party_true_factor^7 = 1
 			}
 			JAP_pnr_decrease_black_monday_debuff_modifier_effect = yes
-			custom_effect_tooltip = tooltip_white_line
-			activate_targeted_decision = {
-				decision = JAP_pnr_commission_tokyo_tatemono
-				target = ROOT
-			}
 		}
 		available = {
 			NOT = {
@@ -14224,8 +14186,8 @@ focus_tree = {
 	}
 	focus = {
 		id = JAP_pnr_accommodative_monetary_policy
-		x = -6
-		y = 2
+		x = -7
+		y = 3
 		cost = 3
 		icon = GFX_goal_generic_price_controls
 		continue_if_invalid = no
@@ -14235,22 +14197,13 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_to_variable = {
-				JAP_pnr_fix_black_monday_countdown_var = -3
+				JAP_pnr_fix_black_monday_countdown_var = -5
 			}
 			custom_effect_tooltip = pnr_election_force_we_are_follow_wave_tt
 			add_to_variable = {
 				JAP_pnr_election_party_true_factor^7 = 1
 			}
 			JAP_pnr_decrease_black_monday_debuff_modifier_effect = yes
-			custom_effect_tooltip = tooltip_white_line
-			activate_targeted_decision = {
-				decision = JAP_pnr_loan_to_kurashiki_spinning
-				target = ROOT
-			}
-			activate_targeted_decision = {
-				decision = JAP_pnr_priority_loans_for_tokyo_methanol
-				target = ROOT
-			}
 		}
 		available = {
 			NOT = {
@@ -14297,18 +14250,18 @@ focus_tree = {
 	}
 	focus = {
 		id = JAP_pnr_large_scale_public_works
-		x = -7
-		y = 3
+		x = -6
+		y = 2
 		cost = 3
 		icon = GFX_goal_generic_road_construction
 		continue_if_invalid = no
 		cancel_if_invalid = yes
 		prerequisite = {
-			focus = JAP_pnr_accommodative_monetary_policy
+			focus = JAP_pnr_jikyoku_kyokyu_jigyo
 		}
 		completion_reward = {
 			add_to_variable = {
-				JAP_pnr_fix_black_monday_countdown_var = -3
+				JAP_pnr_fix_black_monday_countdown_var = -5
 			}
 			custom_effect_tooltip = pnr_election_force_we_are_follow_wave_tt
 			add_to_variable = {
@@ -14345,24 +14298,12 @@ focus_tree = {
 		continue_if_invalid = no
 		cancel_if_invalid = yes
 		prerequisite = {
-			focus = JAP_pnr_accommodative_monetary_policy
+			focus = JAP_pnr_large_scale_public_works
 		}
 		completion_reward = {
-			add_to_variable = {
-				JAP_pnr_fix_black_monday_countdown_var = -3
-			}
 			custom_effect_tooltip = pnr_election_force_we_are_follow_wave_tt
 			add_to_variable = {
 				JAP_pnr_election_party_true_factor^7 = 1
-			}
-			custom_effect_tooltip = tooltip_white_line
-			activate_targeted_decision = {
-				decision = JAP_pnr_subsidize_japan_beer_mineral_spring
-				target = ROOT
-			}
-			activate_targeted_decision = {
-				decision = JAP_pnr_aid_dainippon_celluloid
-				target = ROOT
 			}
 			custom_effect_tooltip = tooltip_white_line
 			country_event = {
@@ -14373,6 +14314,8 @@ focus_tree = {
 				limit = {
 					has_completed_focus = JAP_pnr_jikyoku_kyokyu_jigyo
 				}
+				custom_effect_tooltip = JAP_pnr_theory_of_gradual_reduction_of_public_debt_tt
+				custom_effect_tooltip = tooltip_white_line
 				custom_effect_tooltip = tooltip_event_choice_option_1
 				event_option_tooltip = JAP_pnr_earlygame.17.a
 			}
@@ -14394,6 +14337,9 @@ focus_tree = {
 			focus = JAP_pnr_black_monday_arrives_in_the_east
 		}
 		completion_reward = {
+			set_variable = { JAP_pnr_industry_decision_cost_var = 40 }
+			custom_effect_tooltip = JAP_pnr_industry_decision_cost_var_decrease_tt
+			custom_effect_tooltip = tooltip_white_line
 			add_ideas = JAP_pnr_stand_with_market_idea_0
 			custom_effect_tooltip = tooltip_white_line
 			custom_effect_tooltip = {
@@ -14402,6 +14348,11 @@ focus_tree = {
 			}
 			effect_tooltip = {
 				add_ideas = JAP_pnr_stand_with_market_idea_3
+			}
+			custom_effect_tooltip = tooltip_white_line
+			activate_targeted_decision = {
+				decision = JAP_pnr_commission_tokyo_tatemono
+				target = ROOT
 			}
 		}
 		available = {
@@ -14426,6 +14377,9 @@ focus_tree = {
 			focus = JAP_pnr_black_monday_arrives_in_the_east
 		}
 		completion_reward = {
+			set_variable = { JAP_pnr_mio_var = 1 }
+			custom_effect_tooltip = JAP_pnr_mio_effect_var_increase_tt
+			custom_effect_tooltip = tooltip_white_line
 			add_ideas = JAP_pnr_guide_invisible_finger_idea_0
 			custom_effect_tooltip = tooltip_white_line
 			custom_effect_tooltip = {
@@ -14434,6 +14388,11 @@ focus_tree = {
 			}
 			effect_tooltip = {
 				add_ideas = JAP_pnr_guide_invisible_finger_idea_3
+			}
+			custom_effect_tooltip = tooltip_white_line
+			activate_targeted_decision = {
+				decision = JAP_pnr_commission_tokyo_tatemono
+				target = ROOT
 			}
 		}
 		available = {
@@ -14455,9 +14414,19 @@ focus_tree = {
 			focus = JAP_pnr_shift_to_light_industry
 		}
 		completion_reward = {
+			add_to_variable = { JAP_pnr_industry_decision_cost_var = -5 }
 			add_one_random_civilian_factory = yes
-			add_one_random_military_factory = yes
+			add_one_random_civilian_factory = yes
 			JAP_pnr_stand_with_market_idea_update = yes
+			custom_effect_tooltip = tooltip_white_line
+			activate_targeted_decision = {
+				decision = JAP_pnr_subsidize_japan_beer_mineral_spring
+				target = ROOT
+			}
+			activate_targeted_decision = {
+				decision = JAP_pnr_aid_dainippon_celluloid
+				target = ROOT
+			}
 		}
 		relative_position_id = JAP_pnr_black_monday_arrives_in_the_east
 	}
@@ -14473,11 +14442,21 @@ focus_tree = {
 			focus = JAP_pnr_deal_a_heavy_blow_to_the_zaibatsu
 		}
 		completion_reward = {
+			add_to_variable = { JAP_pnr_mio_var = 1 }
 			add_tech_bonus = {
 				name = JAP_pnr_improve_production_efficiency
 				bonus = 0.66
 				uses = 1
 				category = cat_production
+			}
+			custom_effect_tooltip = tooltip_white_line
+			activate_targeted_decision = {
+				decision = JAP_pnr_support_dainichi_wire
+				target = ROOT
+			}
+			activate_targeted_decision = {
+				decision = JAP_pnr_support_showa_aircraft_industry
+				target = ROOT
 			}
 		}
 		relative_position_id = JAP_pnr_black_monday_arrives_in_the_east
@@ -14494,8 +14473,25 @@ focus_tree = {
 			focus = JAP_pnr_shaking_hands_with_the_zaibatsu
 		}
 		completion_reward = {
-			add_one_random_civilian_factory = yes
-			custom_effect_tooltip = mio_trait_1_availiable_tt
+			add_to_variable = { JAP_pnr_industry_decision_cost_var = -5 }
+			every_military_industrial_organization = {
+				limit = {
+					is_mio_available = yes
+				}
+				unlock_mio_trait_tooltip = {
+					trait = JAP_mio_armor_shared_4
+					show_modifiers = yes
+				}
+			}
+			custom_effect_tooltip = tooltip_white_line
+			activate_targeted_decision = {
+				decision = JAP_pnr_loan_to_kurashiki_spinning
+				target = ROOT
+			}
+			activate_targeted_decision = {
+				decision = JAP_pnr_priority_loans_for_tokyo_methanol
+				target = ROOT
+			}
 		}
 		relative_position_id = JAP_pnr_black_monday_arrives_in_the_east
 	}
@@ -14518,6 +14514,13 @@ focus_tree = {
 			#}
 			#custom_effect_tooltip = tooltip_white_line
 			#custom_effect_tooltip = JAP_tetsudo_sho_mio_tt
+			if = {
+				limit = { has_completed_focus = JAP_pnr_shaking_hands_with_the_zaibatsu }
+				add_to_variable = { JAP_pnr_industry_decision_cost_var = -5 }
+			}
+			else = {
+				add_to_variable = { JAP_pnr_mio_var = 1 }
+			}
 			add_tech_bonus = {
 				name = JAP_nationalise_the_railways
 				bonus = 1
@@ -14550,11 +14553,20 @@ focus_tree = {
 			focus = JAP_pnr_searching_for_oil
 		}
 		completion_reward = {
+			add_to_variable = { JAP_pnr_mio_var = 1 }
 			set_variable = {
 				JAP_mio_kokka_soudashou_var = 3
 			}
 			custom_effect_tooltip = JAP_pnr_industrial_control_law_tt
 			JAP_pnr_guide_invisible_finger_idea_update = yes
+			activate_targeted_decision = {
+				decision = JAP_pnr_nippon_carbide_industries
+				target = THIS
+			}
+			activate_targeted_decision = {
+				decision = JAP_pnr_yamaoka_gas_trading
+				target = THIS
+			}
 		}
 		relative_position_id = JAP_pnr_black_monday_arrives_in_the_east
 	}
@@ -14570,15 +14582,12 @@ focus_tree = {
 			focus = JAP_pnr_deal_a_heavy_blow_to_the_zaibatsu
 		}
 		completion_reward = {
-			activate_targeted_decision = {
-				decision = JAP_pnr_develop_kokura_steel
-				target = ROOT
-			}
+			add_to_variable = { JAP_pnr_mio_var = 1 }
+			JAP_pnr_guide_invisible_finger_idea_update = yes
 			activate_targeted_decision = {
 				decision = JAP_pnr_expand_sumitomo_special_metals
 				target = ROOT
 			}
-			JAP_pnr_guide_invisible_finger_idea_update = yes
 		}
 		relative_position_id = JAP_pnr_black_monday_arrives_in_the_east
 	}
@@ -14594,7 +14603,10 @@ focus_tree = {
 			focus = JAP_pnr_shaking_hands_with_the_zaibatsu
 		}
 		completion_reward = {
+			add_to_variable = { JAP_pnr_industry_decision_cost_var = -5 }
 			JAP_pnr_stand_with_market_idea_update = yes
+			custom_effect_tooltip = tooltip_white_line
+			activate_targeted_decision = { decision = JAP_pnr_invest_in_teikoku_sen_i target = THIS }
 		}
 		relative_position_id = JAP_pnr_black_monday_arrives_in_the_east
 	}
@@ -16176,6 +16188,13 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_research_slot = 1
+			if = {
+				limit = { has_completed_focus = JAP_pnr_shaking_hands_with_the_zaibatsu }
+				add_to_variable = { JAP_pnr_industry_decision_cost_var = -5 }
+			}
+			else = {
+				add_to_variable = { JAP_pnr_mio_var = 1 }
+			}
 		}
 		ai_will_do = {
 			base = 100
@@ -16443,7 +16462,16 @@ focus_tree = {
 			focus = JAP_pnr_deal_a_heavy_blow_to_the_zaibatsu
 		}
 		completion_reward = {
+			add_to_variable = { JAP_pnr_mio_var = 1 }
 			JAP_pnr_guide_invisible_finger_idea_update = yes
+			activate_targeted_decision = {
+				decision = JAP_pnr_high_speed_engine_industry
+				target = ROOT
+			}
+			activate_targeted_decision = {
+				decision = JAP_pnr_japanese_diesel_engine_industry
+				target = ROOT
+			}
 		}
 		relative_position_id = JAP_pnr_black_monday_arrives_in_the_east
 	}
@@ -16459,7 +16487,17 @@ focus_tree = {
 			focus = JAP_pnr_shaking_hands_with_the_zaibatsu
 		}
 		completion_reward = {
+			add_to_variable = { JAP_pnr_industry_decision_cost_var = -5 }
 			JAP_pnr_stand_with_market_idea_update = yes
+			custom_effect_tooltip = tooltip_white_line
+			activate_targeted_decision = {
+				decision = JAP_pnr_commission_hokuyo_shokai
+				target = ROOT
+			}
+			activate_targeted_decision = {
+				decision = JAP_pnr_invest_chichibu_cement
+				target = ROOT
+			}
 		}
 		relative_position_id = JAP_pnr_black_monday_arrives_in_the_east
 	}
@@ -16601,7 +16639,7 @@ focus_tree = {
 		id = JAP_pnr_establish_the_thought_section
 		x = 5
 		y = 4
-		cost = 3
+		cost = 2
 		icon = GFX_focus_generic_currency_reforms
 		continue_if_invalid = no
 		cancel_if_invalid = yes
