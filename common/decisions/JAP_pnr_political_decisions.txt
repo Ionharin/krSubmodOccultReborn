@@ -1,3 +1,10 @@
+@tier1_pp_cost = 10
+@tier2_pp_cost = 20
+@tier2p5_pp_cost = 25
+@tier3_pp_cost = 30
+@tier4_pp_cost = 40
+@tier5_pp_cost = 50
+
 JAP_pnr_shakai_taishuto_decision_category = {
     JAP_pnr_purge_party = {
         icon = GFX_decision_generic_speech
@@ -41,6 +48,31 @@ JAP_pnr_shakai_taishuto_decision_category = {
 		ai_will_do = { factor = 0 }
 		fixed_random_seed = no
     }
+}
+
+JAP_pnr_minseito_party_support_category = {
+### Party Crisis ###
+    JAP_pnr_set_the_publicity_machine_in_motion_decision = {
+        icon = GFX_decision_radar
+        visible = { check_variable = { JAP_pnr_publicity_machine_var > 0 } }
+        available = {
+            has_country_leader = { character = JAP_pnr_hamaguchi_osachi ruling_only = yes }
+        }
+        cost = @tier3_pp_cost
+        days_remove = 28
+        complete_effect = {
+            custom_effect_tooltip = {
+                tooltip = pnr_decision_limit_tt
+                DECISIONLIMIT = var:JAP_pnr_publicity_machine_var
+            }
+            subtract_from_variable = { JAP_pnr_publicity_machine_var = 1 }
+        }
+        remove_effect = {
+            custom_effect_tooltip = JAP_pnr_rm_influence_increase_var
+            add_to_variable = { JAP_pnr_rm_influence_var = 1 }
+        }
+    }
+### Our Ambitions ###
 }
 
 JAP_pnr_seiyukai_party_support_category = {
@@ -150,7 +182,7 @@ JAP_pnr_seiyukai_party_support_category = {
                 }
             }
         }
-        cost = 5
+        cost = @tier1_pp_cost
         available = { has_country_flag = we_are_trying_to_winning_a_faction_flag }
         days_remove = 21
         days_re_enable = 21
@@ -182,7 +214,7 @@ JAP_pnr_seiyukai_party_support_category = {
                 }
             }
         }
-        cost = 10
+        cost = @tier2_pp_cost
         available = { NOT = { has_country_flag = we_are_trying_to_winning_a_faction_flag } }
         days_remove = 28
         fire_only_once = yes
@@ -209,7 +241,7 @@ JAP_pnr_seiyukai_party_support_category = {
                 }
             }
         }
-        cost = 10
+        cost = @tier2_pp_cost
         available = { NOT = { has_country_flag = we_are_trying_to_winning_a_faction_flag } }
         days_remove = 28
         fire_only_once = yes
@@ -236,7 +268,7 @@ JAP_pnr_seiyukai_party_support_category = {
                 }
             }
         }
-        cost = 10
+        cost = @tier2_pp_cost
         available = { NOT = { has_country_flag = we_are_trying_to_winning_a_faction_flag } }
         days_remove = 28
         fire_only_once = yes
@@ -263,7 +295,7 @@ JAP_pnr_seiyukai_party_support_category = {
                 }
             }
         }
-        cost = 10
+        cost = @tier2_pp_cost
         available = { NOT = { has_country_flag = we_are_trying_to_winning_a_faction_flag } }
         days_remove = 28
         fire_only_once = yes
@@ -290,7 +322,7 @@ JAP_pnr_seiyukai_party_support_category = {
                 }
             }
         }
-        cost = 10
+        cost = @tier2_pp_cost
         available = { NOT = { has_country_flag = we_are_trying_to_winning_a_faction_flag } }
         days_remove = 28
         fire_only_once = yes
@@ -317,7 +349,7 @@ JAP_pnr_seiyukai_party_support_category = {
                 }
             }
         }
-        cost = 10
+        cost = @tier2_pp_cost
         available = { NOT = { has_country_flag = we_are_trying_to_winning_a_faction_flag } }
         days_remove = 28
         fire_only_once = yes
@@ -344,7 +376,7 @@ JAP_pnr_seiyukai_party_support_category = {
                 }
             }
         }
-        cost = 10
+        cost = @tier2_pp_cost
         available = { NOT = { has_country_flag = we_are_trying_to_winning_a_faction_flag } }
         days_remove = 28
         fire_only_once = yes
@@ -363,7 +395,7 @@ JAP_pnr_seiyukai_party_support_category = {
     JAP_pnr_tax_power_down_decision = {
         icon = GFX_decision_hol_attract_foreign_investors
         allowed = { always = no }
-        cost = 45
+        cost = @tier4_pp_cost
         days_remove = 120
         fire_only_once = yes
         modifier = { consumer_goods_factor = 0.05 }
@@ -377,7 +409,7 @@ JAP_pnr_seiyukai_party_support_category = {
     JAP_pnr_public_service_down_decision = {
         icon = GFX_decision_generic_speech
         allowed = { always = no }
-        cost = 45
+        cost = @tier4_pp_cost
         days_remove = 120
         fire_only_once = yes
         modifier = { consumer_goods_factor = 0.05 }
@@ -391,7 +423,7 @@ JAP_pnr_seiyukai_party_support_category = {
     JAP_pnr_local_law_setting_decision = {
         icon = GFX_decision_generic_political_address
         allowed = { always = no }
-        cost = 45
+        cost = @tier4_pp_cost
         days_remove = 120
         fire_only_once = yes
         modifier = { consumer_goods_factor = 0.05 }
@@ -404,7 +436,7 @@ JAP_pnr_seiyukai_party_support_category = {
     JAP_pnr_simply_the_judgement_system_decision = {
         icon = GFX_decision_government
         allowed = { always = no }
-        cost = 45
+        cost = @tier4_pp_cost
         days_remove = 120
         fire_only_once = yes
         modifier = { political_power_factor = 0.05 }
@@ -416,7 +448,7 @@ JAP_pnr_seiyukai_party_support_category = {
     JAP_pnr_setting_local_school_decision = {
         icon = GFX_decision_ger_mefo_bills
         allowed = { always = no }
-        cost = 45
+        cost = @tier4_pp_cost
         days_remove = 120
         fire_only_once = yes
         modifier = { consumer_goods_factor = 0.05 }

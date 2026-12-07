@@ -13,6 +13,7 @@ add_namespace = JAP_pnr_con
 add_namespace = JAP_pnr_515
 add_namespace = JAP_pnr_punch
 add_namespace = JAP_pnr_foreign_events
+add_namespace = JAP_pnr_flavour
 
 country_event = { # 大帅的演说
     id = JAP_pnr_event.1
@@ -352,17 +353,21 @@ country_event = { # 《闲话皇帝》
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_event.101" }
     title = JAP_pnr_event.101.t
     desc = JAP_pnr_event.101.desc
-    picture = GFX_JAP_pnr_event_101
+    picture = GFX_report_event_pnr_JAP_speak_emperor
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 嗯……嗯？
         name = JAP_pnr_event.101.a
         ai_chance = { factor = 1 }
+        add_stability = -0.01
+        CHN = { country_event = { id = JAP_pnr_event.102 days = 3 } }
     }
     option = { # 不对！
         name = JAP_pnr_event.101.b
         ai_chance = { factor = 1 }
+        add_political_power = -15
+        CHN = { country_event = { id = JAP_pnr_event.102 days = 3 } }
     }
 }
 
@@ -371,17 +376,21 @@ country_event = { # [JAP.GetNameDef]要求我们作出澄清
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_event.102" }
     title = JAP_pnr_event.102.t
     desc = JAP_pnr_event.102.desc
-    picture = GFX_JAP_pnr_event_102
+    picture = GFX_report_event_pnr_JAP_speak_emperor
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 不过是写两句皇帝，你们日本人不要这么没见过世面。
         name = JAP_pnr_event.102.a
         ai_chance = { factor = 1 }
+        JAP = { country_event = { id = JAP_pnr_event.103 days = 10 } }
     }
     option = { # 或许这件事确实令“友邦人士，莫名惊诧”了。
         name = JAP_pnr_event.102.b
-        ai_chance = { factor = 1 }
+        ai_chance = { factor = 0 }
+        add_stability = -0.05
+        country_event = { id = JAP_pnr_event.111 days = 14 }
+        JAP = { country_event = { id = JAP_pnr_event.111 days = 14 } }
     }
 }
 
@@ -390,21 +399,43 @@ country_event = { # 中方对《新生》事件态度消极
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_event.103" }
     title = JAP_pnr_event.103.t
     desc = JAP_pnr_event.103.desc
-    picture = GFX_JAP_pnr_event_103
+    picture = GFX_report_event_JAP_officer_phone
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # “某中国杂志，刊登天皇不敬文章一篇，实令我等深表遗憾。”
         name = JAP_pnr_event.103.a
         ai_chance = { factor = 1 }
+        custom_effect_tooltip = jap_pnr_chinese_diplomancy_result_var_decrease_tt
+        add_to_variable = { jap_pnr_chinese_diplomancy_result_var = -25 }
+        clamp_variable = { var = jap_pnr_chinese_diplomancy_result_var min = 0 }
+        custom_effect_tooltip = tooltip_white_line
+        effect_tooltip = { add_opinion_modifier = { target = CHN modifier = KR_hates_govt } }
+        CHN = { country_event = { id = JAP_pnr_event.104 days = 10 } }
     }
     option = { # “嗯，北四川路，对，在那里干一场。”
         name = JAP_pnr_event.103.b
         ai_chance = { factor = 1 }
+        add_command_power = -5
+        hidden_effect = {
+            CHN = { country_event = { id = JAP_pnr_event.105 days = 8 } }
+        }
     }
     option = { # “石川先生啊，哈哈，《新生》报纸的印刷具体在哪里，你清楚吗？”
         name = JAP_pnr_event.103.c
         ai_chance = { factor = 1 }
+        add_command_power = -10
+        hidden_effect = {
+            random_list = {
+                1 = {
+                    country_event = { id = JAP_pnr_event.106 days = 11 random_days = 3 }
+                    CHN = { country_event = { id = JAP_pnr_event.106 days = 11 random_days = 3 } }
+                }
+                1 = {
+                country_event = { id = JAP_pnr_event.107 days = 11 random_days = 3 } 
+                }
+            }
+        }
     }
 }
 
@@ -413,13 +444,15 @@ country_event = { # [JAP.GetNameDef]谴责我们不作为
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_event.104" }
     title = JAP_pnr_event.104.t
     desc = JAP_pnr_event.104.desc
-    picture = GFX_JAP_pnr_event_104
+    picture = GFX_report_event_generic_diplomacy1
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 阅。
         name = JAP_pnr_event.104.a
         ai_chance = { factor = 1 }
+        add_war_support = 0.03
+        JAP = { add_opinion_modifier = { target = CHN modifier = KR_hates_govt } }
     }
 }
 
@@ -428,13 +461,15 @@ country_event = { # 天津流血事件
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_event.105" }
     title = JAP_pnr_event.105.t
     desc = JAP_pnr_event.105.desc
-    picture = GFX_JAP_pnr_event_105
+    picture = GFX_report_event_CHN_newspaper
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 他们这是什么意思？严厉斥责这种行为！
         name = JAP_pnr_event.105.a
         ai_chance = { factor = 1 }
+        add_stability = -0.03
+        hidden_effect = { JAP = { country_event = { id = JAP_pnr_event.108 days = 4 } } }
     }
 }
 
@@ -443,17 +478,20 @@ country_event = { # 上海纵火案！
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_event.106" }
     title = JAP_pnr_event.106.t
     desc = JAP_pnr_event.106.desc
-    picture = GFX_JAP_pnr_event_106
+    picture = GFX_report_event_CHN_newspaper
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 那好吧……
         name = JAP_pnr_event.106.a
         ai_chance = { factor = 1 }
+        trigger = { tag = JAP }
+        hidden_effect = { country_event = { id = JAP_pnr_event.115 days = 10 } }
     }
     option = { # 让我们看看他们会怎么回应。
         name = JAP_pnr_event.106.b
         ai_chance = { factor = 1 }
+        trigger = { NOT = { tag = JAP } }
     }
 }
 
@@ -462,13 +500,19 @@ country_event = { # 《新生》事件：最好与最坏的
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_event.107" }
     title = JAP_pnr_event.107.t
     desc = JAP_pnr_event.107.desc
-    picture = GFX_JAP_pnr_event_107
+    picture = GFX_report_event_pnr_JAP_speak_emperor
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 但至少结束了，不是吗？
         name = JAP_pnr_event.107.a
         ai_chance = { factor = 1 }
+        custom_effect_tooltip = jap_pnr_chinese_diplomancy_result_var_decrease_tt
+        add_to_variable = { jap_pnr_chinese_diplomancy_result_var = -20 }
+        clamp_variable = { var = jap_pnr_chinese_diplomancy_result_var min = 0 }
+        custom_effect_tooltip = tooltip_white_line
+        CHN = { add_opinion_modifier = { target = JAP modifier = KR_diplomatic_row } }
+        hidden_effect = { country_event = { id = JAP_pnr_hidden.6 days = 3 } }
     }
 }
 
@@ -477,17 +521,19 @@ country_event = { # [CHN.GetNameDef]要求我们道歉
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_event.108" }
     title = JAP_pnr_event.108.t
     desc = JAP_pnr_event.108.desc
-    picture = GFX_JAP_pnr_event_108
+    picture = GFX_report_event_JAP_politician
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # “本案发生，皆是由于《新生》记载不敬事件所致。”
         name = JAP_pnr_event.108.a
         ai_chance = { factor = 1 }
+        CHN = { country_event = { id = JAP_pnr_event.109 days = 5 } }
     }
     option = { # “中方不加取缔，致我国国民愤慨，实在遗憾。”
         name = JAP_pnr_event.108.b
         ai_chance = { factor = 1 }
+        CHN = { country_event = { id = JAP_pnr_event.109 days = 5 } }
     }
 }
 
@@ -496,17 +542,24 @@ country_event = { # [JAP.GetAdjective]政府就《新生》事件向我们施压
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_event.109" }
     title = JAP_pnr_event.109.t
     desc = JAP_pnr_event.109.desc
-    picture = GFX_JAP_pnr_event_109
+    picture = GFX_report_event_JAP_announcement
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 那就没得谈了。
         name = JAP_pnr_event.109.a
-        ai_chance = { factor = 1 }
+        ai_chance = { factor = 3 }
+        add_popularity = { ideology = var:current_party_ideology_group popularity = 0.03 }
+        hidden_effect = { JAP = { country_event = { id = JAP_pnr_event.110 days = 7 } } }
     }
     option = { # 如果这是和解的办法，那就这样吧。
         name = JAP_pnr_event.109.b
-        ai_chance = { factor = 1 }
+        ai_chance = { factor = 2 }
+        add_war_support = -0.03
+        hidden_effect = {
+            country_event = { id = JAP_pnr_event.111 days = 5 }
+            JAP = { country_event = { id = JAP_pnr_event.111 days = 5 } }
+        }
     }
 }
 
@@ -515,17 +568,23 @@ country_event = { # [CHN.GetNameDef]拒绝道歉
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_event.110" }
     title = JAP_pnr_event.110.t
     desc = JAP_pnr_event.110.desc
-    picture = GFX_JAP_pnr_event_110
+    picture = GFX_report_event_JAP_announcement
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 如果他们决意如此的话——
         name = JAP_pnr_event.110.a
-        ai_chance = { factor = 1 }
+        ai_chance = { factor = 0 }
+        CHN = { country_event = { id = JAP_pnr_event.112 days = 6 } }
     }
     option = { # 接受他们的条件，并要求他们也履行。
         name = JAP_pnr_event.110.b
         ai_chance = { factor = 1 }
+        add_political_power = -10
+        hidden_effect = {
+            CHN = { country_event = { id = JAP_pnr_event.114 days = 8 } }
+            country_event = { id = JAP_pnr_event.114 days = 8 }
+        }
     }
 }
 
@@ -534,17 +593,26 @@ country_event = { # 《新生》事件：作者遭拘捕
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_event.111" }
     title = JAP_pnr_event.111.t
     desc = JAP_pnr_event.111.desc
-    picture = GFX_JAP_pnr_event_111
+    picture = GFX_report_event_pnr_JAP_speak_emperor
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 我们只能接受……
         name = JAP_pnr_event.111.a
         ai_chance = { factor = 1 }
+        trigger = { NOT = { tag = JAP } }
+        add_political_power = -25
     }
     option = { # 这就对了。
         name = JAP_pnr_event.111.b
         ai_chance = { factor = 1 }
+        trigger = { tag = JAP }
+        custom_effect_tooltip = jap_pnr_chinese_diplomancy_result_var_decrease_tt
+        add_to_variable = { jap_pnr_chinese_diplomancy_result_var = -15 }
+        clamp_variable = { var = jap_pnr_chinese_diplomancy_result_var min = 0 }
+        custom_effect_tooltip = tooltip_white_line
+        add_war_support = 0.05
+        hidden_effect = { country_event = { id = JAP_pnr_hidden.6 days = 3 } }
     }
 }
 
@@ -553,17 +621,25 @@ country_event = { # [FNG.GetAdjective]军队正在集结
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_event.112" }
     title = JAP_pnr_event.112.t
     desc = JAP_pnr_event.112.desc
-    picture = GFX_JAP_pnr_event_112
+    picture = GFX_report_event_JAP_parade_shanghai
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 我们已无计可施。
         name = JAP_pnr_event.112.a
         ai_chance = { factor = 1 }
+        hidden_effect = {
+            country_event = { id = JAP_pnr_event.111 days = 5 }
+            JAP = { country_event = { id = JAP_pnr_event.111 days = 5 } }
+        }
     }
     option = { # 沉住气，继续拖延……
         name = JAP_pnr_event.112.b
-        ai_chance = { factor = 1 }
+        ai_chance = { factor = 4 }
+        hidden_effect = {
+            country_event = { id = JAP_pnr_event.113 days = 20 }
+            JAP = { country_event = { id = JAP_pnr_event.113 days = 20 } }
+        }
     }
 }
 
@@ -572,13 +648,106 @@ country_event = { # 《新生》事件：时间能抚平一切吗？
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_event.113" }
     title = JAP_pnr_event.113.t
     desc = JAP_pnr_event.113.desc
-    picture = GFX_JAP_pnr_event_113
+    picture = GFX_report_event_pnr_JAP_speak_emperor
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 事已至此，就这样了。
         name = JAP_pnr_event.113.a
         ai_chance = { factor = 1 }
+        trigger = { tag = JAP }
+        custom_effect_tooltip = jap_pnr_chinese_diplomancy_result_var_decrease_tt
+        add_to_variable = { jap_pnr_chinese_diplomancy_result_var = -10 }
+        clamp_variable = { var = jap_pnr_chinese_diplomancy_result_var min = 0 }
+        hidden_effect = { country_event = { id = JAP_pnr_hidden.6 days = 3 } }
+    }
+    option = { # 事已至此，就这样了。
+        name = JAP_pnr_event.113.a
+        ai_chance = { factor = 1 }
+        trigger = { NOT = { tag = JAP } }
+        add_stability = 0.05
+    }
+}
+
+country_event = { # 《新生》事件：和平妥协？
+    id = JAP_pnr_event.114
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_event.114" }
+    title = JAP_pnr_event.114.t
+    desc = JAP_pnr_event.114.desc
+    picture = GFX_report_event_pnr_JAP_speak_emperor
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 这件事就这么算了吧……
+        name = JAP_pnr_event.114.a
+        ai_chance = { factor = 1 }
+        trigger = { tag = JAP }
+        add_political_power = -5
+        custom_effect_tooltip = jap_pnr_chinese_diplomancy_result_var_decrease_tt
+        add_to_variable = { jap_pnr_chinese_diplomancy_result_var = -5 }
+        clamp_variable = { var = jap_pnr_chinese_diplomancy_result_var min = 0 }
+        hidden_effect = { country_event = { id = JAP_pnr_hidden.6 days = 3 } }
+    }
+    option = { # 终于结束了。
+        name = JAP_pnr_event.114.b
+        ai_chance = { factor = 1 }
+        trigger = { NOT = { tag = JAP } }
+        add_political_power = -5
+    }
+}
+
+country_event = { # 望向东京
+    id = JAP_pnr_event.115
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_event.115" }
+    title = JAP_pnr_event.115.t
+    desc = JAP_pnr_event.115.desc
+    picture = GFX_report_event_JAP_ultimatum
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 我们不做表态，就这样拖过去！
+        name = JAP_pnr_event.115.a
+        ai_chance = { factor = 0 }
+        add_political_power = -30
+        hidden_effect = {
+            country_event = { id = JAP_pnr_event.113 days = 28 }
+            CHN = { country_event = { id = JAP_pnr_event.113 days = 28 } }
+        }
+    }
+    option = { # 这就是日本人的爱国心，希望你们能理解。
+        name = JAP_pnr_event.115.b
+        ai_chance = { factor = 1 }
+        add_political_power = -10
+        hidden_effect = {
+            country_event = { id = JAP_pnr_event.116 days = 11 }
+            CHN = { country_event = { id = JAP_pnr_event.116 days = 11 } }
+        }
+    }
+}
+
+country_event = { # 《新生》事件：东京受辱
+    id = JAP_pnr_event.116
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_event.116" }
+    title = JAP_pnr_event.116.t
+    desc = JAP_pnr_event.116.desc
+    picture = GFX_report_event_pnr_JAP_speak_emperor
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 哈哈，怎么能搞成这样……
+        name = JAP_pnr_event.116.a
+        ai_chance = { factor = 1 }
+        trigger = { tag = JAP }
+        add_stability = -0.10
+        custom_effect_tooltip = jap_pnr_chinese_diplomancy_result_var_increase_tt
+        add_to_variable = { jap_pnr_chinese_diplomancy_result_var = 5 }
+        hidden_effect = { country_event = { id = JAP_pnr_hidden.6 days = 3 } }
+    }
+    option = { # 明白了。
+        name = JAP_pnr_event.116.b
+        ai_chance = { factor = 1 }
+        trigger = { NOT = { tag = JAP } }
+        add_political_power = 50
     }
 }
 
@@ -1544,6 +1713,7 @@ country_event = { # 赤旗报
     immediate = { 
         log = "[GetDateText]: [Root.GetName]: event JAP_pnr_jpc.4"
         hidden_effect = {
+            country_event = { id = JAP_pnr_flavour.1 days = 8 random_hours = 5 }
             country_event = { id = JAP_pnr_jpc.5 days = 19 random_hours = 12 }
             country_event = { id = JAP_pnr_jpc.6 days = 28 random_hours = 8 }
         }
@@ -1664,10 +1834,7 @@ country_event = { # 横须贺工厂怠工事件
     option = { # 太多阴谋论了……
         name = JAP_pnr_jpc.7.a
         ai_chance = { factor = 1 }
-        add_popularity = {
-			ideology = totalist
-			popularity = 0.02
-		}
+        add_popularity = { ideology = totalist popularity = 0.02 }
         activate_targeted_decision = { target = JAP decision = JAP_pnr_red_conspiracy_arrest_activists }
         activate_targeted_decision = { target = JAP decision = JAP_pnr_red_conspiracy_selective_reform }
         custom_effect_tooltip = pnr_red_conspiracy_add_10_tt
@@ -1906,6 +2073,22 @@ news_event = { # 政友会延续立宪政治
     option = { # 祝贺祝贺。
         name = JAP_pnr_news.1.a
         ai_chance = { factor = 1 }
+        trigger = { tag = JAP }
+    }
+    option = { # 所以日本保住了民主化？
+        name = JAP_pnr_news.1.b
+        ai_chance = { factor = 1 }
+        trigger = { THIS = { is_chinese_tag = yes } }
+    }
+    option = { # 此事无人在意。
+        name = JAP_pnr_news.1.c
+        ai_chance = { factor = 1 }
+        trigger = {
+            NOT = {
+                tag = JAP
+                THIS = { is_chinese_tag = yes }
+            }
+        }
     }
 }
 
@@ -1916,11 +2099,30 @@ news_event = { # 民政党延续立宪政治
     desc = JAP_pnr_news.2.desc
     picture = GFX_JAP_pnr_news_2
     is_triggered_only = yes
+    major = yes
+	trigger = { wants_world_news = yes }
+	show_major = { regional_asia_news = yes }
     hidden = no
     timeout_days = 14
     option = { # 国民必将凭帝国议会为自身发声
         name = JAP_pnr_news.2.a
         ai_chance = { factor = 1 }
+        trigger = { tag = JAP }
+    }
+    option = { # 所以日本保住了民主化？
+        name = JAP_pnr_news.1.b
+        ai_chance = { factor = 1 }
+        trigger = { THIS = { is_chinese_tag = yes } }
+    }
+    option = { # 此事无人在意。
+        name = JAP_pnr_news.1.c
+        ai_chance = { factor = 1 }
+        trigger = {
+            NOT = {
+                tag = JAP
+                THIS = { is_chinese_tag = yes }
+            }
+        }
     }
 }
 
@@ -2406,6 +2608,10 @@ country_event = { # 经济支援？
             }
             modifier = {
                 china_alignment_geacps = yes
+                add = 1000
+            }
+            modifier = {
+                china_is_unaligned = yes
                 add = 1000
             }
         }
@@ -4618,15 +4824,36 @@ country_event = { # 宪政的拯救者
         name = JAP_pnr_earlygame.60.a
         ai_chance = { factor = 1 }
         add_popularity = { ideology = social_conservative popularity = 0.05 }
-        set_country_flag = pnr_rikken_seiyukai_government_flag
-        if = {
-            limit = { NOT = { has_government = social_conservative } }
-            set_politics = { ruling_party = social_conservative }
-        }
+        set_country_flag = pnr_rikken_seiyukai_government_flag        
         hidden_effect = {
+            news_event = JAP_pnr_news.1
             country_event = { id = JAP_pnr_midgame.1 days = 7 }
             country_event = { id = JAP_pnr_midgame.5 days = 100 random_days = 25 }
             country_event = { id = JAP_pnr_midgame.10 days = 35 random_days = 8 }
+        }
+    }
+}
+
+country_event = { # 进步带来繁荣
+    id = JAP_pnr_earlygame.62
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_earlygame.62" }
+    title = JAP_pnr_earlygame.62.t
+    desc = JAP_pnr_earlygame.62.desc
+    picture = GFX_JAP_pnr_earlygame_62
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 为了进步与自由的理念。
+        name = JAP_pnr_earlygame.62.a
+        ai_chance = { factor = 1 }
+        add_popularity = { ideology = social_conservative popularity = 0.05 }
+        set_country_flag = pnr_rikken_minseito_government_flag
+        set_variable = { JAP_pnr_rm_influence_var = 2 }
+        set_variable = { JAP_pnr_rm_angry_var = 0 }
+        set_variable = { JAP_pnr_publicity_machine_var = 3 }
+        hidden_effect = {
+            news_event = JAP_pnr_news.2
+            country_event = { id = JAP_pnr_midgame.51 days = 7 }
         }
     }
 }
@@ -5725,9 +5952,12 @@ country_event = { # [loc_seiyukai_enemy_0]握住奖杯
             JAP_pnr_suzuki_kisaburo = { promote_character = social_conservative_subtype }
             hidden_effect = { retire_character = JAP_pnr_fusanosuke_kuhara }
         }
+        set_temp_variable = { JAP_pnr_seiyukai_swap_temp_var = JAP_pnr_seiyukai_support_power_var }
+        set_variable = { JAP_pnr_seiyukai_support_power_var = JAP_pnr_seiyukai_resist_power_var }
+        set_variable = { JAP_pnr_seiyukai_resist_power_var = JAP_pnr_seiyukai_swap_temp_var }
         add_to_variable = {
 			var = JAP_congress_authority_initial_mult_var
-			value = 0.10
+			value = 0.20
 			tooltip = JAP_congress_authority_initial_mult_var_change_tt
 		}
 		JAP_congress_update_initial_authority = yes
@@ -5783,9 +6013,12 @@ country_event = { # [loc_seiyukai_enemy_0]握紧权力
             JAP_pnr_suzuki_kisaburo = { promote_character = social_conservative_subtype }
             hidden_effect = { retire_character = JAP_pnr_fusanosuke_kuhara }
         }
+        set_temp_variable = { JAP_pnr_seiyukai_swap_temp_var = JAP_pnr_seiyukai_support_power_var }
+        set_variable = { JAP_pnr_seiyukai_support_power_var = JAP_pnr_seiyukai_resist_power_var }
+        set_variable = { JAP_pnr_seiyukai_resist_power_var = JAP_pnr_seiyukai_swap_temp_var }
         add_to_variable = {
 			var = JAP_congress_authority_initial_mult_var
-			value = 0.20
+			value = 0.10
 			tooltip = JAP_congress_authority_initial_mult_var_change_tt
 		}
 		JAP_congress_update_initial_authority = yes
@@ -5805,6 +6038,7 @@ country_event = { # 狮子宰相迈入帝国议会
         name = JAP_pnr_midgame.51.a
         ai_chance = { factor = 1 }
         hidden_effect = { country_event = { id = JAP_pnr_midgame.53 days = 21 } }
+        unlock_decision_category_tooltip = 
     }
 }
 
@@ -8455,36 +8689,54 @@ country_event = { # 请听我说
     option = { # 这就是我们青年的盟约。
         name = JAP_pnr_military_events.32.a
         ai_chance = { factor = 1 }
+        set_variable = { JAP_pnr_kd_events^9 = 1 }
+        if = {
+            limit = { has_completed_focus = JAP_pnr_kasumigaseki_diplomacy }
+            custom_effect_tooltip = JAP_pnr_foreign_events_new_decision_unlock_tt
+        }
+        else = {
+            custom_effect_tooltip = JAP_pnr_foreign_events_new_decision_unlock_no_category_tt
+        }
+        custom_effect_tooltip = tooltip_white_line
+        activate_targeted_decision = { decision = JAP_pnr_support_INS_volunteer_decision target = INS }
+        activate_targeted_decision = { decision = JAP_pnr_INS_arm_training_decision target = INS }
+        activate_targeted_decision = { decision = JAP_pnr_secret_support_weapon_to_INS_decision target = INS }
+        hidden_effect = {
+            INS = { add_ideas = indonicia_war_end_idea }
+        }
     }
 }
 
-country_event = { # 为你歌唱
+country_event = { # Merdeka
     id = JAP_pnr_military_events.33
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_military_events.33" }
     title = JAP_pnr_military_events.33.t
-    desc = JAP_pnr_military_events.33.desc
+    desc = {
+        trigger = { INS = { exists = no } }
+        text = JAP_pnr_military_events.33a.desc
+    }
+    desc = {
+        trigger = { INS = { exists = yes } }
+        text = JAP_pnr_military_events.33b.desc
+    }
     picture = GFX_report_event_INS_independence_rally
+    trigger = { INS = { has_country_flag = JAP_pnr_supported_by_JAP_flag } }
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 而呼号的风将把音符带到你的耳朵里。
         name = JAP_pnr_military_events.33.a
         ai_chance = { factor = 1 }
+        trigger = { INS = { exists = yes } }
+        set_variable = { JAP_pnr_kd_events^9 = 0 }
+        JAP_pnr_pan_asia_progress_var_increase_defeat_effect = yes
     }
-}
-
-country_event = { # Merdeka
-    id = JAP_pnr_military_events.34
-    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_military_events.34" }
-    title = JAP_pnr_military_events.34.t
-    desc = JAP_pnr_military_events.34.desc
-    picture = GFX_report_event_INS_independence_rally
-    is_triggered_only = yes
-    hidden = no
-    timeout_days = 14
     option = { # 命运将那支白花收作报酬。
-        name = JAP_pnr_military_events.34.a
+        name = JAP_pnr_military_events.33.b
         ai_chance = { factor = 1 }
+        trigger = { INS = { exists = no } }
+        set_variable = { JAP_pnr_kd_events^9 = 0 }
+        JAP_pnr_pan_asia_point_var_increase_win_effect = yes
     }
 }
 
@@ -10488,20 +10740,27 @@ country_event = { # 万世一系者们
     option = { # 犹如郑人，迷其羽翠之椟，舍其清光之珠。
         name = JAP_pnr_foreign_events.45.a
         ai_chance = { factor = 1 }
+        trigger = { has_country_flag = foreign_events_45_a }
+        add_stability = 0.05
+        set_country_flag = JAP_pnr_confucism_ceremory_bad_news_flag
     }
     option = { # 我们不要孔丘的尸体，给这些收尸人又何妨？
         name = JAP_pnr_foreign_events.45.b
         ai_chance = { factor = 1 }
         trigger = { NOT = { tag = JAP } }
+        add_political_power = 5
     }
     option = { # 今生不见衍圣公东渡，我死不瞑目！
         name = JAP_pnr_foreign_events.45.c
         ai_chance = { factor = 1 }
+        trigger = { has_country_flag = foreign_events_45_b }
+        add_political_power = 5
     }
     option = { # 演的挺好。
         name = JAP_pnr_foreign_events.45.d
         ai_chance = { factor = 1 }
         trigger = { NOT = { tag = JAP } }
+        add_political_power = 5
     }
 }
 
@@ -10776,7 +11035,7 @@ country_event = { # [JAP.GetNameDef]对华政策更新
             JAP = {
                 country_event = { id = JAP_pnr_foreign_events.64 days = 20 random_days = 15 }
                 country_event = { id = JAP_pnr_foreign_events.100 days = 210 random_days = 21 }
-                country_event = { id = JAP_pnr_event.101 days = 370 random_days = 12 }
+                country_event = { id = JAP_pnr_event.101 days = 300 random_days = 12 }
             }
         }
     }
@@ -11321,6 +11580,10 @@ country_event = { # 遗留关税案：[CHN.GetNameDef]方案
         trigger = { tag = CHN }
         add_war_support = 0.05
         add_stability = 0.05
+        swap_ideas = {
+            remove_idea = unequal_treaties
+            add_idea = unequal_treaties_lesser
+        }
     }
 }
 
@@ -11340,6 +11603,162 @@ country_event = { # 500万关税暗流
         set_country_flag = pnr_max_benefit_on_tax_achievement_flag
         custom_effect_tooltip = jap_pnr_chinese_diplomancy_result_var_increase_tt
         add_to_variable = { jap_pnr_chinese_diplomancy_result_var = 10 }
+    }
+}
+
+country_event = { # 使馆城市委任专员确认
+    id = JAP_pnr_foreign_events.81
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.81" }
+    title = JAP_pnr_foreign_events.81.t
+    desc = JAP_pnr_foreign_events.81.desc
+    picture = GFX_report_event_LEC_shanghai_river
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 真是好消息。
+        name = JAP_pnr_foreign_events.81.a
+        ai_chance = { factor = 1 }
+        trigger = { LEC = { has_government = national_populist } }
+        add_political_power = 10
+    }
+    option = { # 令人失望。
+        name = JAP_pnr_foreign_events.81.b
+        ai_chance = { factor = 1 }
+        trigger = { NOT = { LEC = { has_government = national_populist } } }
+        add_stability = -0.01
+    }
+    option = { # 为什么亚洲的命运要交给一群白人决定？
+        name = JAP_pnr_foreign_events.81.c
+        ai_chance = { factor = 1 }
+        trigger = { NOT = { LEC = { has_government = national_populist } } }
+        add_stability = -0.01
+    }
+}
+
+country_event = { # [JAP.GetNameDef]向[CHN.GetNameDef]移交天津
+    id = JAP_pnr_foreign_events.82
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.82" }
+    title = JAP_pnr_foreign_events.82.t
+    desc = {
+        trigger = { NOT = { tag = FNG } }
+        text = JAP_pnr_foreign_events.82a.desc
+    }
+    desc = {
+        trigger = { tag = FNG }
+        text = JAP_pnr_foreign_events.82b.desc
+    }
+    picture = GFX_report_event_LEC_shanghai_lane
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 天津会成为中日修好的见证。
+        name = JAP_pnr_foreign_events.82.a
+        ai_chance = { base = 4 }
+        trigger = { NOT = { tag = FNG } }
+        609 = { transfer_state_to = CHN }
+        JAP = { add_to_variable = { jap_pnr_chinese_diplomancy_result_var = 10 } }
+        hidden_effect = { JAP = { country_event = { id = JAP_pnr_foreign_events.83 days = 1 } } }
+    }
+    option = { # 日本人包藏祸心，我们可不能要租界！
+        name = JAP_pnr_foreign_events.82.b
+        ai_chance = { base = 1 }
+        trigger = { NOT = { tag = FNG } }
+        hidden_effect = { JAP = { country_event = { id = JAP_pnr_foreign_events.84 days = 1 } } }
+    }
+    option = { # 你奶奶个瞎逼的日本人，我上东京挠死你我！
+        name = JAP_pnr_foreign_events.82.c
+        ai_chance = { factor = 1 }
+        trigger = { tag = FNG }
+    }
+}
+
+country_event = { # [CHN.GetName]接受了我们的好意
+    id = JAP_pnr_foreign_events.83
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.83" }
+    title = JAP_pnr_foreign_events.83.t
+    desc = JAP_pnr_foreign_events.83.desc
+    picture = GFX_JAP_pnr_foreign_events_83
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 这是个好消息。
+        name = JAP_pnr_foreign_events.83.a
+        ai_chance = { factor = 1 }
+        custom_effect_tooltip = jap_pnr_chinese_diplomancy_result_var_increase_tt
+    }
+}
+
+country_event = { # [CHN.GetName]拒绝了
+    id = JAP_pnr_foreign_events.84
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.84" }
+    title = JAP_pnr_foreign_events.84.t
+    desc = JAP_pnr_foreign_events.84.desc
+    picture = GFX_JAP_pnr_foreign_events_84
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 现在我也搞不清了。
+        name = JAP_pnr_foreign_events.84.a
+        ai_chance = { factor = 1 }
+    }
+    option = { # 我们捏着天津没什么用，要不给[FNG.GetLeader]？
+        name = JAP_pnr_foreign_events.84.b
+        ai_chance = { factor = 1 }
+        FNG = { country_event = { id = JAP_pnr_foreign_events.85 days = 2 } }
+    }
+}
+
+country_event = { # [JAP.GetNameDef]提议由我们控制天津
+    id = JAP_pnr_foreign_events.85
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.85" }
+    title = JAP_pnr_foreign_events.85.t
+    desc = JAP_pnr_foreign_events.85.desc
+    picture = GFX_JAP_pnr_foreign_events_85
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 离统一中国更进一步！
+        name = JAP_pnr_foreign_events.85.a
+        ai_chance = { base = 1 }
+        FNG_JAP_investment_large = yes
+        hidden_effect = { JAP = { country_event = { id = JAP_pnr_foreign_events.86 days = 1 } } }
+    }
+    option = { # 我们也不要，你自己留着吧。
+        name = JAP_pnr_foreign_events.85.b
+        ai_chance = { base = 0 }
+        hidden_effect = { JAP = { country_event = { id = JAP_pnr_foreign_events.87 days = 1 } } }
+    }
+}
+
+country_event = { # [FNG.GetNameDef]控制天津
+    id = JAP_pnr_foreign_events.86
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.86" }
+    title = JAP_pnr_foreign_events.86.t
+    desc = JAP_pnr_foreign_events.86.desc
+    picture = GFX_JAP_pnr_foreign_events_86
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 卖出了个好价钱。
+        name = JAP_pnr_foreign_events.86.a
+        ai_chance = { factor = 1 }
+        effect_tooltip = { FNG_JAP_investment_large = yes }
+    }
+}
+
+country_event = { # [FNG.GetName]拒绝了
+    id = JAP_pnr_foreign_events.87
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.87" }
+    title = JAP_pnr_foreign_events.87.t
+    desc = JAP_pnr_foreign_events.87.desc
+    picture = GFX_JAP_pnr_foreign_events_87
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 令人感到奇怪。
+        name = JAP_pnr_foreign_events.87.a
+        ai_chance = { factor = 1 }
+        add_political_power = -5
     }
 }
 
@@ -12083,6 +12502,240 @@ country_event = { # 铁路爆炸案
     }
 }
 
+country_event = { # 两年之对华工作
+    id = JAP_pnr_foreign_events.121
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.121" }
+    title = JAP_pnr_foreign_events.121.t
+    desc = JAP_pnr_foreign_events.121.desc
+    picture = GFX_JAP_pnr_foreign_events_121
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 中日之间似乎确实存在着和平的可能。
+        name = JAP_pnr_foreign_events.121.a
+        ai_chance = { factor = 1 }
+        custom_effect_tooltip = JAP_pnr_foreign_events.121.a_tt
+        complete_national_focus = JAP_pnr_special_relationship_between_china_and_japan
+        complete_national_focus = JAP_pnr_divide_and_rule
+    }
+    option = { # 与其费力投资新朋友，不如和老朋友加深感情。
+        name = JAP_pnr_foreign_events.121.b
+        ai_chance = { factor = 1 }
+        custom_effect_tooltip = JAP_pnr_foreign_events.121.b_tt
+        complete_national_focus = JAP_pnr_special_relationship_between_china_and_japan
+        complete_national_focus = JAP_pnr_support_fengtian_only
+    }
+}
+
+country_event = { # 《重返扬子江》
+    id = JAP_pnr_foreign_events.122
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.122" }
+    title = JAP_pnr_foreign_events.122.t
+    desc = {
+        trigger = { tag = JAP }
+        text = JAP_pnr_foreign_events.122a.desc
+    }
+    desc = {
+        trigger = { NOT = { tag = JAP } }
+        text = JAP_pnr_foreign_events.122b.desc
+    }
+    picture = GFX_JAP_pnr_foreign_events_122
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 看来我们只能和[FNG.GetLeader]站在一起了。
+        name = JAP_pnr_foreign_events.122.a
+        ai_chance = { factor = 1 }
+        trigger = { tag = JAP }
+        custom_effect_tooltip = JAP_pnr_foreign_events.121.b_tt
+        complete_national_focus = JAP_pnr_no_hope_of_reconciliation_remains
+        complete_national_focus = JAP_pnr_support_fengtian_only
+    }
+    option = { # 这两年的软弱闹剧该结束了。
+        name = JAP_pnr_foreign_events.122.b
+        ai_chance = { factor = 0 }
+        trigger = { tag = JAP }
+        custom_effect_tooltip = JAP_pnr_foreign_events.121.c_tt
+        complete_national_focus = JAP_pnr_no_hope_of_reconciliation_remains
+        complete_national_focus = JAP_pnr_prepare_continental_warfare
+    }
+    option = { # 该死的日本人！
+        name = JAP_pnr_foreign_events.122.c
+        ai_chance = { factor = 1 }
+        trigger = { NOT = { tag = JAP } }
+    }
+}
+
+country_event = { # 日本提议签订互不侵犯条约
+    id = JAP_pnr_foreign_events.501
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.501" }
+    title = JAP_pnr_foreign_events.501.t
+    desc = JAP_pnr_foreign_events.501.desc
+    picture = GFX_report_event_JAP_announcement
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 这对双方都好。
+        name = JAP_pnr_foreign_events.501.a
+        ai_chance = {
+            base = 25
+            modifier = {
+				has_opinion = { target = JAP value > 19 }
+                add = 25
+            }
+            modifier = {
+				has_opinion = { target = JAP value > 39 }
+                add = 50
+            }
+            modifier = {
+				has_opinion = { target = JAP value > 59 }
+                factor = 4
+            }
+        }
+        diplomatic_relation = {
+			country = JAP
+			relation = non_aggression_pact
+			active = yes
+		}
+		JAP = {
+			diplomatic_relation = {
+				country = RUS
+				relation = non_aggression_pact
+				active = yes
+			}
+		}
+        hidden_effect = {
+            JAP = { country_event = { id = JAP_pnr_foreign_events.502 days = 3 } }
+        }
+    }
+    option = { # 我们干什么要和这些“亚波什卡”签条约。
+        name = JAP_pnr_foreign_events.501.b
+        ai_chance = { base = 50 }
+        JAP = { country_event = { id = JAP_pnr_foreign_events.503 days = 3 } }
+    }
+}
+
+country_event = { # [FROM.GetNameDefCap]同意了
+    id = JAP_pnr_foreign_events.502
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.502" }
+    title = JAP_pnr_foreign_events.502.t
+    desc = JAP_pnr_foreign_events.502.desc
+    picture = GFX_report_event_JAP_announcement
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 现在我们终于不用盯着北边了。
+        name = JAP_pnr_foreign_events.502.a
+        ai_chance = { factor = 1 }
+        effect_tooltip = {
+            diplomatic_relation = {
+                country = JAP
+                relation = non_aggression_pact
+                active = yes
+            }
+            JAP = {
+                diplomatic_relation = {
+                    country = RUS
+                    relation = non_aggression_pact
+                    active = yes
+                }
+            }
+        }
+    }
+}
+
+country_event = { # [FROM.GetNameDefCap]拒绝了我们的好意
+    id = JAP_pnr_foreign_events.503
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.503" }
+    title = JAP_pnr_foreign_events.503.t
+    desc = JAP_pnr_foreign_events.503.desc
+    picture = GFX_report_event_JAP_officer_phone
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 懒得和他们废话。
+        name = JAP_pnr_foreign_events.503.a
+        ai_chance = { factor = 1 }
+        add_political_power = -5
+    }
+}
+
+country_event = { # 日本人尝试缓和和我们的关系
+    id = JAP_pnr_foreign_events.504
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.504" }
+    title = JAP_pnr_foreign_events.504.t
+    desc = JAP_pnr_foreign_events.504.desc
+    picture = GFX_report_event_FNG_collabaration_with_japan
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 这是个值得考虑的提议。
+        name = JAP_pnr_foreign_events.504.a
+        ai_chance = {
+            base = 5
+            modifier = {
+				has_opinion = { target = JAP value > 19 }
+                add = 45
+            }
+        }
+        JAP = { give_guarantee = MON }
+        RUS = {
+			add_opinion_modifier = {
+				target = JAP
+				modifier = KR_hates_govt
+			}
+		}
+        hidden_effect = {
+            JAP = { country_event = { id = JAP_pnr_foreign_events.505 days = 3 } }
+        }
+    }
+    option = { # 您说的完全对，但想都别想！
+        name = JAP_pnr_foreign_events.504.b
+        ai_chance = { factor = 5 }
+        JAP = { country_event = { id = JAP_pnr_foreign_events.506 days = 3 } }
+    }
+}
+
+country_event = { # [FROM.GetNameCap]收下了我们的礼物
+    id = JAP_pnr_foreign_events.505
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.505" }
+    title = JAP_pnr_foreign_events.505.t
+    desc = JAP_pnr_foreign_events.505.desc
+    picture = GFX_report_event_FNG_collabaration_with_japan
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 祝我们的“亚洲友谊”天长地久。
+        name = JAP_pnr_foreign_events.505.a
+        ai_chance = { factor = 1 }
+        effect_tooltip = {
+            JAP = { give_guarantee = MON }
+            RUS = {
+                add_opinion_modifier = {
+                    target = JAP
+                    modifier = KR_hates_govt
+                }
+            }
+        }
+    }
+}
+
+country_event = { # [FROM.GetLeader]把我们的特使踹出了门
+    id = JAP_pnr_foreign_events.506
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.506" }
+    title = JAP_pnr_foreign_events.506.t
+    desc = JAP_pnr_foreign_events.506.desc
+    picture = GFX_report_event_JAP_officer_phone
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 他们就是条狗！是[RUS.GetName]养的最忠诚的狗！
+        name = JAP_pnr_foreign_events.506.a
+        ai_chance = { factor = 1 }
+        add_political_power = -5
+    }
+}
+
 country_event = { # [ANQ.GetName]接受了我们的帮助
     id = JAP_pnr_foreign_events.1001
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_foreign_events.1001" }
@@ -12230,6 +12883,180 @@ country_event = { # Commerce/Continuance/Consequence
     }
 }
 
+country_event = { # 赤化华族丑闻
+    id = JAP_pnr_flavour.1
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_flavour.1" }
+    title = JAP_pnr_flavour.1.t
+    desc = JAP_pnr_flavour.1.desc
+    picture = GFX_report_event_JAP_news
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 我好不容易刚刚修复的对外形象！
+        name = JAP_pnr_flavour.1.a
+        ai_chance = { factor = 1 }
+        add_political_power = -5
+        custom_effect_tooltip = pnr_red_conspiracy_add_5_tt
+        add_to_variable = { JAP_pnr_red_conspiracy_strength = 5 }
+        clamp_variable = { var = JAP_pnr_red_conspiracy_strength max = 100 min = 0 }
+        JAP_pnr_update_red_conspiracy_modifier_values = yes
+    }
+}
+
+country_event = { # 陛下很忙吗？
+    id = JAP_pnr_flavour.2
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_flavour.2" }
+    title = JAP_pnr_flavour.2.t
+    desc = JAP_pnr_flavour.2.desc
+    picture = GFX_report_event_pnr_JAP_hirohito_portrait
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 完全是一派胡言！
+        name = JAP_pnr_flavour.2.a
+        ai_chance = { factor = 1 }
+    }
+    option = { # 肯定是本庄繁说的……
+        name = JAP_pnr_flavour.2.b
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = { # 东北的雪男
+    id = JAP_pnr_flavour.3
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_flavour.3" }
+    title = JAP_pnr_flavour.3.t
+    desc = JAP_pnr_flavour.3.desc
+    picture = GFX_JAP_pnr_flavour_3
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 雪是天上寄来的信。
+        name = JAP_pnr_flavour.3.a
+        ai_chance = { factor = 1 }
+    }
+    option = { # 制造雪有什么意义吗？【悲
+        name = JAP_pnr_flavour.3.b
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = { # 速度与安全
+    id = JAP_pnr_flavour.4
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_flavour.4" }
+    title = JAP_pnr_flavour.4.t
+    desc = JAP_pnr_flavour.4.desc
+    picture = GFX_report_event_JAP_troops_zero
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 降速的零战还叫零战吗？
+        name = JAP_pnr_flavour.4.a
+        ai_chance = { factor = 1 }
+    }
+    option = { # 这并非不可考虑。
+        name = JAP_pnr_flavour.4.b
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = { # 全日本赛车试合
+    id = JAP_pnr_flavour.5
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_flavour.5" }
+    title = JAP_pnr_flavour.5.t
+    desc = JAP_pnr_flavour.5.desc
+    picture = GFX_JAP_pnr_flavour_5
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 赛车比赛很危险呢。
+        name = JAP_pnr_flavour.5.a
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = { # 坠机
+    id = JAP_pnr_flavour.6
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_flavour.6" }
+    title = JAP_pnr_flavour.6.t
+    desc = JAP_pnr_flavour.6.desc
+    picture = GFX_JAP_pnr_flavour_6
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 太好了，没出大事。
+        name = JAP_pnr_flavour.6.a
+        ai_chance = { factor = 1 }
+    }
+    option = { # 我们要感谢他们。
+        name = JAP_pnr_flavour.6.b
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = { # 飞天怪盗
+    id = JAP_pnr_flavour.7
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_flavour.7" }
+    title = JAP_pnr_flavour.7.t
+    desc = JAP_pnr_flavour.7.desc
+    picture = GFX_JAP_pnr_flavour_7
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 嗯……真不是个好兆头。
+        name = JAP_pnr_flavour.7.a
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = { # 神风吹到伦敦
+    id = JAP_pnr_flavour.8
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_flavour.8" }
+    title = JAP_pnr_flavour.8.t
+    desc = JAP_pnr_flavour.8.desc
+    picture = GFX_JAP_pnr_flavour_8
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 日本人能飞！
+        name = JAP_pnr_flavour.8.a
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = { # 秘密武器
+    id = JAP_pnr_flavour.9
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_flavour.9" }
+    title = JAP_pnr_flavour.9.t
+    desc = JAP_pnr_flavour.9.desc
+    picture = GFX_JAP_pnr_flavour_9
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 我们当然有信心！
+        name = JAP_pnr_flavour.9.a
+        ai_chance = { factor = 1 }
+    }
+    option = { # 萨尔姆森？不过是个傻瓜，但并不是完全错误……
+        name = JAP_pnr_flavour.9.b
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = { # 救护车，快叫救护车！
+    id = JAP_pnr_flavour.10
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_flavour.10" }
+    title = JAP_pnr_flavour.10.t
+    desc = JAP_pnr_flavour.10.desc
+    picture = GFX_JAP_pnr_flavour_10
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 请拨打119。
+        name = JAP_pnr_flavour.10.a
+        ai_chance = { factor = 1 }
+    }
+}
 
 country_event = { # Left Black Monday decrease
 	id = JAP_pnr_hidden.1
@@ -12413,7 +13240,7 @@ country_event = { # Check 515 Result
 	}
 }
 
-country_event = { # GEA Alert
+country_event = { # check final sina-jap relation
     id = JAP_pnr_hidden.6
 	title = JAP_pnr_hidden.6.t
 	desc = JAP_pnr_hidden.6.d
@@ -12421,6 +13248,73 @@ country_event = { # GEA Alert
 	is_triggered_only = yes
 	hidden = yes
 	option = {
+        name = JAP_pnr_hidden.6.a
+        set_temp_variable = { jap_pnr_chinese_diplomancy_final_temp = jap_pnr_chinese_diplomancy_result_var }
+        set_temp_variable = { jap_pnr_chinese_diplomancy_mult_temp = 1 }
+        if = { # Shigemitsu
+            limit = { check_variable = { chinese_diplomancy_officer = 1 } }
+            every_other_country = {
+                limit = {
+                    is_chinese_tag = yes
+                    OR = {
+                        china_alignment_manchu_qing = yes
+                        china_alignment_beiyang = yes
+                        china_alignment_federalists = yes
+                        china_alignment_left_kuomintang = yes
+                        china_alignment_right_kuomintang = yes
+                        china_alignment_chinese_southern_republican = yes
+                    }
+                }
+                add_to_temp_variable = { jap_pnr_chinese_diplomancy_mult_temp = 0.02 }
+            }
+        }
+        else_if = { # Shiratori
+            limit = { check_variable = { chinese_diplomancy_officer = 2 } }
+            every_other_country = {
+                limit = {
+                    is_chinese_tag = yes
+                    OR = {
+                        china_alignment_traditionalist_china = yes
+                        china_alignment_manchu_qing = yes
+                        china_alignment_geacps = yes
+                        china_is_unaligned = yes
+                    }
+                }
+                add_to_temp_variable = { jap_pnr_chinese_diplomancy_mult_temp = 0.02 }
+            }
+        }
+        else_if = { # Horiuchi
+            limit = { check_variable = { chinese_diplomancy_officer = 3 } }
+            every_other_country = {
+                limit = {
+                    is_chinese_tag = yes
+                    OR = {
+                        china_alignment_northern_zhili = yes
+                        china_alignment_southern_zhili = yes
+                        china_alignment_fengtian = yes
+                        china_alignment_left_kuomintang = yes
+                        china_alignment_right_kuomintang = yes
+                        china_alignment_geacps = yes
+                    }
+                }
+                add_to_temp_variable = { jap_pnr_chinese_diplomancy_mult_temp = 0.02 }
+            }
+            set_temp_variable = { jap_pnr_chinese_diplomancy_gea_penalty_temp = GEA.gea_alert_situation_var }
+            multiply_temp_variable = { jap_pnr_chinese_diplomancy_gea_penalty_temp = 0.03 }
+            subtract_from_temp_variable = { jap_pnr_chinese_diplomancy_mult_temp = jap_pnr_chinese_diplomancy_gea_penalty_temp }
+        }
+        multiply_temp_variable = { jap_pnr_chinese_diplomancy_final_temp = jap_pnr_chinese_diplomancy_mult_temp }
+        if = {
+            limit = { check_variable = { jap_pnr_chinese_diplomancy_final_temp > 84 } }
+            country_event = { id = JAP_pnr_foreign_events.121 days = 10 }
+        }
+        else = {
+            every_other_country = {
+                limit = { is_chinese_tag = yes }
+                country_event = { id = JAP_pnr_foreign_events.122 days = 10 }
+            }
+            JAP = { country_event = { id = JAP_pnr_foreign_events.122 days = 10 } }
+        }
 	}
 }
 

@@ -21,6 +21,8 @@ add_namespace = central_asian_crisis_events
 add_namespace = india_events
 add_namespace = ma_clique_events
 add_namespace = indochina_events
+add_namespace = legation_cities_american_events
+add_namespace =  indonesia_events
 
 ####################
 ### CENTRAL ASIA ###
@@ -87,6 +89,76 @@ country_event = { #The Bandits Band Together!
 		}
 		activate_mission = RUS_defeat_central_asia
 		set_global_flag = CA_russia_war_started
+	}
+}
+
+###########
+### INS ###
+###########
+
+news_event = {
+	id = indonesia_events.118
+	immediate = {
+		log = "[GetLogInfo]: event indonesia_events.118"
+		hidden_effect = { JAP = { country_event = { id = JAP_pnr_military_events.32 days = 5 } } }
+	}
+	title = indonesia_events.118.t
+	desc = indonesia_events.118.d
+	picture = GFX_news_event_INS_revolution
+
+	is_triggered_only = yes
+	major = yes
+
+	trigger = { wants_world_news = yes } #Global news event
+
+	option = { #Merdeka!
+		name = indonesia_events.118.a
+		trigger = {
+			tag = INS
+		}
+	}
+
+	option = { #Another blow to European power...
+		name = indonesia_events.118.b
+		trigger = {
+			NOT = {
+				tag = INS
+				tag = DEI
+				tag = HOL
+			}
+			has_socialist_government = no
+		}
+	}
+
+	option = { #Bandits and criminals!
+		name = indonesia_events.118.c
+		trigger = {
+			OR = {
+				tag = DEI
+				tag = HOL
+			}
+		}
+	}
+
+	option = { # You can't keep people oppressed for centuries.
+		name = indonesia_events.118.e
+		trigger = {
+			NOT = {
+				tag = INS
+				tag = DEI
+				tag = HOL
+			}
+			has_socialist_government = yes
+		}
+	}
+
+	after = {
+		effect_tooltip = {
+			add_named_threat = {
+				threat = 1
+				name = INS_revolution_threat
+			}
+		}
 	}
 }
 
@@ -928,6 +1000,183 @@ country_event = { # Chen Sides with Fengtian
 }
 
 ###########
+### LEC ###
+###########
+
+country_event = { # politics stuff
+	id = legation_cities_american_events.13
+	title = legation_cities_american_events.13.t
+	desc = legation_cities_american_events.13.d
+	picture = GFX_report_event_generic_diplomacy4
+	immediate = {
+		hidden_effect = { JAP = { country_event = { id = JAP_pnr_foreign_events.81 days = 15 } } }
+	}
+	is_triggered_only = yes
+	trigger = {
+		is_subject = no
+	}
+	option = {	#The Americans are who we'll stick with!
+		log = "[GetLogInfo]: event legation_cities_american_events.13 option legation_cities_american_events.13.a"
+		name = legation_cities_american_events.13.a
+		ai_chance = {
+			base = 1
+			modifier = {
+				add = party_popularity_100@market_liberal
+			}
+			modifier = {
+				factor = 0
+				OR = {
+					has_game_rule = { rule = LEC_path option = LEC_PATH_PATAUT }
+					has_game_rule = { rule = LEC_path option = LEC_PATH_NATPOP }
+					has_game_rule = { rule = LEC_path option = LEC_PATH_SOCCON }
+				}
+			}
+		}
+		hidden_effect = {
+			every_other_country = {
+				limit = { LEC_is_legation_council_member = yes }
+				country_event = { id = legation_cities_american_events.14 days = 1 }
+			}
+		}
+		set_country_flag = LEC_new_high_commissioner
+		lec_american_rise = yes
+	}
+	option = {	#Jap time baby
+		log = "[GetLogInfo]: event legation_cities_american_events.13 option legation_cities_american_events.13.b"
+		name = legation_cities_american_events.13.b
+		trigger = {
+			JAP = { LEC_is_legation_council_member = yes }
+			OR = {
+				national_populist > 0.18
+				has_game_rule = { rule = LEC_path option = LEC_PATH_NATPOP }
+			}
+		}
+		ai_chance = {
+			base = 0.9
+			modifier = {
+				add = party_popularity_100@national_populist
+			}
+			modifier = {
+				factor = 0
+				OR = {
+					has_game_rule = { rule = LEC_path option = LEC_PATH_PATAUT }
+					has_game_rule = { rule = LEC_path option = LEC_PATH_MARLIB }
+					has_game_rule = { rule = LEC_path option = LEC_PATH_SOCCON }
+				}
+			}
+		}
+		hidden_effect = {
+			every_other_country = {
+				limit = { LEC_is_legation_council_member = yes }
+				country_event = { id = legation_cities_american_events.15 days = 1 }
+			}
+		}
+		set_country_flag = LEC_new_high_commissioner
+		set_politics = {
+			ruling_party = national_populist
+			elections_allowed = no
+		}
+		add_popularity = {
+			ideology = national_populist
+			popularity = 0.05
+		}
+		lec_japanese_rise = yes
+	}
+	option = {	#Krauts it is
+		log = "[GetLogInfo]: event legation_cities_american_events.13 option legation_cities_american_events.13.c"
+		name = legation_cities_american_events.13.c
+		trigger = {
+			GER = { LEC_is_legation_council_member = yes }
+			OR = {
+				paternal_autocrat > 0.18
+				has_game_rule = { rule = LEC_path option = LEC_PATH_PATAUT }
+			}
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				add = party_popularity_100@paternal_autocrat
+			}
+			modifier = {
+				factor = 0
+				OR = {
+					has_game_rule = { rule = LEC_path option = LEC_PATH_NATPOP }
+					has_game_rule = { rule = LEC_path option = LEC_PATH_MARLIB }
+					has_game_rule = { rule = LEC_path option = LEC_PATH_SOCCON }
+				}
+			}
+		}
+		hidden_effect = {
+			every_other_country = {
+				limit = { LEC_is_legation_council_member = yes }
+				country_event = { id = legation_cities_american_events.16 days = 1 }
+			}
+		}
+		set_country_flag = LEC_new_high_commissioner
+		every_character = {
+			limit = { has_trait = LEC_japanese_commander }
+			retire = yes
+		}
+		set_politics = {
+			ruling_party = paternal_autocrat
+			elections_allowed = no
+		}
+		add_popularity = {
+			ideology = paternal_autocrat
+			popularity = 0.05
+		}
+		lec_german_rise = yes
+	}
+	option = {	#Anglos
+		log = "[GetLogInfo]: event legation_cities_american_events.13 option legation_cities_american_events.13.e"
+		name = legation_cities_american_events.13.e
+		trigger = {
+			OR = {
+				CAN = { LEC_is_legation_council_member = yes }
+				AST = { LEC_is_legation_council_member = yes }
+			}
+			OR = {
+				AND = {
+					has_country_flag = LEC_AST_governor
+					social_conservative > 0.18
+				}
+				has_game_rule = { rule = LEC_path option = LEC_PATH_SOCCON }
+			}
+		}
+		ai_chance = {
+			base = 1.1
+			modifier = {
+				add = party_popularity_100@social_conservative
+			}
+			modifier = {
+				factor = 0
+				OR = {
+					has_game_rule = { rule = LEC_path option = LEC_PATH_PATAUT }
+					has_game_rule = { rule = LEC_path option = LEC_PATH_NATPOP }
+					has_game_rule = { rule = LEC_path option = LEC_PATH_MARLIB }
+				}
+			}
+		}
+		hidden_effect = {
+			every_other_country = {
+				limit = { LEC_is_legation_council_member = yes }
+				country_event = { id = legation_cities_american_events.17 days = 1 }
+			}
+		}
+		set_country_flag = LEC_new_high_commissioner
+		set_politics = {
+			ruling_party = social_conservative
+			elections_allowed = no
+		}
+		add_popularity = {
+			ideology = social_conservative
+			popularity = 0.05
+		}
+		lec_british_rise = yes
+	}
+}
+
+###########
 ### TAI ###
 ###########
 
@@ -1396,7 +1645,7 @@ news_event = { # The Creation of the Indochinese Union (World News)
 	id = indochina_events.173
 	immediate = {
 		log = "[GetLogInfo]: event indochina_events.173"
-		hidden_effect = { country_event = { id = JAP_pnr_military_events.21 days = 10 } }
+		hidden_effect = { JAP = { country_event = { id = JAP_pnr_military_events.21 days = 10 } } }
 	}
 	title = indochina_events.173.t
 	desc = indochina_events.173.d
@@ -1442,7 +1691,7 @@ news_event = { # The Indochinese Rebellion crushed! (World News)
 	id = indochina_events.174
 	immediate = {
 		log = "[GetLogInfo]: event indochina_events.174"
-		hidden_effect = { country_event = { id = JAP_pnr_military_events.21 days = 2 } }
+		hidden_effect = { JAP = { country_event = { id = JAP_pnr_military_events.21 days = 10 } } }
 	}
 	title = indochina_events.174.t
 	desc = indochina_events.174.d

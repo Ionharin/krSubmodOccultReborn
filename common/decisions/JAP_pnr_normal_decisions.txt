@@ -1166,6 +1166,22 @@ JAP_pnr_shanghai_strike_category = { #1936.2 ANQ support
 			}
 			ai_will_do = { factor = 10 }
 		}
+	### 认真一拳 ###
+		JAP_pnr_prepare_continental_warfare_decision = {
+			icon = GFX_decision_hol_draw_up_staff_plans
+			is_good = no
+			days_mission_timeout = 70
+			priority = 500
+			available = { hidden_trigger = { check_variable = { JAP_pnr_ko_campaign_preparetion_var > 7 } } }
+			visible = { has_completed_focus = JAP_pnr_prepare_continental_warfare }
+			allowed = { always = no }
+			timeout_effect = {
+				add_to_variable = { JAP_pnr_ko_campaign_preparetion_var = 1 }
+				custom_effect_tooltip = JAP_pnr_prepare_continental_warfare_tt
+				custom_effect_tooltip = tooltip_white_line
+				effect_tooltip = { JAP_pnr_ko_campaign_preparetion_idea_effect = yes }
+			}
+		}
 	### Common Diplomancy ### 
 		### For LEC ###
 		JAP_pnr_give_pressure_to_the_lec_decision = { #给LEC上个弱智原版buff，后面重置LEC一定要给改了！
@@ -1254,9 +1270,10 @@ JAP_pnr_shanghai_strike_category = { #1936.2 ANQ support
 			cost = 0
 			fire_only_once = yes
 			complete_effect = {
+				CHN = { country_event = { id = JAP_pnr_foreign_events.82 days = 3 } }
+				custom_effect_tooltip = if_they_accept_tt
 				effect_tooltip = { 609 = { transfer_state_to = CHN } }
 				custom_effect_tooltip = jap_pnr_chinese_diplomancy_result_var_increase_tt
-				add_to_variable = { jap_pnr_chinese_diplomancy_result_var = 15 }
 			}
 		}
 		### 和 CHN（关内合法政府）的谈判与危机 ###
@@ -1266,13 +1283,19 @@ JAP_pnr_shanghai_strike_category = { #1936.2 ANQ support
 				check_variable = { chinese_diplomancy_officer > 0 }
 				CHN = { NOT = { is_ally_with = JAP } }
 				has_completed_focus = JAP_pnr_reassess_mainland_policy
+				NOT = {
+					OR = {
+						has_completed_focus = JAP_pnr_special_relationship_between_china_and_japan
+						has_completed_focus = JAP_pnr_no_hope_of_reconciliation_remains
+					}
+				}
 			}
 			priority = 91
 			available = { CHN = { NOT = { has_war_with = JAP } } }
 			cost = 15
 			days_remove = 100
 			days_re_enable = 1
-			modifier = { political_power_cost = 0.03 }
+			modifier = { political_power_cost = 0.04 }
 			complete_effect = {
 				custom_effect_tooltip = jap_pnr_chinese_diplomancy_result_var_increase_tt
 				add_to_variable = { jap_pnr_chinese_diplomancy_result_var = 5 }
@@ -1322,6 +1345,14 @@ JAP_pnr_shanghai_strike_category = { #1936.2 ANQ support
 			icon = GFX_decision_train
 			allowed = { always = no }
 			priority = 91
+			visible = {
+				NOT = {
+					OR = {
+						has_completed_focus = JAP_pnr_special_relationship_between_china_and_japan
+						has_completed_focus = JAP_pnr_no_hope_of_reconciliation_remains
+					}
+				}
+			}
 			available = { CHN = { NOT = { has_war_with = JAP } } }
 			cancel_trigger = { CHN = { has_war_with = JAP } }
 			cost = 25
@@ -3503,40 +3534,6 @@ JAP_pnr_guirendengche_qinglong_zaoqiu_catgory = {
 		}
 		fixed_random_seed = no
 	}
-	FNG_JAP_pnr_search_for_helpful_collaborators = {
-		allowed = { tag = JAP }
-		visible = { has_active_mission = JAP_pnr_doubts_about_zhang_mission }
-		icon = GFX_decision_generic_political_discourse
-		priority = 100
-		ai_will_do = {
-			base = 0
-			modifier = {
-				add = 100 #Higher Priority than Others
-				has_political_power > 150 #AI shouldn't use this unless they have room to spare
-			}
-			modifier = {
-				factor = 0
-				has_country_flag = JAP_is_playing_FNG_JAP_minigame_flag
-			}
-		}
-		cost = 30
-		days_re_enable = 0
-		days_remove = 90
-		complete_effect = {
-			log = "[GetLogRoot]: Decision complete FNG_JAP_search_for_helpful_collaborators"
-			effect_tooltip = {
-				FNG_JAP_mech_sub_time_small_effect = yes
-				FNG_JAP_investment_small = yes
-			}
-			set_country_flag = {
-				flag = JAP_is_playing_FNG_JAP_minigame_flag
-				days = 60 #Ai will only do Philippines stuff every 60 days.
-				value = 1
-			}
-			FNG = { country_event = { id = fengtian_japan_mechanic_events.200 days = 1 } } #Japan Searches for Collaborators
-		}
-		fixed_random_seed = no
-	}
 	FNG_JAP_pnr_rein_in_the_extremists = {
 		allowed = { tag = JAP }
 		visible = {
@@ -5193,7 +5190,13 @@ JAP_pnr_asia_co_prosperity_sphere_category = { # Faction Decisions
 	JAP_pnr_free_invite_sombody_join_into_our_faction_decision = {
 		icon = GFX_decision_hand_out
 		priority = 20
-		visible = { has_completed_focus = JAP_pnr_the_new_order_of_aisa }
+		visible = {
+			OR = {
+				has_completed_focus = JAP_pnr_the_new_order_of_aisa
+				has_completed_focus = JAP_pnr_suiheisha_calls_for_improvement_of_the_current_situation
+			}
+			is_faction_leader = yes
+		}
 		available = {
 			has_global_flag = pnr_sencond_sino_nippon_war_start_flag
 			at_peace_or_same_enemies_as_FROM = yes
@@ -5203,28 +5206,13 @@ JAP_pnr_asia_co_prosperity_sphere_category = { # Faction Decisions
 			NOT = { GEA = { has_guaranteed = FROM } }
 			surrender_progress < 0.30
 		}
-		visible = {
-			is_faction_leader = yes
-			FROM = {
-				exists = yes
-				has_country_flag = JAP_pnr_supported_by_JAP_flag
-				is_in_faction = no
-				is_subject = no
-				has_socialist_government = no
-				OR = {
-					is_in_economic_sphere = no
-					is_in_economic_sphere_led_by_ROOT = yes
-				}
-				NOT = { has_country_flag = JAP_invited_to_sphere }
-			}
-		}
 		target_trigger = {
 			FROM = {
 				has_country_flag = JAP_pnr_supported_by_JAP_flag
-				has_socialist_government = no
-				is_asian_focused_tag = yes
-				is_chinese_tag = no
-				is_in_india = no
+				#has_socialist_government = no
+				#is_asian_focused_tag = yes
+				#is_chinese_tag = no
+				#is_in_india = no
 			}
 		}
 		days_re_enable = 365

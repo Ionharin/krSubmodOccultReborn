@@ -465,8 +465,6 @@ JAP_pnr_kasumigaseki_diplomacy_category = {
 		custom_cost_trigger = { NOT = { has_equipment = { infantry_equipment < 1000 } } }
 		complete_effect = {
 			VIN = { set_country_flag = JAP_pnr_supported_by_JAP_flag }
-		}
-		remove_effect = {
 			send_equipment = { target = VIN type = infantry_equipment amount = 1000 }
 		}
 	}
@@ -511,6 +509,49 @@ JAP_pnr_kasumigaseki_diplomacy_category = {
 		}
 		remove_effect = {
 			remove_relation_modifier = { target = INS modifier = volunteer_limit_plus_2 }
+		}
+	}
+	JAP_pnr_INS_arm_training_decision = {
+		icon = GFX_decision_SWE_set_army_budget
+		allowed = { always = no }
+		visible = { check_variable = { JAP_pnr_kd_events^9 = 1 } }
+		fire_only_once = yes
+		available = {
+			INS = { exists = yes }
+			INS = { has_war_with = DEI }
+		}
+		ai_will_do = { factor = 50 }
+		priority = 99
+		custom_cost_trigger = { command_power > 14.99 }
+		custom_cost_text = CP_15
+		days_remove = 28
+		complete_effect = {
+			INS = { country_event = JAP_pnr_foreign_events.28 }
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = if_they_accept_tt
+			INS = { effect_tooltip = { add_timed_idea = { idea = JAP_pnr_military_mission_ideas days = 180 } } }
+			hidden_effect = { add_command_power = -15 }
+			INS = { set_country_flag = JAP_pnr_supported_by_JAP_flag }
+		}
+	}
+	JAP_pnr_secret_support_weapon_to_INS_decision = {
+		icon = GFX_decision_generic_civil_support
+		allowed = { always = no }
+		visible = { check_variable = { JAP_pnr_kd_events^9 = 1 } }
+		fire_only_once = yes
+		available = {
+			INS = { exists = yes }
+			INS = { has_war_with = DEI }
+		}
+		ai_will_do = { factor = 50 }
+		priority = 99
+		cost = 0
+		days_remove = 35
+		custom_cost_text = 1000_guns
+		custom_cost_trigger = { NOT = { has_equipment = { infantry_equipment < 1000 } } }
+		complete_effect = {
+			INS = { set_country_flag = JAP_pnr_supported_by_JAP_flag }
+			send_equipment = { target = INS type = infantry_equipment amount = 1000 }
 		}
 	}
 ### Indian Civil War ###
@@ -830,6 +871,16 @@ JAP_pnr_kasumigaseki_diplomacy_category = {
 	JAP_pnr_send_military_decision = {
 		icon = GFX_decision_soldierly_discipline
 		allowed = { always = no }
+		visible = {
+			FROM = {
+				OR = {
+					has_war = yes
+					has_civil_war = yes
+				}
+				NOT = { has_war_with = JAP }
+				exists = yes
+			}
+		}
 		available = {
 			FROM = {
 				OR = {
@@ -844,46 +895,48 @@ JAP_pnr_kasumigaseki_diplomacy_category = {
 		days_remove = 28
 		fire_only_once = yes
 		complete_effect = {
-			custom_override_tooltip = {
-				tooltip = {
-					localization_key = tooltip_create_division_template
-					NAME = "Pan Asia Volunteer Legion"
-					LINE_1 = { localization_key = line_battalion_tt NAME = infantry ICON = GFX_unit_infantry_icon_small COUNT = 6 }
-				}
-				if = {
-					limit = { has_template = "Pan Asia Volunteer Legion" }
-					delete_unit_template_and_units = { division_template = "Pan Asia Volunteer Legion" disband = yes } #no cheating
-				}
-				division_template = {
-					name = "Pan Asia Volunteer Legion"
-					regiments = {
-						infantry = { x = 0 y = 0 }
-						infantry = { x = 0 y = 1 }
-						infantry = { x = 0 y = 2 }
-						infantry = { x = 1 y = 0 }
-						infantry = { x = 1 y = 1 }
-						infantry = { x = 1 y = 2 }
-					}
-				}
-			}
-			custom_effect_tooltip = tooltip_white_line
-			capital_scope = {
+			FROM = {
 				custom_override_tooltip = {
 					tooltip = {
-						localization_key = tooltip_spawn_unit
-						TYPE = "Pan Asia Volunteer Legion"
+						localization_key = tooltip_create_division_template
+						NAME = "Pan Asia Volunteer Legion"
+						LINE_1 = { localization_key = line_battalion_tt NAME = infantry ICON = GFX_unit_infantry_icon_small COUNT = 6 }
 					}
-					create_unit = {
-						division = "name = \"Han Ajia Giyuugun'\" division_template = \"Pan Asia Volunteer Legion\" start_experience_factor = 0.8"
-						owner = ROOT
+					if = {
+						limit = { has_template = "Pan Asia Volunteer Legion" }
+						delete_unit_template_and_units = { division_template = "Pan Asia Volunteer Legion" disband = yes } #no cheating
 					}
-					create_unit = {
-						division = "name = \"Han Ajia Giyuugun'\" division_template = \"Pan Asia Volunteer Legion\" start_experience_factor = 0.8"
-						owner = ROOT
+					division_template = {
+						name = "Pan Asia Volunteer Legion"
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 0 y = 2 }
+							infantry = { x = 1 y = 0 }
+							infantry = { x = 1 y = 1 }
+							infantry = { x = 1 y = 2 }
+						}
 					}
-					create_unit = {
-						division = "name = \"Han Ajia Giyuugun'\" division_template = \"Pan Asia Volunteer Legion\" start_experience_factor = 0.8"
-						owner = ROOT
+				}
+				custom_effect_tooltip = tooltip_white_line
+				capital_scope = {
+					custom_override_tooltip = {
+						tooltip = {
+							localization_key = tooltip_spawn_unit
+							TYPE = "Pan Asia Volunteer Legion"
+						}
+						create_unit = {
+							division = "name = \"Han Ajia Giyuugun'\" division_template = \"Pan Asia Volunteer Legion\" start_experience_factor = 0.8"
+							owner = ROOT
+						}
+						create_unit = {
+							division = "name = \"Han Ajia Giyuugun'\" division_template = \"Pan Asia Volunteer Legion\" start_experience_factor = 0.8"
+							owner = ROOT
+						}
+						create_unit = {
+							division = "name = \"Han Ajia Giyuugun'\" division_template = \"Pan Asia Volunteer Legion\" start_experience_factor = 0.8"
+							owner = ROOT
+						}
 					}
 				}
 			}

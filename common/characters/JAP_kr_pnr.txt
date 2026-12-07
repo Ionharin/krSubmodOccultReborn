@@ -106,7 +106,46 @@ characters = {
 		}
 	}
 ### MarLib ###
-
+	JAP_pnr_hamaguchi_osachi = { #滨口雄幸
+		name = JAP_pnr_hamaguchi_osachi
+		portraits = {
+			civilian = {
+				large = GFX_portrait_jap_pnr_hamaguchi_osachi
+			}
+		}
+		country_leader = {
+			desc = JAP_pnr_hamaguchi_osachi_desc
+			ideology = market_liberal_subtype
+			traits = { POL_cult_of_great_man }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	JAP_pnr_inoue_junnosuke = { #井上准之助
+		name = JAP_pnr_inoue_junnosuke
+        portraits = {
+            civilian = {
+                small = GFX_portrait_jap_pnr_inoue_junnosuke_adv
+            }
+        }
+        advisor = {
+            slot = political_advisor
+            idea_token = JAP_pnr_inoue_junnosuke_advisor_idea
+            desc = JAP_pnr_inoue_junnosuke_desc
+            traits = { JAP_pnr_adherents_of_the_free_market_trait }
+            available = {
+				is_country_leader = no
+			}
+            cost = 150
+        }
+		country_leader = {
+			desc = JAP_pnr_inoue_junnosuke_desc
+			ideology = market_liberal_subtype
+			traits = { NFA_Economist }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
 ### AIW ###
 	JAP_pnr_ugaki_kazushige = { # 宇垣一成（1940年民政党战后选举也可出现）
 		name = JAP_pnr_ugaki_kazushige
@@ -203,4 +242,21 @@ characters = {
 			can_be_fired = no
 		}
 	}
+
+### Defeat JAPAN - DEMOCRACY ###
+	JAP_pnr_shigemitsu_mamoru = { #重光葵
+		name = JAP_pnr_shigemitsu_mamoru
+		portraits = {
+			civilian = {
+				large = GFX_portrait_jap_pnr_shigemitsu_mamoru
+			}
+		}
+		country_leader = {
+			ideology = authoritarian_democrat_subtype
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	
 }

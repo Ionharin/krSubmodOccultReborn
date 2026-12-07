@@ -846,6 +846,44 @@ JAP_pnr_check_red_conspiracy_threshold_events = { # Trigger JAP_pnr_rs.1
 	}
 }
 
+JAP_pnr_ko_campaign_preparetion_idea_effect = {
+    if = {
+        limit = { check_variable = { JAP_pnr_ko_campaign_preparetion_var > 7 } }
+        add_timed_idea = { idea = JAP_pnr_ko_campaign_4 days = 120 }
+    }
+    else_if = {
+        limit = { check_variable = { JAP_pnr_ko_campaign_preparetion_var > 6 } }
+        add_timed_idea = { idea = JAP_pnr_ko_campaign_4 days = 90 }
+    }
+    else_if = {
+        limit = { check_variable = { JAP_pnr_ko_campaign_preparetion_var > 5 } }
+        add_timed_idea = { idea = JAP_pnr_ko_campaign_3 days = 120 }
+    }
+    else_if = {
+        limit = { check_variable = { JAP_pnr_ko_campaign_preparetion_var > 4 } }
+        add_timed_idea = { idea = JAP_pnr_ko_campaign_3 days = 90 }
+    }
+    else_if = {
+        limit = { check_variable = { JAP_pnr_ko_campaign_preparetion_var > 3 } }
+        add_timed_idea = { idea = JAP_pnr_ko_campaign_2 days = 120 }
+    }
+    else_if = {
+        limit = { check_variable = { JAP_pnr_ko_campaign_preparetion_var > 2 } }
+        add_timed_idea = { idea = JAP_pnr_ko_campaign_2 days = 90 }
+    }
+    else_if = {
+        limit = { check_variable = { JAP_pnr_ko_campaign_preparetion_var > 1 } }
+        add_timed_idea = { idea = JAP_pnr_ko_campaign_1 days = 120 } 
+    }
+    else_if = {
+        limit = { check_variable = { JAP_pnr_ko_campaign_preparetion_var > 0 } }
+        add_timed_idea = { idea = JAP_pnr_ko_campaign_1 days = 90 } 
+    }
+    else = {
+       add_timed_idea = { idea = JAP_pnr_ko_campaign_0 days = 90 } 
+    }
+}
+
 ### MIO Effect ###
 
     JAP_pnr_mio_check_industrial_complex = { # Check num of IC
@@ -1038,6 +1076,12 @@ JAP_pnr_check_red_conspiracy_threshold_events = { # Trigger JAP_pnr_rs.1
             add_to_variable = { JAP.JAP_pnr_pan_asia_modifier_point_var = 1 }
             country_event = { id = JAP_pnr_foreign_events.26 days = 7 random_hours = 3 }
         }
+        custom_effect_tooltip = pnr_reduce_lost_decade_tt
+		add_power_balance_value = {
+			id = JAP_hero_et_gangster_bop
+			value = 0.05
+			tooltip_side = JAP_pnr_bop_hero
+		}
     }
 
 ### JAP Faction Setting ###
@@ -1219,7 +1263,13 @@ JAP_pnr_check_red_conspiracy_threshold_events = { # Trigger JAP_pnr_rs.1
             limit = { check_variable = { JAP_pnr_election_winning_party = 7 } }
             custom_effect_tooltip = JAP_pnr_normal.4.seiyukai_tt
             complete_national_focus = JAP_pnr_constitution_still_exists
-            hidden_effect = { country_event = JAP_pnr_earlygame.60 }
+            hidden_effect = {
+                if = {
+                    limit = { NOT = { has_government = social_conservative } }
+                    set_politics = { ruling_party = social_conservative }
+                }
+                country_event = JAP_pnr_earlygame.60
+            }
         }
         if = {
             limit = { check_variable = { JAP_pnr_election_winning_party = 10 } }
@@ -1246,7 +1296,13 @@ JAP_pnr_check_red_conspiracy_threshold_events = { # Trigger JAP_pnr_rs.1
             limit = { check_variable = { JAP_pnr_election_winning_party = 6 } }
             custom_effect_tooltip = JAP_pnr_normal.4.market_liberal_tt
             complete_national_focus = JAP_pnr_constitution_still_exists
-            hidden_effect = { set_politics = { ruling_party = market_liberal } }
+            hidden_effect = {
+                if = {
+                    limit = { NOT = { has_government = market_liberal } }
+                    set_politics = { ruling_party = market_liberal }
+                }
+                country_event = JAP_pnr_earlygame.62
+            }
         }
         if = {
             limit = { check_variable = { JAP_pnr_election_winning_party = 11 } }
