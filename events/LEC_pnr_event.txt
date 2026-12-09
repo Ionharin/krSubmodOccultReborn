@@ -1,0 +1,80 @@
+add_namespace = LEC_pnr_foreign
+
+country_event = { # [FROM.GetNameDef]正在对工部局施加压力
+    id = LEC_pnr_foreign.1
+    immediate = { log = "[GetDateText]: [Root.GetName]: event LEC_pnr_foreign.1" }
+    title = LEC_pnr_foreign.1.t
+    desc = LEC_pnr_foreign.1.desc
+    picture = GFX_report_event_LEC_shanghai_river
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 令人担忧……
+        name = LEC_pnr_foreign.1.a
+        ai_chance = { factor = 1 }
+        if = {
+            limit = { FROM = { tag = JAP } }
+            add_timed_idea = { idea = LEC_japanese_up days = 35 }
+        }
+    }
+}
+
+country_event = { # 反腐败调查暗示[FROM.GetName]正在干涉我们
+    id = LEC_pnr_foreign.2
+    immediate = { log = "[GetDateText]: [Root.GetName]: event LEC_pnr_foreign.2" }
+    title = LEC_pnr_foreign.2.t
+    desc = LEC_pnr_foreign.2.desc
+    picture = GFX_report_event_LEC_shanghai_police_patrol
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 真糟糕，但嘿兄弟，好像也有你的“咨询费”。
+        name = LEC_pnr_foreign.2.a
+        ai_chance = { factor = 1 }
+        LEC_change_currency_reserves = yes
+        if = {
+            limit = { FROM = { tag = JAP } }
+			add_timed_idea = { idea = LEC_german_down days = 50 }
+			add_popularity = { ideology = social_liberal popularity = -0.01 }
+        }
+    }
+}
+
+country_event = { # 使馆的“国王”
+    id = LEC_pnr_foreign.3
+    immediate = { log = "[GetDateText]: [Root.GetName]: event LEC_pnr_foreign.3" }
+    title = LEC_pnr_foreign.3.t
+    desc = LEC_pnr_foreign.3.desc
+    picture = GFX_report_event_LEC_shanghai_river
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 我们将全力支持[THIS.GetAdjective]专员。
+        name = LEC_pnr_foreign.3.a
+        ai_chance = { factor = 1 }
+    }
+    option = { # 还来？我要把精力放在别的地方！
+        name = LEC_pnr_foreign.3.b
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = { # [FROM.GetNameDef]正策划颠覆[LEC.GetName]
+    id = LEC_pnr_foreign.4
+    immediate = { log = "[GetDateText]: [Root.GetName]: event LEC_pnr_foreign.4" }
+    title = LEC_pnr_foreign.4.t
+    desc = LEC_pnr_foreign.4.desc
+    picture = GFX_report_event_CHN_ambassador_announcement
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 向其它人求援！不然使馆条约要变成笑话了！
+        name = LEC_pnr_foreign.4.a
+        ai_chance = { factor = 1 }
+    }
+    option = { # 我们现在就卷铺盖各回各家。
+        name = LEC_pnr_foreign.4.b
+        ai_chance = { factor = 1 }
+    }
+}
+

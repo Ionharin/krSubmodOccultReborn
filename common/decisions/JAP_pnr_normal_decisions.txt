@@ -1183,8 +1183,11 @@ JAP_pnr_shanghai_strike_category = { #1936.2 ANQ support
 			days_remove = 35
 			days_re_enable = 42
 			complete_effect = {
-				LEC = { effect_tooltip = { add_timed_idea = { idea = LEC_japanese_up days = 35 } } }
-				hidden_effect = {  }
+				LEC = {
+					country_event =  LEC_pnr_foreign.1
+					custom_effect_tooltip = tooltip_white_line
+					effect_tooltip = { add_timed_idea = { idea = LEC_japanese_up days = 35 } }
+				}
 			}
 		}
 		JAP_pnr_bribing_embassy_official_decision = { #如果你在读这个，那我可以告诉你LEC肯定我要重做的。现在这个决议都是权宜之计。
@@ -1203,13 +1206,14 @@ JAP_pnr_shanghai_strike_category = { #1936.2 ANQ support
 			days_re_enable = 70
 			remove_effect = {
 				LEC = {
+					country_event =  LEC_pnr_foreign.1
+					custom_effect_tooltip = tooltip_white_line
 					effect_tooltip = {
 						LEC_change_currency_reserves = yes
 						add_timed_idea = { idea = LEC_german_down days = 50 }
 						add_popularity = { ideology = social_liberal popularity = -0.01 }
 					}
 				}
-				hidden_effect = {  }
 			}
 		}
 		JAP_pnr_gathering_flowers_of_the_sea_decision = { #LEC没重置之前直接粗暴吞并；重置后记得改
@@ -1240,7 +1244,6 @@ JAP_pnr_shanghai_strike_category = { #1936.2 ANQ support
 					}
 					country_event = japan_foreign_events.90
 				}
-				hidden_effect = {  }
 			}
 		}
 		JAP_pnr_jiang_tianjin_jiaoyu_CHN_decision = { #全新的夺取天津决议，在美国崩溃后的组合拳
