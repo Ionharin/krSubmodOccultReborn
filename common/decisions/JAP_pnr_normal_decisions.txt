@@ -1166,22 +1166,6 @@ JAP_pnr_shanghai_strike_category = { #1936.2 ANQ support
 			}
 			ai_will_do = { factor = 10 }
 		}
-	### 认真一拳 ###
-		JAP_pnr_prepare_continental_warfare_decision = {
-			icon = GFX_decision_hol_draw_up_staff_plans
-			is_good = no
-			days_mission_timeout = 70
-			priority = 500
-			available = { hidden_trigger = { check_variable = { JAP_pnr_ko_campaign_preparetion_var > 7 } } }
-			visible = { has_completed_focus = JAP_pnr_prepare_continental_warfare }
-			allowed = { always = no }
-			timeout_effect = {
-				add_to_variable = { JAP_pnr_ko_campaign_preparetion_var = 1 }
-				custom_effect_tooltip = JAP_pnr_prepare_continental_warfare_tt
-				custom_effect_tooltip = tooltip_white_line
-				effect_tooltip = { JAP_pnr_ko_campaign_preparetion_idea_effect = yes }
-			}
-		}
 	### Common Diplomancy ### 
 		### For LEC ###
 		JAP_pnr_give_pressure_to_the_lec_decision = { #给LEC上个弱智原版buff，后面重置LEC一定要给改了！
@@ -1374,10 +1358,7 @@ JAP_pnr_shanghai_strike_category = { #1936.2 ANQ support
 			icon = GFX_decision_generic_speech
 			visible = {
 				any_enemy_country = { is_chinese_tag = yes }
-				OR = {
-					has_completed_focus = JAP_pnr_special_relationship_between_china_and_japan
-					has_completed_focus = JAP_pnr_no_hope_of_reconciliation_remains
-				}
+				has_completed_focus = JAP_pnr_shibun_alliance
 			}
 			cost = 30
 			ai_will_do = { base = 100 }
@@ -1401,10 +1382,7 @@ JAP_pnr_shanghai_strike_category = { #1936.2 ANQ support
 			icon = GFX_decision_SWI_support_humanitarian_efforts
 			visible = {
 				any_enemy_country = { is_chinese_tag = yes }
-				OR = {
-					has_completed_focus = JAP_pnr_special_relationship_between_china_and_japan
-					has_completed_focus = JAP_pnr_no_hope_of_reconciliation_remains
-				}
+				has_completed_focus = JAP_pnr_shibun_alliance
 			}
 			cost = 30
 			ai_will_do = { base = 100 }
@@ -1428,10 +1406,7 @@ JAP_pnr_shanghai_strike_category = { #1936.2 ANQ support
 			icon = GFX_decision_hol_war_on_pacifism
 			visible = {
 				any_enemy_country = { is_chinese_tag = yes }
-				OR = {
-					has_completed_focus = JAP_pnr_special_relationship_between_china_and_japan
-					has_completed_focus = JAP_pnr_no_hope_of_reconciliation_remains
-				}
+				has_completed_focus = JAP_pnr_shibun_alliance
 			}
 			cost = 30
 			ai_will_do = { base = 100 }
@@ -2866,11 +2841,21 @@ JAP_pnr_black_monday_development_category = {
 					NOT = { has_war_with = JAP }
 				}
 			}
-			cost = 25
+			cost = 15
 			fire_only_once = yes
 			ai_will_do = { base = 1000 }
-			days_remove = 120
+			days_remove = 180
+			complete_effect = {
+				if = {
+					limit = { has_dynamic_modifier = { modifier = JAP_pnr_lost_decade_nightmare_modifier } }
+					JAP_pnr_decrease_black_monday_debuff_modifier_effect = yes
+				}
+			}
 			remove_effect = {
+				if = {
+					limit = { has_dynamic_modifier = { modifier = JAP_pnr_lost_decade_nightmare_modifier } }
+					JAP_pnr_decrease_black_monday_debuff_modifier_effect = yes
+				}
 				add_offsite_building = { type = arms_factory level = 2 }
 			}
 		}
@@ -2883,14 +2868,148 @@ JAP_pnr_black_monday_development_category = {
 					NOT = { has_war_with = JAP }
 				}
 			}
-			cost = 25
+			cost = 15
 			fire_only_once = yes
 			ai_will_do = { base = 1000 }
-			days_remove = 120
+			days_remove = 180
+			complete_effect = {
+				if = {
+					limit = { has_dynamic_modifier = { modifier = JAP_pnr_lost_decade_nightmare_modifier } }
+					JAP_pnr_decrease_black_monday_debuff_modifier_effect = yes
+				}
+			}
 			remove_effect = {
-				add_offsite_building = { type = industrial_complex level = 2 }
+				if = {
+					limit = { has_dynamic_modifier = { modifier = JAP_pnr_lost_decade_nightmare_modifier } }
+					JAP_pnr_decrease_black_monday_debuff_modifier_effect = yes
+				}
+				add_offsite_building = { type = industrial_complex level = 1 }
 			}
 		}
+	### 军事扩张 ###
+		JAP_pnr_random_mio_invest_decision = { #随机2mio获得资助，随机1mio升一级
+			icon = GFX_decision_gre_investment_decisions
+			cost = 40
+			allowed = { always = no }
+			days_remove = 180
+			days_re_enable = 0
+			available = { num_of_civilian_factories_available_for_projects > 1 }
+			modifier = { civilian_factory_use = 2 }
+			complete_effect = {
+				every_military_industrial_organization = {
+					limit = { is_mio_available = yes }
+					random_select_amount = 2
+					add_mio_funds = 400
+				}
+			}
+			remove_effect = {
+				every_military_industrial_organization = {
+					limit = { is_mio_available = yes }
+					random_select_amount = 1
+					add_mio_size = 1
+				}
+			}
+			fixed_random_seed = no
+		}
+		### 海军翻天了 ###
+		JAP_pnr_expand_kure_naval_arsenal = {
+			icon = GFX_decision_generic_merge_plant_ship
+			cost = 40
+			allowed = { always = no }
+			days_remove = 60
+			fire_only_once = yes
+			highlight_states = {
+				highlight_state_targets = { state = 282 }
+			}
+			available = { num_of_civilian_factories_available_for_projects > 2 }
+			modifier = { civilian_factory_use = 3 }
+			remove_effect = {
+				mio:JAP_kure_naval_mio = { add_mio_size = 1 }
+				add_one_random_dockyard = yes
+			}
+		}
+		JAP_pnr_expand_yokosuka_naval_arsenal = {
+			icon = GFX_decision_generic_merge_plant_ship
+			cost = 40
+			allowed = { always = no }
+			days_remove = 60
+			fire_only_once = yes
+			highlight_states = {
+				highlight_state_targets = { state = 282 }
+			}
+			available = { num_of_civilian_factories_available_for_projects > 2 }
+			modifier = { civilian_factory_use = 3 }
+			remove_effect = {
+				mio:JAP_yokosuka_mio = { add_mio_size = 1 }
+				add_one_random_dockyard = yes
+			}
+		}
+		JAP_pnr_expand_sasebo_naval_arsenal = {
+			icon = GFX_decision_generic_merge_plant_ship
+			cost = 40
+			allowed = { always = no }
+			days_remove = 60
+			fire_only_once = yes
+			highlight_states = {
+				highlight_state_targets = { state = 282 }
+			}
+			available = { num_of_civilian_factories_available_for_projects > 2 }
+			modifier = { civilian_factory_use = 3 }
+			remove_effect = {
+				mio:JAP_sasebo_naval_mio = { add_mio_size = 1 }
+				add_one_random_dockyard = yes
+			}
+		}
+		JAP_pnr_expand_maizuru_naval_arsenal = {
+			icon = GFX_decision_generic_merge_plant_ship
+			cost = 40
+			allowed = { always = no }
+			days_remove = 60
+			fire_only_once = yes
+			highlight_states = {
+				highlight_state_targets = { state = 1104 }
+			}
+			available = { num_of_civilian_factories_available_for_projects > 2 }
+			modifier = { civilian_factory_use = 3 }
+			remove_effect = {
+				mio:JAP_maizuru_naval_mio = { add_mio_size = 1 }
+				add_one_random_dockyard = yes
+			}
+		}
+		JAP_pnr_expand_ishikawajima_naval_arsenal = {
+			icon = GFX_decision_generic_merge_plant_ship
+			cost = 40
+			allowed = { always = no }
+			days_remove = 60
+			fire_only_once = yes
+			highlight_states = {
+				highlight_state_targets = { state = 282 }
+			}
+			available = { num_of_civilian_factories_available_for_projects > 2 }
+			modifier = { civilian_factory_use = 3 }
+			remove_effect = {
+				mio:JAP_ishikawajima_navy_mio = { add_mio_size = 1 }
+				add_one_random_dockyard = yes
+			}
+		}
+		JAP_pnr_expand_kawasaki_naval_arsenal = {
+			icon = GFX_decision_generic_merge_plant_ship
+			cost = 40
+			allowed = { always = no }
+			days_remove = 60
+			fire_only_once = yes
+			highlight_states = {
+				highlight_state_targets = { state = 282 }
+			}
+			available = { num_of_civilian_factories_available_for_projects > 2 }
+			modifier = { civilian_factory_use = 3 }
+			remove_effect = {
+				mio:JAP_kawasaki_mio = { add_mio_size = 1 }
+				add_one_random_dockyard = yes
+			}
+		}
+		### 空军牛逼了 ###
+		### 陆军起飞了 ###
 	### Industrial Reborn Decisions ###
 		JAP_pnr_commission_tokyo_tatemono = { #东京建物
 			icon = GFX_decision_generic_construction
@@ -3465,9 +3584,9 @@ JAP_pnr_black_monday_development_category = {
 				has_completed_focus = JAP_pnr_reduce_overcapacity
 				NOT = { has_idea = civilian_economy }
 			}
-			days_remove = 30
+			days_remove = 70
 			complete_effect = {
-				decrease_economic_mobilisation = yes # KR: step the economy law down by one
+				decrease_economic_mobilisation = yes
 			}
 			remove_effect = {
 				add_one_random_civilian_factory = yes
@@ -4512,7 +4631,7 @@ JAP_pnr_red_conspiracy_category = {
 				tooltip = JAP_pnr_red_conspiracy_raised
 			}
 			clamp_variable = { var = JAP_pnr_red_conspiracy_strength max = 100 min = 0 }
-			JAP_pnr_update_red_conspiracy_modifier_values = yes
+			JAP_pnr_check_red_conspiracy_threshold_events = yes
 			activate_mission = JAP_pnr_red_conspiracy_escalation
 		}
 		fixed_random_seed = no
@@ -4537,7 +4656,7 @@ JAP_pnr_red_conspiracy_category = {
 				tooltip = JAP_pnr_red_conspiracy_reduced
 			}
 			clamp_variable = { var = JAP_pnr_red_conspiracy_strength max = 100 min = 0 }
-			JAP_pnr_update_red_conspiracy_modifier_values = yes
+			JAP_pnr_check_red_conspiracy_threshold_events = yes
 		}
 		fixed_random_seed = no
 	}
@@ -4560,7 +4679,7 @@ JAP_pnr_red_conspiracy_category = {
 				tooltip = JAP_pnr_red_conspiracy_reduced
 			}
 			clamp_variable = { var = JAP_pnr_red_conspiracy_strength max = 100 min = 0 }
-			JAP_pnr_update_red_conspiracy_modifier_values = yes
+			JAP_pnr_check_red_conspiracy_threshold_events = yes
 		}
 		fixed_random_seed = no
 	}
@@ -4583,7 +4702,7 @@ JAP_pnr_red_conspiracy_category = {
 				tooltip = JAP_pnr_red_conspiracy_reduced
 			}
 			clamp_variable = { var = JAP_pnr_red_conspiracy_strength max = 100 min = 0 }
-			JAP_pnr_update_red_conspiracy_modifier_values = yes
+			JAP_pnr_check_red_conspiracy_threshold_events = yes
 		}
 		fixed_random_seed = no
 	}
@@ -4606,7 +4725,7 @@ JAP_pnr_red_conspiracy_category = {
 				tooltip = JAP_pnr_red_conspiracy_reduced
 			}
 			clamp_variable = { var = JAP_pnr_red_conspiracy_strength max = 100 min = 0 }
-			JAP_pnr_update_red_conspiracy_modifier_values = yes
+			JAP_pnr_check_red_conspiracy_threshold_events = yes
 		}
 		fixed_random_seed = no
 	}
@@ -4627,7 +4746,7 @@ JAP_pnr_red_conspiracy_category = {
 				tooltip = JAP_pnr_red_conspiracy_reduced
 			}
 			clamp_variable = { var = JAP_pnr_red_conspiracy_strength max = 100 min = 0 }
-			JAP_pnr_update_red_conspiracy_modifier_values = yes
+			JAP_pnr_check_red_conspiracy_threshold_events = yes
 		}
 		fixed_random_seed = no
 	}
@@ -4652,7 +4771,7 @@ JAP_pnr_red_conspiracy_category = {
 				tooltip = JAP_pnr_red_conspiracy_raised
 			}
 			clamp_variable = { var = JAP_pnr_red_conspiracy_strength max = 100 min = 0 }
-			JAP_pnr_update_red_conspiracy_modifier_values = yes
+			JAP_pnr_check_red_conspiracy_threshold_events = yes
 		}
 		fixed_random_seed = no
 	}
@@ -5657,6 +5776,437 @@ JAP_pnr_election_category = { #选举内容
         	add_to_variable = { JAP_pnr_election_party_true_factor^6 = 1 }
 		}
 		ai_will_do = { factor = 100 }
+	}
+}
+
+JAP_pnr_continental_warfare_category = { #新版大陆作战（右线解锁）
+	### 战争时间二选一 ###
+	JAP_pnr_prepare_for_short_term_decisive_battle_decision = {
+		icon = GFX_decision_jap_conquer_china
+		allowed = { always = no }
+		visible = { NOT = { has_global_flag = pnr_sencond_sino_nippon_war_start_flag } }
+		cancel_trigger = { hidden_trigger = { has_global_flag = pnr_sencond_sino_nippon_war_start_flag } }
+		fire_only_once = yes
+		days_remove = 35
+		complete_effect = {
+			set_country_flag = {
+				flag = JAP_pnr_continental_warfare_decision_on_flag
+				days = 35
+			}
+			add_to_variable = { JAP_pnr_ko_campaign_preparetion_var = 1 }
+			hidden_effect = {
+				add_command_power = -5
+			}
+		}
+		remove_effect = {
+			set_variable = { JAP_pnr_continental_warfare_attack_var = 0.10 }
+			set_variable = { JAP_pnr_continental_warfare_dig_var = 0.05 }
+			set_variable = { JAP_pnr_continental_warfare_time_var = 90 }
+			force_update_dynamic_modifier = yes
+			hidden_effect = {
+				remove_targeted_decision = { decision = JAP_pnr_prepare_for_total_war_decision target = JAP }
+				activate_targeted_decision = { decision = JAP_pnr_finalise_the_continental_warfare_plan_decision target = JAP }
+			}
+		}
+	}
+	JAP_pnr_prepare_for_total_war_decision = {
+		icon = GFX_decision_jap_conquer_china
+		allowed = { always = no }
+		visible = { NOT = { has_global_flag = pnr_sencond_sino_nippon_war_start_flag } }
+		cancel_trigger = { hidden_trigger = { has_global_flag = pnr_sencond_sino_nippon_war_start_flag } }
+		fire_only_once = yes
+		days_remove = 35
+		complete_effect = {
+			set_country_flag = {
+				flag = JAP_pnr_continental_warfare_decision_on_flag
+				days = 35
+			}
+			add_to_variable = { JAP_pnr_ko_campaign_preparetion_var = 1 }
+			hidden_effect = {
+				add_command_power = -5
+			}
+		}
+		remove_effect = {
+			set_variable = { JAP_pnr_continental_warfare_attack_var = 0.05 }
+			set_variable = { JAP_pnr_continental_warfare_dig_var = 0.10 }
+			set_variable = { JAP_pnr_continental_warfare_time_var = 180 }
+			force_update_dynamic_modifier = yes
+			hidden_effect = {
+				remove_targeted_decision = { decision = JAP_pnr_prepare_for_short_term_decisive_battle_decision target = JAP }
+				activate_targeted_decision = { decision = JAP_pnr_finalise_the_continental_warfare_plan_decision target = JAP }
+			}
+		}
+	}
+	### 三种额外加成 ###
+	JAP_pnr_downsizing_the_police_force_decision = { #提供驻军效果
+		icon = GFX_decision_generic_police_action
+		allowed = { always = no }
+		visible = { NOT = { has_global_flag = pnr_sencond_sino_nippon_war_start_flag } }
+		cancel_trigger = { hidden_trigger = { has_global_flag = pnr_sencond_sino_nippon_war_start_flag } }
+		custom_cost_trigger = { NOT = { command_power < 5 } }
+		custom_cost_text = CP_5
+		fire_only_once = yes
+		days_remove = 30
+		complete_effect = {
+			set_country_flag = {
+				flag = JAP_pnr_continental_warfare_decision_on_flag
+				days = 30
+			}
+			add_to_variable = { JAP_pnr_ko_campaign_preparetion_var = 1 }
+			hidden_effect = {
+				add_command_power = -5
+			}
+		}
+		remove_effect = {
+			add_to_variable = { JAP_pnr_continental_warfare_garrison_var = -0.15 }
+			force_update_dynamic_modifier = yes
+		}
+	}
+	JAP_pnr_reinforce_our_intel_in_china_decision = { #提供情报获取
+		icon = GFX_decision_onmap_recruit_operative
+		allowed = { always = no }
+		visible = { NOT = { has_global_flag = pnr_sencond_sino_nippon_war_start_flag } }
+		cancel_trigger = { hidden_trigger = { has_global_flag = pnr_sencond_sino_nippon_war_start_flag } }
+		custom_cost_trigger = { NOT = { command_power < 5 } }
+		custom_cost_text = CP_5
+		fire_only_once = yes
+		days_remove = 30
+		complete_effect = {
+			set_country_flag = {
+				flag = JAP_pnr_continental_warfare_decision_on_flag
+				days = 30
+			}
+			add_to_variable = { JAP_pnr_ko_campaign_preparetion_var = 1 }
+			hidden_effect = {
+				add_command_power = -5
+			}
+		}
+		remove_effect = {
+			add_to_variable = { JAP_pnr_continental_warfare_intel_var = 0.20 }
+			force_update_dynamic_modifier = yes
+		}
+	}
+	JAP_pnr_planning_amphibious_landing_operation_decision = { #削减登陆惩罚
+		icon = GFX_decision_generic_naval
+		allowed = { always = no }
+		visible = { NOT = { has_global_flag = pnr_sencond_sino_nippon_war_start_flag } }
+		cancel_trigger = { hidden_trigger = { has_global_flag = pnr_sencond_sino_nippon_war_start_flag } }
+		custom_cost_trigger = { NOT = { command_power < 5 } }
+		custom_cost_text = CP_5
+		fire_only_once = yes
+		days_remove = 30
+		complete_effect = {
+			set_country_flag = {
+				flag = JAP_pnr_continental_warfare_decision_on_flag
+				days = 30
+			}
+			add_to_variable = { JAP_pnr_ko_campaign_preparetion_var = 1 }
+			hidden_effect = {
+				add_command_power = -5
+			}
+		}
+		remove_effect = {
+			add_to_variable = { JAP_pnr_continental_warfare_invasion_var = -0.25 }
+			force_update_dynamic_modifier = yes
+		}
+	}
+	### 增加计划威力 ###
+	JAP_pnr_assessing_the_situation_in_northern_china_decision = { #渗透华北
+		icon = GFX_decision_eng_blackshirt_march
+		allowed = { always = no }
+		visible = { NOT = { has_global_flag = pnr_sencond_sino_nippon_war_start_flag } }
+		cancel_trigger = { hidden_trigger = { has_global_flag = pnr_sencond_sino_nippon_war_start_flag } }
+		custom_cost_trigger = { NOT = { command_power < 5 } }
+		custom_cost_text = CP_5
+		fire_only_once = yes
+		days_remove = 30
+		complete_effect = {
+			set_country_flag = {
+				flag = JAP_pnr_continental_warfare_decision_on_flag
+				days = 30
+			}
+			add_to_variable = { JAP_pnr_ko_campaign_preparetion_var = 1 }
+			hidden_effect = {
+				add_command_power = -5
+			}
+		}
+		remove_effect = {
+			add_to_variable = { JAP_pnr_continental_warfare_attack_var = 0.05 }
+			force_update_dynamic_modifier = yes
+		}
+	}
+	JAP_pnr_assessing_the_situation_in_middle_china_decision = { #夺取华中三角
+		icon = GFX_decision_eng_blackshirt_march
+		allowed = { always = no }
+		visible = { NOT = { has_global_flag = pnr_sencond_sino_nippon_war_start_flag } }
+		cancel_trigger = { hidden_trigger = { has_global_flag = pnr_sencond_sino_nippon_war_start_flag } }
+		custom_cost_trigger = { NOT = { command_power < 5 } }
+		custom_cost_text = CP_5
+		fire_only_once = yes
+		days_remove = 30
+		complete_effect = {
+			set_country_flag = {
+				flag = JAP_pnr_continental_warfare_decision_on_flag
+				days = 30
+			}
+			add_to_variable = { JAP_pnr_ko_campaign_preparetion_var = 1 }
+			hidden_effect = {
+				add_command_power = -5
+			}
+		}
+		remove_effect = {
+			add_to_variable = { JAP_pnr_continental_warfare_attack_var = 0.05 }
+			force_update_dynamic_modifier = yes
+		}
+	}
+	JAP_pnr_assessing_the_situation_in_southern_china_decision = { #渗透华南
+		icon = GFX_decision_eng_blackshirt_march
+		allowed = { always = no }
+		visible = { NOT = { has_global_flag = pnr_sencond_sino_nippon_war_start_flag } }
+		cancel_trigger = { hidden_trigger = { has_global_flag = pnr_sencond_sino_nippon_war_start_flag } }
+		custom_cost_trigger = { NOT = { command_power < 5 } }
+		custom_cost_text = CP_5
+		fire_only_once = yes
+		days_remove = 30
+		complete_effect = {
+			set_country_flag = {
+				flag = JAP_pnr_continental_warfare_decision_on_flag
+				days = 30
+			}
+			add_to_variable = { JAP_pnr_ko_campaign_preparetion_var = 1 }
+			hidden_effect = {
+				add_command_power = -5
+			}
+		}
+		remove_effect = {
+			add_to_variable = { JAP_pnr_continental_warfare_attack_var = 0.05 }
+			force_update_dynamic_modifier = yes
+		}
+	}
+	### 扩展计划范围 ###
+	JAP_pnr_revised_northwestern_military_geography_decision = { #修订西北地区《兵要地志》
+		icon = GFX_decision_eng_blackshirt_march
+		allowed = { always = no }
+		visible = { NOT = { has_global_flag = pnr_sencond_sino_nippon_war_start_flag } }
+		cancel_trigger = { hidden_trigger = { has_global_flag = pnr_sencond_sino_nippon_war_start_flag } }
+		custom_cost_trigger = { NOT = { command_power < 10 } }
+		custom_cost_text = CP_10
+		fire_only_once = yes
+		days_remove = 30
+		complete_effect = {
+			set_country_flag = {
+				flag = JAP_pnr_continental_warfare_decision_on_flag
+				days = 30
+			}
+			add_to_variable = { JAP_pnr_ko_campaign_preparetion_var = 1 }
+			hidden_effect = {
+				add_command_power = -10
+			}
+		}
+		remove_effect = {
+			set_country_flag = JAP_pnr_con_warfare_xibei_flag
+			effect_tooltip = {
+				every_state = {
+					limit = {
+						OR = {
+							region = 211
+							region = 220
+						}
+					}
+					add_dynamic_modifier = { modifier = JAP_pnr_continental_warfare_modifier scope = JAP days = JAP.JAP_pnr_continental_warfare_time_var }
+				}
+			}
+		}
+	}
+	JAP_pnr_plan_to_control_changjiang_decision = { #确保长江航行自由
+		icon = GFX_decision_eng_blackshirt_march
+		allowed = { always = no }
+		visible = { NOT = { has_global_flag = pnr_sencond_sino_nippon_war_start_flag } }
+		cancel_trigger = { hidden_trigger = { has_global_flag = pnr_sencond_sino_nippon_war_start_flag } }
+		custom_cost_trigger = { NOT = { command_power < 10 } }
+		custom_cost_text = CP_10
+		fire_only_once = yes
+		days_remove = 30
+		complete_effect = {
+			set_country_flag = {
+				flag = JAP_pnr_continental_warfare_decision_on_flag
+				days = 30
+			}
+			add_to_variable = { JAP_pnr_ko_campaign_preparetion_var = 1 }
+			hidden_effect = {
+				add_command_power = -10
+			}
+		}
+		remove_effect = {
+			set_country_flag = JAP_pnr_con_warfare_changjiang_flag
+			effect_tooltip = {
+				every_state = {
+					limit = {
+						OR = {
+							region = 213
+							region = 214
+							region = 217
+						}
+					}
+					add_dynamic_modifier = { modifier = JAP_pnr_continental_warfare_modifier scope = JAP days = JAP.JAP_pnr_continental_warfare_time_var }
+				}
+			}
+		}
+	}
+	JAP_pnr_plan_to_control_xiamen_decision = { #谋求压制南方
+		icon = GFX_decision_eng_blackshirt_march
+		allowed = { always = no }
+		visible = { NOT = { has_global_flag = pnr_sencond_sino_nippon_war_start_flag } }
+		cancel_trigger = { hidden_trigger = { has_global_flag = pnr_sencond_sino_nippon_war_start_flag } }
+		custom_cost_trigger = { NOT = { command_power < 10 } }
+		custom_cost_text = CP_10
+		fire_only_once = yes
+		days_remove = 30
+		complete_effect = {
+			set_country_flag = {
+				flag = JAP_pnr_continental_warfare_decision_on_flag
+				days = 30
+			}
+			add_to_variable = { JAP_pnr_ko_campaign_preparetion_var = 1 }
+			hidden_effect = {
+				add_command_power = -10
+			}
+		}
+		remove_effect = {
+			set_country_flag = JAP_pnr_con_warfare_huanan_flag
+			effect_tooltip = {
+				every_state = {
+					limit = {
+						OR = {
+							region = 215
+							region = 216
+						}
+					}
+					add_dynamic_modifier = { modifier = JAP_pnr_continental_warfare_modifier scope = JAP days = JAP.JAP_pnr_continental_warfare_time_var }
+				}
+			}
+		}
+	}
+	### 选够3个计划后的奖励三选一 ###
+	JAP_pnr_expand_continental_warfare_time_decision = { #持续时间翻倍
+		icon = GFX_decision_eng_trade_unions_demand
+		allowed = { always = no }
+		visible = { NOT = { has_global_flag = pnr_sencond_sino_nippon_war_start_flag } }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = JAP_expand_continental_warfare_bonus_tt
+				check_variable = { JAP_pnr_ko_campaign_preparetion_var > 2 }
+			}
+		}
+		cancel_trigger = { hidden_trigger = { has_global_flag = pnr_sencond_sino_nippon_war_start_flag } }
+		fire_only_once = yes
+		days_remove = 35
+		complete_effect = {
+			set_country_flag = {
+				flag = JAP_pnr_continental_warfare_decision_on_flag
+				days = 35
+			}
+			add_to_variable = { JAP_pnr_ko_campaign_preparetion_var = 1 }
+			hidden_effect = {
+				add_command_power = -5
+			}
+		}
+		remove_effect = {
+			multiply_variable = { JAP_pnr_continental_warfare_time_var = 2 }
+			hidden_effect = {
+				remove_targeted_decision = { decision = JAP_pnr_expand_continental_warfare_breakthrough_decision target = JAP }
+				remove_targeted_decision = { decision = JAP_pnr_expand_continental_warfare_planning_decision target = JAP }
+			}
+		}
+	}
+	JAP_pnr_expand_continental_warfare_breakthrough_decision = { #提供突破加成
+		icon = GFX_decision_eng_trade_unions_demand
+		allowed = { always = no }
+		visible = { NOT = { has_global_flag = pnr_sencond_sino_nippon_war_start_flag } }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = JAP_expand_continental_warfare_bonus_tt
+				check_variable = { JAP_pnr_ko_campaign_preparetion_var > 2 }
+			}
+		}
+		cancel_trigger = { hidden_trigger = { has_global_flag = pnr_sencond_sino_nippon_war_start_flag } }
+		fire_only_once = yes
+		days_remove = 35
+		complete_effect = {
+			set_country_flag = {
+				flag = JAP_pnr_continental_warfare_decision_on_flag
+				days = 35
+			}
+			add_to_variable = { JAP_pnr_ko_campaign_preparetion_var = 1 }
+			hidden_effect = {
+				add_command_power = -5
+			}
+		}
+		remove_effect = {
+			set_variable = { JAP_pnr_continental_warfare_breakthrough_var = 0.05 }
+			hidden_effect = {
+				remove_targeted_decision = { decision = JAP_pnr_expand_continental_warfare_time_decision target = JAP }
+				remove_targeted_decision = { decision = JAP_pnr_expand_continental_warfare_planning_decision target = JAP }
+			}
+			force_update_dynamic_modifier = yes
+		}
+	}
+	JAP_pnr_expand_continental_warfare_planning_decision = { #提供计划速度
+		icon = GFX_decision_eng_trade_unions_demand
+		allowed = { always = no }
+		visible = { NOT = { has_global_flag = pnr_sencond_sino_nippon_war_start_flag } }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = JAP_expand_continental_warfare_bonus_tt
+				check_variable = { JAP_pnr_ko_campaign_preparetion_var > 2 }
+			}
+		}
+		cancel_trigger = { hidden_trigger = { has_global_flag = pnr_sencond_sino_nippon_war_start_flag } }
+		fire_only_once = yes
+		days_remove = 35
+		complete_effect = {
+			set_country_flag = {
+				flag = JAP_pnr_continental_warfare_decision_on_flag
+				days = 35
+			}
+			add_to_variable = { JAP_pnr_ko_campaign_preparetion_var = 1 }
+			hidden_effect = {
+				add_command_power = -5
+			}
+		}
+		remove_effect = {
+			set_variable = { JAP_pnr_continental_warfare_planning_var = 0.10 }
+			hidden_effect = {
+				remove_targeted_decision = { decision = JAP_pnr_expand_continental_warfare_breakthrough_decision target = JAP }
+				remove_targeted_decision = { decision = JAP_pnr_expand_continental_warfare_time_decision target = JAP }
+			}
+			force_update_dynamic_modifier = yes
+		}
+	}
+	### 计划收尾 ###
+	JAP_pnr_finalise_the_continental_warfare_plan_decision = {
+		icon = GFX_decision_generic_operation
+		allowed = { always = no }
+		visible = { NOT = { has_global_flag = pnr_sencond_sino_nippon_war_start_flag } }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = JAP_pnr_finalise_the_continental_warfare_plan_decision_tt
+				check_variable = { JAP_pnr_ko_campaign_preparetion_var > 0 }
+			}
+		}
+		cost = 30
+		fire_only_once = yes
+		complete_effect = {
+			add_ideas = JAP_pnr_ko_campaign_preparetion_idea
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = {
+				localization_key = PNR_if_IDEA_be_removed_tt
+				IDEA = JAP_pnr_ko_campaign_preparetion_idea
+			}
+			effect_tooltip = {
+				JAP_pnr_ko_campaign_preparetion_idea_effect = yes
+			}
+		}
 	}
 }
 

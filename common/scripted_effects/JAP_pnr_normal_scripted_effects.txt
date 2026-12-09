@@ -782,17 +782,6 @@ JAP_pnr_update_destruction_and_creation_modifier = { #Imperial Way special Setti
 	force_update_dynamic_modifier = yes
 }
 
-JAP_pnr_update_relationship_with_provisional_government_modifier = { # Colony Setting
-	clamp_variable = { var = pnr_provisional_government_stability_var min = 0 max = 100 }
-	set_variable = { JAP_pnr_relationship_with_provisional_government_political_power_factor = { value = pnr_provisional_government_stability_var multiply = -0.0015 } }
-	set_variable = { JAP_pnr_relationship_with_provisional_government_production_speed_buildings_factor = { value = pnr_provisional_government_stability_var multiply = 0.002 } }
-	set_variable = { JAP_pnr_relationship_with_provisional_government_cic_to_overlord_factor = { value = pnr_provisional_government_stability_var multiply = 0.0065 } }
-	set_variable = { JAP_pnr_relationship_with_provisional_government_mic_to_overlord_factor = { value = pnr_provisional_government_stability_var multiply = 0.0065 } }
-	set_variable = { JAP_pnr_relationship_with_provisional_government_cic_construction_boost = { value = pnr_provisional_government_stability_var multiply = 0.01 } }
-	clamp_variable = { var = pnr_provisional_government_stability_var max = 100 min = 0 }
-	force_update_dynamic_modifier = yes
-}
-
 ###  Other Policy ###
 
 JAP_pnr_nsb_clear_draft = { # after 515 NSB clear effect
@@ -818,18 +807,10 @@ JAP_pnr_initialize_red_conspiracy = { # Initialize Red Conspiracy
 		set_country_flag = JAP_pnr_red_conspiracy_done
 		set_variable = { JAP_pnr_red_conspiracy_strength = 15 }
 		remove_ideas = JAP_pnr_housing_finance_agency
-		JAP_pnr_update_red_conspiracy_modifier_values = yes
+		JAP_pnr_check_red_conspiracy_threshold_events = yes
 		#add_dynamic_modifier = { modifier = JAP_pnr_red_hands_modifier }
 		activate_mission = JAP_pnr_red_conspiracy_escalation
 	}
-}
-
-JAP_pnr_update_red_conspiracy_modifier_values = { # Calculate RC strength
-	set_variable = { JAP_pnr_red_conspiracy_scaled_factor = JAP_pnr_red_conspiracy_strength }
-	multiply_variable = { JAP_pnr_red_conspiracy_scaled_factor = 0.002 }
-	set_variable = { JAP_pnr_red_conspiracy_scaled_factor_negative = JAP_pnr_red_conspiracy_scaled_factor }
-	multiply_variable = { JAP_pnr_red_conspiracy_scaled_factor_negative = -1 }
-	JAP_pnr_check_red_conspiracy_threshold_events = yes
 }
 
 JAP_pnr_check_red_conspiracy_threshold_events = { # Trigger JAP_pnr_rs.1
@@ -848,39 +829,146 @@ JAP_pnr_check_red_conspiracy_threshold_events = { # Trigger JAP_pnr_rs.1
 
 JAP_pnr_ko_campaign_preparetion_idea_effect = {
     if = {
-        limit = { check_variable = { JAP_pnr_ko_campaign_preparetion_var > 7 } }
-        add_timed_idea = { idea = JAP_pnr_ko_campaign_4 days = 120 }
+        limit = {
+            has_country_flag = JAP_pnr_con_warfare_xibei_flag
+            has_country_flag = JAP_pnr_con_warfare_changjiang_flag
+            has_country_flag = JAP_pnr_con_warfare_huanan_flag
+        }
+        every_state = {
+            limit = {
+                OR = {
+                    region = 212
+                    region = 209
+                    region = 211
+                    region = 220
+                    region = 213
+                    region = 214
+                    region = 217
+                    region = 215
+                    region = 216
+                }
+            }
+            add_dynamic_modifier = { modifier = JAP_pnr_continental_warfare_modifier scope = JAP days = JAP.JAP_pnr_continental_warfare_time_var }
+        }
     }
     else_if = {
-        limit = { check_variable = { JAP_pnr_ko_campaign_preparetion_var > 6 } }
-        add_timed_idea = { idea = JAP_pnr_ko_campaign_4 days = 90 }
+        limit = {
+            has_country_flag = JAP_pnr_con_warfare_xibei_flag
+            has_country_flag = JAP_pnr_con_warfare_changjiang_flag
+        }
+        every_state = {
+            limit = {
+                OR = {
+                    region = 212
+                    region = 209
+                    region = 211
+                    region = 220
+                    region = 213
+                    region = 214
+                    region = 217
+                }
+            }
+            add_dynamic_modifier = { modifier = JAP_pnr_continental_warfare_modifier scope = JAP days = JAP.JAP_pnr_continental_warfare_time_var }
+        }
     }
     else_if = {
-        limit = { check_variable = { JAP_pnr_ko_campaign_preparetion_var > 5 } }
-        add_timed_idea = { idea = JAP_pnr_ko_campaign_3 days = 120 }
+        limit = {
+            has_country_flag = JAP_pnr_con_warfare_xibei_flag
+            has_country_flag = JAP_pnr_con_warfare_huanan_flag
+        }
+        every_state = {
+            limit = {
+                OR = {
+                    region = 212
+                    region = 209
+                    region = 211
+                    region = 220
+                    region = 215
+                    region = 216
+                }
+            }
+            add_dynamic_modifier = { modifier = JAP_pnr_continental_warfare_modifier scope = JAP days = JAP.JAP_pnr_continental_warfare_time_var }
+        }
     }
     else_if = {
-        limit = { check_variable = { JAP_pnr_ko_campaign_preparetion_var > 4 } }
-        add_timed_idea = { idea = JAP_pnr_ko_campaign_3 days = 90 }
+        limit = {
+            has_country_flag = JAP_pnr_con_warfare_changjiang_flag
+            has_country_flag = JAP_pnr_con_warfare_huanan_flag
+        }
+        every_state = {
+            limit = {
+                OR = {
+                    region = 212
+                    region = 209
+                    region = 213
+                    region = 214
+                    region = 217
+                    region = 215
+                    region = 216
+                }
+            }
+            add_dynamic_modifier = { modifier = JAP_pnr_continental_warfare_modifier scope = JAP days = JAP.JAP_pnr_continental_warfare_time_var }
+        }
     }
     else_if = {
-        limit = { check_variable = { JAP_pnr_ko_campaign_preparetion_var > 3 } }
-        add_timed_idea = { idea = JAP_pnr_ko_campaign_2 days = 120 }
+        limit = {
+            has_country_flag = JAP_pnr_con_warfare_xibei_flag
+        }
+        every_state = {
+            limit = {
+                OR = {
+                    region = 212
+                    region = 209
+                    region = 211
+                    region = 220
+                }
+            }
+            add_dynamic_modifier = { modifier = JAP_pnr_continental_warfare_modifier scope = JAP days = JAP.JAP_pnr_continental_warfare_time_var }
+        }
     }
     else_if = {
-        limit = { check_variable = { JAP_pnr_ko_campaign_preparetion_var > 2 } }
-        add_timed_idea = { idea = JAP_pnr_ko_campaign_2 days = 90 }
+        limit = {
+            has_country_flag = JAP_pnr_con_warfare_changjiang_flag
+        }
+        every_state = {
+            limit = {
+                OR = {
+                    region = 212
+                    region = 209
+                    region = 213
+                    region = 214
+                    region = 217
+                }
+            }
+            add_dynamic_modifier = { modifier = JAP_pnr_continental_warfare_modifier scope = JAP days = JAP.JAP_pnr_continental_warfare_time_var }
+        }
     }
     else_if = {
-        limit = { check_variable = { JAP_pnr_ko_campaign_preparetion_var > 1 } }
-        add_timed_idea = { idea = JAP_pnr_ko_campaign_1 days = 120 } 
-    }
-    else_if = {
-        limit = { check_variable = { JAP_pnr_ko_campaign_preparetion_var > 0 } }
-        add_timed_idea = { idea = JAP_pnr_ko_campaign_1 days = 90 } 
+        limit = {
+            has_country_flag = JAP_pnr_con_warfare_huanan_flag
+        }
+        every_state = {
+            limit = {
+                OR = {
+                    region = 212
+                    region = 209
+                    region = 215
+                    region = 216
+                }
+            }
+            add_dynamic_modifier = { modifier = JAP_pnr_continental_warfare_modifier scope = JAP days = JAP.JAP_pnr_continental_warfare_time_var }
+        }
     }
     else = {
-       add_timed_idea = { idea = JAP_pnr_ko_campaign_0 days = 90 } 
+        every_state = {
+            limit = {
+                OR = {
+                    region = 212
+                    region = 209
+                }
+            }
+            add_dynamic_modifier = { modifier = JAP_pnr_continental_warfare_modifier scope = JAP days = JAP.JAP_pnr_continental_warfare_time_var }
+        }
     }
 }
 

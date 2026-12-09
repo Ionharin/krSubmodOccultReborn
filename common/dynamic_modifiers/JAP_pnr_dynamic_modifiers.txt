@@ -1,7 +1,7 @@
 JAP_pnr_narrow_rail_modifier = {
 	icon = GFX_decision_railroad
 	army_speed_factor_for_controller = -0.10
-	state_resources_factor = -0.15
+	state_resources_factor = -0.20
 	supply_factor = -0.10
 	state_production_speed_rail_way_factor = 0.15
 }
@@ -16,24 +16,16 @@ JAP_pnr_operation_launched_modifier = {
 	supply_factor = JAP_pnr_operation_launched_supply_factor
 }
 
-#JAP_pnr_red_hands_modifier = {
-	#icon = GFX_idea_NOR_sivog
-
-	#industrial_capacity_factory = -0.10
-	#consumer_goods_factor = JAP_pnr_red_conspiracy_scaled_factor
-	#production_speed_buildings_factor = JAP_pnr_red_conspiracy_scaled_factor_negative
-	#local_resources_factor = JAP_pnr_red_conspiracy_scaled_factor_negative
-	#production_factory_max_efficiency_factor = JAP_pnr_red_conspiracy_scaled_factor_negative
-	#remove_trigger = { NOT = { has_country_flag = JAP_pnr_red_conspiracy_done } }
-#}
-
-JAP_pnr_relationship_with_provisional_government_modifier = {
-	icon = GFX_idea_JAP_Model_Colony
-	political_power_factor = JAP_pnr_relationship_with_provisional_government_political_power_factor
-	production_speed_buildings_factor = JAP_pnr_relationship_with_provisional_government_production_speed_buildings_factor
-	cic_to_overlord_factor = JAP_pnr_relationship_with_provisional_government_cic_to_overlord_factor
-	mic_to_overlord_factor = JAP_pnr_relationship_with_provisional_government_mic_to_overlord_factor
-	cic_construction_boost = JAP_pnr_relationship_with_provisional_government_cic_construction_boost
+JAP_pnr_continental_warfare_modifier = {
+	icon = GFX_decision_jap_conquer_china
+	attacker_modifier = yes
+	army_attack_factor = JAP.JAP_pnr_continental_warfare_attack_var
+	breakthrough_factor = JAP.JAP_pnr_continental_warfare_breakthrough_var
+	max_dig_in_factor = JAP.JAP_pnr_continental_warfare_dig_var
+	required_garrison_factor = JAP.JAP_pnr_continental_warfare_garrison_var
+	naval_invasion_penalty = JAP.JAP_pnr_continental_warfare_invasion_var
+	intel_network_gain_factor = JAP.JAP_pnr_continental_warfare_intel_var
+	planning_speed = JAP.JAP_pnr_continental_warfare_planning_var
 }
 
 JAP_pnr_lost_decade_nightmare_modifier = {

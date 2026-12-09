@@ -55,24 +55,137 @@ JAP_pnr_minseito_party_support_category = {
     JAP_pnr_set_the_publicity_machine_in_motion_decision = {
         icon = GFX_decision_radar
         visible = { check_variable = { JAP_pnr_publicity_machine_var > 0 } }
+        allowed = { always = no }
         available = {
             has_country_leader = { character = JAP_pnr_hamaguchi_osachi ruling_only = yes }
         }
         cost = @tier3_pp_cost
         days_remove = 28
+        days_re_enable = 0
         complete_effect = {
-            custom_effect_tooltip = {
-                tooltip = pnr_decision_limit_tt
-                DECISIONLIMIT = var:JAP_pnr_publicity_machine_var
-            }
+            add_popularity = { ideology = market_liberal popularity = 0.04 }
+            custom_effect_tooltip = JAP_pnr_publicity_machine_var_tt
             subtract_from_variable = { JAP_pnr_publicity_machine_var = 1 }
         }
         remove_effect = {
             custom_effect_tooltip = JAP_pnr_rm_influence_increase_var
             add_to_variable = { JAP_pnr_rm_influence_var = 1 }
+            hidden_effect = { country_event = JAP_pnr_midgame.52 }
+        }
+    }
+    JAP_pnr_cutting_non_productive_public_expenditure_decision = {
+        icon = GFX_decision_generic_healthcare
+        allowed = { always = no }
+        fire_only_once = yes
+        cost = @tier1_pp_cost
+        days_remove = 180
+        modifier = { political_power_gain = 0.40 }
+        complete_effect = {
+            custom_effect_tooltip = JAP_pnr_rm_angry_increase_var
+            add_to_variable = { JAP_pnr_rm_angry_var = 1 }
+            add_to_variable = { JAP_rm_finance_crisis_count_var = 1 }
+        }
+    }
+    JAP_pnr_raise_interest_rates_decision = {
+        icon = GFX_decision_gre_paying_ifc_debt
+        allowed = { always = no }
+        fire_only_once = yes
+        cost = @tier1_pp_cost
+        days_remove = 180
+        modifier = {
+            political_power_gain = 0.20
+            consumer_goods_factor = -0.15
+        }
+        complete_effect = {
+            custom_effect_tooltip = JAP_pnr_rm_angry_increase_var
+            add_to_variable = { JAP_pnr_rm_angry_var = 1 }
+            add_to_variable = { JAP_rm_finance_crisis_count_var = 1 }
+        }
+    }
+    JAP_pnr_advancing_industrial_downsizing_decision = {
+        icon = GFX_decision_generic_factory
+        allowed = { always = no }
+        fire_only_once = yes
+        cost = @tier1_pp_cost
+        days_remove = 180
+        modifier = {
+            political_power_gain = 0.20
+            industrial_capacity_factory = 0.15
+        }
+        complete_effect = {
+            custom_effect_tooltip = JAP_pnr_rm_angry_increase_var
+            add_to_variable = { JAP_pnr_rm_angry_var = 1 }
+            add_to_variable = { JAP_rm_finance_crisis_count_var = 1 }
+        }
+    }
+
+    JAP_pnr_countdown_of_american_strike_decision = {
+        icon = GFX_decision_generic_inflation
+        allowed = { always = no }
+        selectable_mission = no
+        days_mission_timeout = 21
+		is_good = no
+        available = { 
+            custom_trigger_tooltip = {
+                tooltip = JAP_pnr_countdown_of_american_strike_decision_tt
+                check_variable = { JAP_rm_finance_crisis_count_var < 1 }
+            }
+        }
+        timeout_effect = {
+            custom_effect_tooltip = JAP_pnr_rm_angry_increase_var
+            add_to_variable = { JAP_pnr_rm_angry_var = 1 }
+            subtract_from_variable = { JAP_rm_finance_crisis_count_var = 1 }
+            if = {
+                limit = { check_variable = { JAP_rm_finance_crisis_count_var > 0 } }
+                activate_mission = JAP_pnr_countdown_of_american_strike_decision
+            }
+            else = {
+                hidden_effect = { country_event = { id = JAP_pnr_midgame.78 days = 1 } }
+            }
+        }
+    }
+    JAP_pnr_reverse_our_economy_policy_decision = {
+        icon = GFX_decision_hand_palm_down
+        allowed = { always = no }
+        fire_only_once = yes
+        days_remove = 14
+        modifier = { consumer_goods_factor = 0.10 }
+        remove_effect = {
+            subtract_from_variable = { JAP_rm_finance_crisis_count_var = 1 }
+        }
+    }
+    ### BAD END ###
+    JAP_pnr_rm_great_crash_coming_decision = {
+        icon = GFX_decision_generic_inflation
+        allowed = { always = no }
+        available = { hidden_trigger = { always = no } }
+        state_target = yes
+        on_map_mode = map_and_decisions_view
+        selectable_mission = yes
+        cost = @tier5_pp_cost
+        is_good = no
+        fire_only_once = yes
+        days_mission_timeout = 35
+        timeout_effect = {
+            log = "[GetLogRoot][GetLogFrom]: Decision timeout JAP_pnr_rm_great_crash_state_mission"
+            FROM = {
+                remove_building = { type = infrastructure level = 1 }
+                decrease_state_category_by_one_level = yes
+            }
+            hidden_effect = { country_event = { id = JAP_pnr_midgame.86 days = 8 } }
+        }
+        complete_effect = {
+            add_stability = 0.02
         }
     }
 ### Our Ambitions ###
+    JAP_pnr_full_suffrage_for_women = {
+        icon = GFX_decision_generic_speech
+        allowed = { always = no }
+        cost = @tier5_pp_cost
+        fire_only_once = yes
+        days_remove = 180
+    }
 }
 
 JAP_pnr_seiyukai_party_support_category = {

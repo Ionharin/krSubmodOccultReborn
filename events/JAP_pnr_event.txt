@@ -907,18 +907,14 @@ country_event = { # 立宪民政党：宪政常道的守卫
     option = { # 擎炬火，向未来。
         name = JAP_pnr_normal.7.a
         ai_chance = { factor = 1 }
-        JAP_pnr_election_ensure_projected_results = yes
-        add_to_variable = {
-		    var = JAP_pnr_election_party_seats^7
-		    value = -5
-		    tooltip = JAP_pnr_election_party_7_tt
-	    }
-		add_to_variable = {
-		    var = JAP_pnr_election_party_seats^6
-		    value = 5
-		    tooltip = JAP_pnr_election_party_6_tt
-	    }
-        JAP_pnr_election_refresh_projected_changes = yes
+        add_to_variable = { JAP_pnr_election_party_true_factor^6 = 1 }
+        if = {
+            limit = { has_government = social_conservative }
+            custom_effect_tooltip = pnr_election_force_anti_wings_tt
+        }
+        else = {
+            custom_effect_tooltip = pnr_election_force_we_are_follow_wave_tt
+        }
     }
 }
 
@@ -934,35 +930,8 @@ country_event = { # 国民同盟：科学经济，科学指令
     option = { # 强有力的国家之手会解决所有问题。
         name = JAP_pnr_normal.8.a
         ai_chance = { factor = 1 }
-            if = {
-				limit = { check_variable = { JAP_pnr_election_party_seats^7 > JAP_pnr_election_party_seats^6 } }
-				JAP_pnr_election_ensure_projected_results = yes
-				add_to_variable = {
-					var = JAP_pnr_election_party_seats^8
-					value = 5
-					tooltip = JAP_pnr_election_party_8_tt
-				}
-				add_to_variable = {
-					var = JAP_pnr_election_party_seats^7
-					value = -5
-					tooltip = JAP_pnr_election_party_7_tt
-				}
-				JAP_pnr_election_refresh_projected_changes = yes
-			}
-			else = {
-				JAP_pnr_election_ensure_projected_results = yes
-				add_to_variable = {
-					var = JAP_pnr_election_party_seats^8
-					value = 5
-					tooltip = JAP_pnr_election_party_8_tt
-				}
-				add_to_variable = {
-					var = JAP_pnr_election_party_seats^6
-					value = -5
-					tooltip = JAP_pnr_election_party_6_tt
-				}
-				JAP_pnr_election_refresh_projected_changes = yes
-			}
+        custom_effect_tooltip = pnr_election_force_national_wings_tt
+        add_to_variable = { JAP_pnr_election_party_true_factor^8 = 1 }
     }
 }
 
@@ -978,18 +947,14 @@ country_event = { # 政友会的金元攻势
     option = { # 这符合民主吗？
         name = JAP_pnr_normal.9.a
         ai_chance = { factor = 1 }
-        JAP_pnr_election_ensure_projected_results = yes
-        add_to_variable = {
-		    var = JAP_pnr_election_party_seats^7
-		    value = 5
-		    tooltip = JAP_pnr_election_party_7_tt
-	    }
-		add_to_variable = {
-		    var = JAP_pnr_election_party_seats^6
-		    value = -5
-		    tooltip = JAP_pnr_election_party_6_tt
-	    }
-        JAP_pnr_election_refresh_projected_changes = yes
+        add_to_variable = { JAP_pnr_election_party_true_factor^7 = 1 }
+        if = {
+            limit = { has_government = social_conservative }
+            custom_effect_tooltip = pnr_election_force_we_are_follow_wave_tt
+        }
+        else = {
+            custom_effect_tooltip = pnr_election_force_anti_wings_tt
+        }
     }
 }
 
@@ -1642,7 +1607,7 @@ country_event = { # 三浦国中生事件
         custom_effect_tooltip = tooltip_white_line
         custom_effect_tooltip = pnr_red_conspiracy_decrease_5_tt
         subtract_from_variable = { JAP_pnr_red_conspiracy_strength = 5 }
-        JAP_pnr_update_red_conspiracy_modifier_values = yes
+        JAP_pnr_check_red_conspiracy_threshold_events = yes
         hidden_effect = {
             country_event = { id = JAP_pnr_jpc.3 days = 5 }
         }
@@ -1732,7 +1697,7 @@ country_event = { # 赤旗报
         custom_effect_tooltip = pnr_red_conspiracy_add_5_tt
         add_to_variable = { JAP_pnr_red_conspiracy_strength = 5 }
         clamp_variable = { var = JAP_pnr_red_conspiracy_strength max = 100 min = 0 }
-        JAP_pnr_update_red_conspiracy_modifier_values = yes
+        JAP_pnr_check_red_conspiracy_threshold_events = yes
     }
 }
 
@@ -1753,7 +1718,7 @@ country_event = { # 安久公司骚乱
         custom_effect_tooltip = pnr_red_conspiracy_decrease_5_tt
         subtract_from_variable = { JAP_pnr_red_conspiracy_strength = 5 }
         clamp_variable = { var = JAP_pnr_red_conspiracy_strength max = 100 min = 0 }
-        JAP_pnr_update_red_conspiracy_modifier_values = yes
+        JAP_pnr_check_red_conspiracy_threshold_events = yes
         hidden_effect = { country_event = { id = JAP_pnr_jpc.8 days = 15 random_hours = 3 } }
     }
     option = { # 这事政府可不好出面，快给内田先生准备些伴手礼。
@@ -1799,7 +1764,7 @@ country_event = { # 桃色争议
         custom_effect_tooltip = pnr_red_conspiracy_add_5_tt
         add_to_variable = { JAP_pnr_red_conspiracy_strength = 5 }
         clamp_variable = { var = JAP_pnr_red_conspiracy_strength max = 100 min = 0 }
-        JAP_pnr_update_red_conspiracy_modifier_values = yes
+        JAP_pnr_check_red_conspiracy_threshold_events = yes
         hidden_effect = {
             country_event = { id = JAP_pnr_jpc.7 days = 12 random_hours = 8 }
             if = {
@@ -1840,7 +1805,7 @@ country_event = { # 横须贺工厂怠工事件
         custom_effect_tooltip = pnr_red_conspiracy_add_10_tt
         add_to_variable = { JAP_pnr_red_conspiracy_strength = 10 }
         clamp_variable = { var = JAP_pnr_red_conspiracy_strength max = 100 min = 0 }
-        JAP_pnr_update_red_conspiracy_modifier_values = yes
+        JAP_pnr_check_red_conspiracy_threshold_events = yes
         hidden_effect = { country_event = { id = JAP_pnr_jpc.11 days = 7 random_days = 1 } }
     }
     option = { # 我们可赌不起，给古市工厂长放长假。
@@ -1852,7 +1817,7 @@ country_event = { # 横须贺工厂怠工事件
         custom_effect_tooltip = pnr_red_conspiracy_decrease_5_tt
         add_to_variable = { JAP_pnr_red_conspiracy_strength = -5 }
         clamp_variable = { var = JAP_pnr_red_conspiracy_strength max = 100 min = 0 }
-        JAP_pnr_update_red_conspiracy_modifier_values = yes
+        JAP_pnr_check_red_conspiracy_threshold_events = yes
         hidden_effect = { country_event = { id = JAP_pnr_jpc.11 days = 7 random_days = 1 } }
     }
 }
@@ -1873,7 +1838,7 @@ country_event = { # 片山潜被袭击
         custom_effect_tooltip = pnr_red_conspiracy_add_10_tt
         add_to_variable = { JAP_pnr_red_conspiracy_strength = 10 }
         clamp_variable = { var = JAP_pnr_red_conspiracy_strength max = 100 min = 0 }
-        JAP_pnr_update_red_conspiracy_modifier_values = yes
+        JAP_pnr_check_red_conspiracy_threshold_events = yes
         hidden_effect = {
             country_event = { id = JAP_pnr_jpc.9 days = 14 random_hours = 5 }
         }
@@ -1896,7 +1861,7 @@ country_event = { # 日本无产党的诞生
         custom_effect_tooltip = pnr_red_conspiracy_add_10_tt
         add_to_variable = { JAP_pnr_red_conspiracy_strength = 10 }
         clamp_variable = { var = JAP_pnr_red_conspiracy_strength max = 100 min = 0 }
-        JAP_pnr_update_red_conspiracy_modifier_values = yes
+        JAP_pnr_check_red_conspiracy_threshold_events = yes
         set_party_name = {
 			ideology = syndicalist
 			long_name = JAP_pnr_nihon_musanto
@@ -1943,7 +1908,7 @@ country_event = { # 社会大众党呼吁正视现状
         custom_effect_tooltip = pnr_red_conspiracy_decrease_10_tt
         add_to_variable = { JAP_pnr_red_conspiracy_strength = -10 }
         clamp_variable = { var = JAP_pnr_red_conspiracy_strength max = 100 min = 0 }
-        JAP_pnr_update_red_conspiracy_modifier_values = yes      
+        JAP_pnr_check_red_conspiracy_threshold_events = yes      
     }
 }
 
@@ -1960,9 +1925,10 @@ country_event = { # 局势降温？
         name = JAP_pnr_jpc.11.a
         ai_chance = { factor = 1 }
         add_political_power = 15
+        custom_effect_tooltip = pnr_red_conspiracy_decrease_5_tt
         add_to_variable = { JAP_pnr_red_conspiracy_strength = -5 }
         clamp_variable = { var = JAP_pnr_red_conspiracy_strength max = 100 min = 0 }
-        JAP_pnr_update_red_conspiracy_modifier_values = yes
+        JAP_pnr_check_red_conspiracy_threshold_events = yes
     }
 }
 
@@ -2097,7 +2063,7 @@ news_event = { # 民政党延续立宪政治
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_news.2" }
     title = JAP_pnr_news.2.t
     desc = JAP_pnr_news.2.desc
-    picture = GFX_JAP_pnr_news_2
+    picture = GFX_report_event_pnr_rikken_minseito_news
     is_triggered_only = yes
     major = yes
 	trigger = { wants_world_news = yes }
@@ -3799,7 +3765,7 @@ country_event = { # 五一五事件
     }
     title = JAP_pnr_earlygame.25.t
     desc = JAP_pnr_earlygame.25.desc
-    picture = GFX_report_event_RUS_gun
+    picture = GFX_report_event_pnr_JAP_sumo_0
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
@@ -4839,16 +4805,16 @@ country_event = { # 进步带来繁荣
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_earlygame.62" }
     title = JAP_pnr_earlygame.62.t
     desc = JAP_pnr_earlygame.62.desc
-    picture = GFX_JAP_pnr_earlygame_62
+    picture = GFX_report_event_pnr_JAP_osachi_1
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 为了进步与自由的理念。
         name = JAP_pnr_earlygame.62.a
         ai_chance = { factor = 1 }
-        add_popularity = { ideology = social_conservative popularity = 0.05 }
+        add_popularity = { ideology = market_liberal popularity = 0.05 }
         set_country_flag = pnr_rikken_minseito_government_flag
-        set_variable = { JAP_pnr_rm_influence_var = 2 }
+        set_variable = { JAP_pnr_rm_influence_var = 1 }
         set_variable = { JAP_pnr_rm_angry_var = 0 }
         set_variable = { JAP_pnr_publicity_machine_var = 3 }
         hidden_effect = {
@@ -6030,15 +5996,20 @@ country_event = { # 狮子宰相迈入帝国议会
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.51" }
     title = JAP_pnr_midgame.51.t
     desc = JAP_pnr_midgame.51.desc
-    picture = GFX_JAP_pnr_midgame_51
+    picture = GFX_report_event_pnr_JAP_osachi_0
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 且看狮王如何带领狮群。
         name = JAP_pnr_midgame.51.a
         ai_chance = { factor = 1 }
-        hidden_effect = { country_event = { id = JAP_pnr_midgame.53 days = 21 } }
-        unlock_decision_category_tooltip = 
+        unlock_decision_category_tooltip = JAP_pnr_minseito_party_support_category
+        activate_targeted_decision = { decision = JAP_pnr_set_the_publicity_machine_in_motion_decision target = JAP }
+        hidden_effect = {
+            country_event = { id = JAP_pnr_midgame.53 days = 12 }
+            country_event = { id = JAP_pnr_midgame.54 days = 25 }
+            country_event = { id = JAP_pnr_midgame.73 days = 120 }
+        }
     }
 }
 
@@ -6047,13 +6018,15 @@ country_event = { # 首相的风采
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.52" }
     title = JAP_pnr_midgame.52.t
     desc = JAP_pnr_midgame.52.desc
-    picture = GFX_JAP_pnr_midgame_52
+    picture = GFX_report_event_pnr_JAP_osachi_2
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 权宜之计。
         name = JAP_pnr_midgame.52.a
         ai_chance = { factor = 1 }
+        add_stability = 0.05
+        custom_effect_tooltip = JAP_pnr_rm_influence_increase_var
     }
 }
 
@@ -6062,13 +6035,14 @@ country_event = { # 《视线盲点》
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.53" }
     title = JAP_pnr_midgame.53.t
     desc = JAP_pnr_midgame.53.desc
-    picture = GFX_JAP_pnr_midgame_53
+    picture = GFX_report_event_pnr_JAP_minseito_meeting_1
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 他们在伤感什么？
         name = JAP_pnr_midgame.53.a
         ai_chance = { factor = 1 }
+        add_popularity = { ideology = market_liberal popularity = 0.02 }
     }
 }
 
@@ -6077,17 +6051,28 @@ country_event = { # 《向全国国民诉说》
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.54" }
     title = JAP_pnr_midgame.54.t
     desc = JAP_pnr_midgame.54.desc
-    picture = GFX_JAP_pnr_midgame_54
+    picture = GFX_report_event_pnr_JAP_osachi_2
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 太精彩了！
         name = JAP_pnr_midgame.54.a
         ai_chance = { factor = 1 }
+        add_stability = 0.05
+        custom_effect_tooltip = JAP_pnr_rm_influence_increase_var
+        add_to_variable = { JAP_pnr_rm_influence_var = 1 }
+        hidden_effect = {
+            country_event = { id = JAP_pnr_midgame.57 days = 10 }
+        }
     }
     option = { # 但那些连矿石收音机都没有的人呢？
         name = JAP_pnr_midgame.54.b
         ai_chance = { factor = 1 }
+        add_stability = 0.05
+        add_political_power = 20
+        hidden_effect = {
+            country_event = { id = JAP_pnr_midgame.57 days = 10 }
+        }
     }
 }
 
@@ -6096,13 +6081,22 @@ country_event = { # 向奢侈品开战！
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.55" }
     title = JAP_pnr_midgame.55.t
     desc = JAP_pnr_midgame.55.desc
-    picture = GFX_JAP_pnr_midgame_55
+    picture = GFX_report_event_pnr_JAP_osachi_7
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 良药苦口利于病。
         name = JAP_pnr_midgame.55.a
         ai_chance = { factor = 1 }
+        custom_effect_tooltip = JAP_pnr_midgame.55.a_tt
+        custom_effect_tooltip = tooltip_white_line
+        activate_targeted_decision = { decision = JAP_pnr_cutting_non_productive_public_expenditure_decision target = JAP }
+        activate_targeted_decision = { decision = JAP_pnr_raise_interest_rates_decision target = JAP }
+        activate_targeted_decision = { decision = JAP_pnr_advancing_industrial_downsizing_decision target = JAP }
+        set_variable = { JAP_rm_finance_crisis_count_var = 3 }
+        hidden_effect = {
+            country_event = { id = JAP_pnr_midgame.58 days = 8 random_days = 6 }
+        }
     }
 }
 
@@ -6111,21 +6105,30 @@ country_event = { # 帝国农会的诋毁
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.56" }
     title = JAP_pnr_midgame.56.t
     desc = JAP_pnr_midgame.56.desc
-    picture = GFX_JAP_pnr_midgame_56
+    picture = GFX_report_event_JAP_rice_farmers
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 无需在意，只是一群烦人的苍蝇。
         name = JAP_pnr_midgame.56.a
         ai_chance = { factor = 1 }
+        add_stability = -0.03
+        custom_effect_tooltip = pnr_land_reform_pp_decrease_tt
+		add_to_variable = { JAP_land_reform_pp_1 = -10 }
+        add_to_variable = { JAP_land_reform_pp_2 = -10 }
+        add_to_variable = { JAP_land_reform_pp_3 = -10 }
     }
     option = { # 问问他们的编辑有没有兴趣来银座“考察”。
         name = JAP_pnr_midgame.56.b
         ai_chance = { factor = 1 }
+        add_political_power = -15
+        add_popularity = { ideology = market_liberal popularity = 0.03 }
     }
     option = { # 这些住在城市里的家伙肯定不止靠收地租过活。
         name = JAP_pnr_midgame.56.c
         ai_chance = { factor = 1 }
+        add_political_power = -15
+        add_stability = 0.05
     }
 }
 
@@ -6134,13 +6137,19 @@ country_event = { # 在无线电波背后
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.57" }
     title = JAP_pnr_midgame.57.t
     desc = JAP_pnr_midgame.57.desc
-    picture = GFX_JAP_pnr_midgame_57
+    picture = GFX_report_event_pnr_JAP_nagai_ryutaro_portrait_1
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 我们未来可以单开一档广播节目。
         name = JAP_pnr_midgame.57.a
         ai_chance = { factor = 1 }
+        custom_effect_tooltip = available_political_advisor
+		show_ideas_tooltip = JAP_pnr_nagai_ryutaro_advisor_idea
+        hidden_effect = {
+            country_event = { id = JAP_pnr_midgame.55 days = 12 }
+            JAP_pnr_nagai_ryutaro = { set_nationality = JAP }
+        }
     }
 }
 
@@ -6149,13 +6158,24 @@ country_event = { # 值得信赖的精英
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.58" }
     title = JAP_pnr_midgame.58.t
     desc = JAP_pnr_midgame.58.desc
-    picture = GFX_JAP_pnr_midgame_58
+    picture = GFX_report_event_pnr_JAP_junnosuke_inoue_1
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 世界在智者的笔尖旋转。
         name = JAP_pnr_midgame.58.a
         ai_chance = { factor = 1 }
+        if = {
+            limit = { JAP_pnr_inoue_junnosuke = { is_hired_as_advisor = yes } }
+            add_political_power = 100
+        }
+        else = {
+            activate_advisor = JAP_pnr_inoue_junnosuke_advisor_idea
+        }
+        hidden_effect = {
+            country_event = { id = JAP_pnr_midgame.59 days = 19 }
+            country_event = { id = JAP_pnr_midgame.67 days = 7 }
+        }
     }
 }
 
@@ -6164,13 +6184,26 @@ country_event = { # 召开产业合理化会议
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.59" }
     title = JAP_pnr_midgame.59.t
     desc = JAP_pnr_midgame.59.desc
-    picture = GFX_JAP_pnr_midgame_59
+    picture = GFX_report_event_pnr_JAP_textile_industry
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 优胜劣汰是资本市场的底层逻辑。
         name = JAP_pnr_midgame.59.a
         ai_chance = { factor = 1 }
+        custom_effect_tooltip = {
+			localization_key = tooltip_modify_dynmod
+			DYNMOD = JAP_pnr_city_priority_0_modifier
+		}
+        add_to_variable = {
+			var = JAP_pnr_cp_building_slots_var
+			value = 1
+			tooltip = MODIFIER_LOCAL_BUILDING_SLOTS_tt
+		}
+		force_update_dynamic_modifier = yes
+        hidden_effect = {
+            country_event = { id = JAP_pnr_midgame.60 days = 12 }
+        }
     }
 }
 
@@ -6179,13 +6212,22 @@ country_event = { # 透透气
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.60" }
     title = JAP_pnr_midgame.60.t
     desc = JAP_pnr_midgame.60.desc
-    picture = GFX_JAP_pnr_midgame_60
+    picture = GFX_report_event_pnr_JAP_zaibatsu
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # “既然彼此是同志，可要加油一起挣扎啊。”  
         name = JAP_pnr_midgame.60.a
         ai_chance = { factor = 1 }
+        if = {
+            limit = { NOT = { has_country_flag = pnr_zaibatsu_government_flag } }
+            custom_effect_tooltip = JAP_pnr_midgame.60.a_tt
+        }
+        custom_effect_tooltip = JAP_pnr_rm_angry_increase_var
+        add_to_variable = { JAP_pnr_rm_angry_var = 1 }
+        hidden_effect = {
+            country_event = { id = JAP_pnr_midgame.71 days = 20 }
+        }
     }
 }
 
@@ -6194,13 +6236,19 @@ country_event = { # 透过商店橱窗所见
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.61" }
     title = JAP_pnr_midgame.61.t
     desc = JAP_pnr_midgame.61.desc
-    picture = GFX_JAP_pnr_midgame_61
+    picture = GFX_report_event_pnr_JAP_woman_2
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 我记不住这么多东西，但总之繁荣到来了！
         name = JAP_pnr_midgame.61.a
         ai_chance = { factor = 1 }
+        add_stability = 0.04
+        custom_effect_tooltip = JAP_pnr_rm_influence_increase_var
+        add_to_variable = { JAP_pnr_rm_influence_var = 1 }
+        hidden_effect = {
+            country_event = { id = JAP_pnr_midgame.62 days = 17 }
+        }
     }
 }
 
@@ -6209,13 +6257,17 @@ country_event = { # 如果市场越自由
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.62" }
     title = JAP_pnr_midgame.62.t
     desc = JAP_pnr_midgame.62.desc
-    picture = GFX_JAP_pnr_midgame_62
+    picture = GFX_report_event_pnr_JAP_junnosuke_inoue_2
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 那么国民就越富有。
         name = JAP_pnr_midgame.62.a
         ai_chance = { factor = 1 }
+        hidden_effect = {
+            country_event = { id = JAP_pnr_midgame.74 days = 18 }
+            country_event = { id = JAP_pnr_midgame.63 days = 7 }
+        }
     }
 }
 
@@ -6224,13 +6276,17 @@ country_event = { # 数据在变好……
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.63" }
     title = JAP_pnr_midgame.63.t
     desc = JAP_pnr_midgame.63.desc
-    picture = GFX_JAP_pnr_midgame_63
+    picture = GFX_report_event_JAP_economy_building
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 我们一直在赢！
         name = JAP_pnr_midgame.63.a
         ai_chance = { factor = 1 }
+        add_popularity = { ideology = market_liberal popularity = 0.03 }
+        hidden_effect = {
+            country_event = { id = JAP_pnr_midgame.64 days = 9 }
+        }
     }
 }
 
@@ -6239,13 +6295,16 @@ country_event = { # ……但社会好像有点奇怪
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.64" }
     title = JAP_pnr_midgame.64.t
     desc = JAP_pnr_midgame.64.desc
-    picture = GFX_JAP_pnr_midgame_64
+    picture = GFX_report_event_JAP_crowd
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 这只是杞人忧天，对吧……
         name = JAP_pnr_midgame.64.a
         ai_chance = { factor = 1 }
+        hidden_effect = {
+            country_event = { id = JAP_pnr_midgame.65 days = 13 random_days = 5 }
+        }
     }
 }
 
@@ -6254,17 +6313,21 @@ country_event = { # 《怎么办？我们的繁荣》
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.65" }
     title = JAP_pnr_midgame.65.t
     desc = JAP_pnr_midgame.65.desc
-    picture = GFX_JAP_pnr_midgame_65
+    picture = GFX_report_event_pnr_JAP_nichirin_kafee
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 我们的繁荣怎么办？[JAP.GetLeader]首相？
         name = JAP_pnr_midgame.65.a
         ai_chance = { factor = 1 }
+        custom_effect_tooltip = JAP_pnr_rm_angry_increase_var
+        add_to_variable = { JAP_pnr_rm_angry_var = 1 }
     }
     option = { # 不要慌，快想点办法！
         name = JAP_pnr_midgame.65.b
         ai_chance = { factor = 1 }
+        add_political_power = -30
+        country_event = { id = JAP_pnr_midgame.66 days = 12 }
     }
 }
 
@@ -6273,21 +6336,25 @@ country_event = { # 《狮子首相自称和猫合不来》
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.66" }
     title = JAP_pnr_midgame.66.t
     desc = JAP_pnr_midgame.66.desc
-    picture = GFX_JAP_pnr_midgame_66
+    picture = GFX_report_event_pnr_JAP_osachi_6
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 我想养只猫，[JAP.GetLeader]首相，猫很可爱。
         name = JAP_pnr_midgame.66.a
         ai_chance = { factor = 1 }
+        add_stability = 0.02
     }
     option = { # 我想养条狗，[JAP.GetLeader]首相，狗很忠诚。
         name = JAP_pnr_midgame.66.b
         ai_chance = { factor = 1 }
+        add_war_support = 0.02
     }
     option = { # 我想养只狮子，[JAP.GetLeader]首相，这样你就不会乱出主意了。
         name = JAP_pnr_midgame.66.c
         ai_chance = { factor = 1 }
+        custom_effect_tooltip = JAP_pnr_rm_angry_increase_var
+        add_to_variable = { JAP_pnr_rm_angry_var = 1 }
     }
 }
 
@@ -6296,7 +6363,7 @@ country_event = { # 党内的共产党经济学密教
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.67" }
     title = JAP_pnr_midgame.67.t
     desc = JAP_pnr_midgame.67.desc
-    picture = GFX_JAP_pnr_midgame_67
+    picture = GFX_report_event_pnr_JAP_konoe_article
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
@@ -6315,13 +6382,18 @@ country_event = { # 市场，你怎么了？
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.68" }
     title = JAP_pnr_midgame.68.t
     desc = JAP_pnr_midgame.68.desc
-    picture = GFX_JAP_pnr_midgame_68
+    picture = GFX_report_event_pnr_JAP_junnosuke_inoue_1
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 意外之灾。
         name = JAP_pnr_midgame.68.a
         ai_chance = { factor = 1 }
+        custom_effect_tooltip = JAP_pnr_rm_angry_increase_var
+        add_to_variable = { JAP_pnr_rm_angry_var = 1 }
+        hidden_effect = {
+            country_event = { id = JAP_pnr_midgame.72 days = 3 }
+        }
     }
 }
 
@@ -6330,7 +6402,7 @@ country_event = { # 我们要工资
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.69" }
     title = JAP_pnr_midgame.69.t
     desc = JAP_pnr_midgame.69.desc
-    picture = GFX_JAP_pnr_midgame_69
+    picture = GFX_report_event_JAP_news
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
@@ -6345,13 +6417,16 @@ country_event = { # 临时产业合理局
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.70" }
     title = JAP_pnr_midgame.70.t
     desc = JAP_pnr_midgame.70.desc
-    picture = GFX_JAP_pnr_midgame_70
+    picture = GFX_report_event_pnr_JAP_junnosuke_inoue_1
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 要秉持斯巴达精神！
         name = JAP_pnr_midgame.70.a
         ai_chance = { factor = 1 }
+        hidden_effect = {
+            country_event = { id = JAP_pnr_midgame.76 days = 15 }
+        }
     }
 }
 
@@ -6360,17 +6435,27 @@ country_event = { # 劳动报国运动
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.71" }
     title = JAP_pnr_midgame.71.t
     desc = JAP_pnr_midgame.71.desc
-    picture = GFX_JAP_pnr_midgame_71
+    picture = GFX_report_event_JAP_politician
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 我们必须强力推行政府支出削减！
         name = JAP_pnr_midgame.71.a
         ai_chance = { factor = 1 }
+        add_popularity = { ideology = market_liberal popularity = -0.03 }
+        set_country_flag = JAP_rm_choose_cut_off_gov_flag
+        hidden_effect = {
+            country_event = { id = JAP_pnr_midgame.81 days = 61 random_days = 10 }
+        }
     }
     option = { # 还是从社会身上想想办法吧……
         name = JAP_pnr_midgame.71.b
         ai_chance = { factor = 1 }
+        add_stability = -0.02
+        set_country_flag = JAP_rm_choose_cut_off_society_flag
+        hidden_effect = {
+            country_event = { id = JAP_pnr_midgame.69 days = 61 random_days = 10 }
+        }
     }
 }
 
@@ -6379,13 +6464,17 @@ country_event = { # 恐慌蔓延
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.72" }
     title = JAP_pnr_midgame.72.t
     desc = JAP_pnr_midgame.72.desc
-    picture = GFX_JAP_pnr_midgame_72
+    picture = GFX_report_event_JAP_news
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 做事注意点！掉墨缺字处已标记，如果再这样就要扣钱！
         name = JAP_pnr_midgame.72.a
         ai_chance = { factor = 1 }
+        add_political_power = -5
+        hidden_effect = {
+            country_event = { id = JAP_pnr_midgame.70 days = 6 }
+        }
     }
 }
 
@@ -6394,17 +6483,28 @@ country_event = { # 我的钱更值钱了！
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.73" }
     title = JAP_pnr_midgame.73.t
     desc = JAP_pnr_midgame.73.desc
-    picture = GFX_JAP_pnr_midgame_73
+    picture = GFX_report_event_pnr_JAP_nagai_ryutaro_portrait_1
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 我能买更多东西！
         name = JAP_pnr_midgame.73.a
         ai_chance = { factor = 1 }
+        custom_effect_tooltip = JAP_pnr_rm_influence_increase_var
+        add_to_variable = { JAP_pnr_rm_influence_var = 1 }
+        hidden_effect = {
+            country_event = { id = JAP_pnr_midgame.75 days = 8 }
+            country_event = { id = JAP_pnr_midgame.61 days = 22 }
+        }
     }
     option = { # 我请问井上大藏大臣，我们是不是处在另一场松平定信改革中？
         name = JAP_pnr_midgame.73.b
         ai_chance = { factor = 1 }
+        add_political_power = 15
+        hidden_effect = {
+            country_event = { id = JAP_pnr_midgame.75 days = 8 }
+            country_event = { id = JAP_pnr_midgame.61 days = 22 }
+        }
     }
 }
 
@@ -6413,17 +6513,22 @@ country_event = { # 异常劳动纠纷
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.74" }
     title = JAP_pnr_midgame.74.t
     desc = JAP_pnr_midgame.74.desc
-    picture = GFX_JAP_pnr_midgame_74
+    picture = GFX_report_event_JAP_crowd
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 解雇你们是应该的，吃我的大警棍吧！
         name = JAP_pnr_midgame.74.a
         ai_chance = { factor = 1 }
+        add_stability = -0.03
+        custom_effect_tooltip = JAP_pnr_rm_angry_increase_var
+        add_to_variable = { JAP_pnr_rm_angry_var = 1 }
     }
     option = { # 怎么能睁眼说瞎话随便解雇工人呢？
         name = JAP_pnr_midgame.74.b
         ai_chance = { factor = 1 }
+        add_political_power = -10
+        add_to_variable = { JAP_rm_finance_crisis_count_var = 1 }
     }
 }
 
@@ -6432,17 +6537,22 @@ country_event = { # 是啊，吃什么？
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.75" }
     title = JAP_pnr_midgame.75.t
     desc = JAP_pnr_midgame.75.desc
-    picture = GFX_JAP_pnr_midgame_75
+    picture = GFX_report_event_JAP_rice_farmers
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 帝国农会要造反？
         name = JAP_pnr_midgame.75.a
         ai_chance = { factor = 1 }
+        custom_effect_tooltip = JAP_pnr_rm_angry_increase_var
+        add_to_variable = { JAP_pnr_rm_angry_var = 1 }
+        add_to_variable = { JAP_rm_finance_crisis_count_var = 1 }
     }
     option = { # 只要首相发表维持稳定的演讲，一切都会好起来的！
         name = JAP_pnr_midgame.75.b
         ai_chance = { factor = 1 }
+        add_political_power = -10
+        add_to_variable = { JAP_rm_finance_crisis_count_var = 1 }
     }
 }
 
@@ -6451,17 +6561,25 @@ country_event = { # 美利坚冲击
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.76" }
     title = JAP_pnr_midgame.76.t
     desc = JAP_pnr_midgame.76.desc
-    picture = GFX_JAP_pnr_midgame_76
+    picture = GFX_report_event_JAP_diet
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 当然，我们会用尽一切办法应对。
         name = JAP_pnr_midgame.76.a
         ai_chance = { factor = 1 }
+        activate_mission = JAP_pnr_countdown_of_american_strike_decision
+        hidden_effect = {
+            country_event = { id = JAP_pnr_midgame.77 days = 11 }
+        }
     }
     option = { # 没错，我们会尽力安抚国民情绪。
         name = JAP_pnr_midgame.76.b
         ai_chance = { factor = 1 }
+        activate_mission = JAP_pnr_countdown_of_american_strike_decision
+        hidden_effect = {
+            country_event = { id = JAP_pnr_midgame.77 days = 11 }
+        }
     }
 }
 
@@ -6470,21 +6588,37 @@ country_event = { # 执政党的噩梦
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.77" }
     title = JAP_pnr_midgame.77.t
     desc = JAP_pnr_midgame.77.desc
-    picture = GFX_JAP_pnr_midgame_77
+    picture = GFX_report_event_pnr_JAP_osachi_6
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 钱没有，警棍也没有。让时间抚平一切吧。
         name = JAP_pnr_midgame.77.a
         ai_chance = { factor = 1 }
+        add_stability = -0.03
+        custom_effect_tooltip = JAP_pnr_rm_angry_increase_var
+        add_to_variable = { JAP_pnr_rm_angry_var = 1 }
+        hidden_effect = {
+            country_event = { id = JAP_pnr_midgame.82 days = 17 }
+        }
     }
     option = { # 这些都是很坏的行为，必须教训他们。
         name = JAP_pnr_midgame.77.b
         ai_chance = { factor = 1 }
+        add_political_power = -10
+        custom_effect_tooltip = JAP_pnr_rm_angry_increase_var
+        add_to_variable = { JAP_pnr_rm_angry_var = 1 }
+        hidden_effect = {
+            country_event = { id = JAP_pnr_midgame.82 days = 17 }
+        }
     }
     option = { # [JAP.GetLeader]首相应该首先稳住人们的情绪。
         name = JAP_pnr_midgame.77.c
         ai_chance = { factor = 1 }
+        add_political_power = -25
+        hidden_effect = {
+            country_event = { id = JAP_pnr_midgame.82 days = 17 }
+        }
     }
 }
 
@@ -6493,17 +6627,39 @@ country_event = { # 最终冲击！
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.78" }
     title = JAP_pnr_midgame.78.t
     desc = JAP_pnr_midgame.78.desc
-    picture = GFX_JAP_pnr_midgame_78
+    picture = GFX_report_event_pnr_JAP_osachi_1
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 抓好船舷，我们要落地了！
         name = JAP_pnr_midgame.78.a
         ai_chance = { factor = 1 }
+        add_popularity = { ideology = market_liberal popularity = 0.03 }
+        hidden_effect = {
+            set_temp_variable = { JAP_pnr_rm_angry_increase_temp_var = JAP_pnr_rm_angry_increase_var }
+            if = {
+                limit = { check_variable = { JAP_pnr_rm_influence_increase_var < JAP_pnr_rm_angry_increase_temp_var } }
+                country_event = { id = JAP_pnr_midgame.80 days = 9 }
+            }
+            else = {
+                country_event = { id = JAP_pnr_midgame.79 days = 9 }
+            }
+        }
     }
     option = { # 如果船散架了，我就去辞职去三菱当顾问。
         name = JAP_pnr_midgame.78.b
         ai_chance = { factor = 1 }
+        add_political_power = 25
+        hidden_effect = {
+            set_temp_variable = { JAP_pnr_rm_angry_increase_temp_var = JAP_pnr_rm_angry_increase_var }
+            if = {
+                limit = { check_variable = { JAP_pnr_rm_influence_increase_var < JAP_pnr_rm_angry_increase_temp_var } }
+                country_event = { id = JAP_pnr_midgame.80 days = 9 }
+            }
+            else = {
+                country_event = { id = JAP_pnr_midgame.79 days = 9 }
+            }
+        }
     }
 }
 
@@ -6512,13 +6668,17 @@ country_event = { # 经济正在好转
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.79" }
     title = JAP_pnr_midgame.79.t
     desc = JAP_pnr_midgame.79.desc
-    picture = GFX_JAP_pnr_midgame_79
+    picture = GFX_report_event_JAP_economy_building
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 我们撑过去了！
         name = JAP_pnr_midgame.79.a
         ai_chance = { factor = 1 }
+        add_stability = -0.05
+        hidden_effect = {
+            country_event = { id = JAP_pnr_midgame.89 days = 21 }
+        }
     }
 }
 
@@ -6527,13 +6687,17 @@ country_event = { # 早上八点二十二分
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.80" }
     title = JAP_pnr_midgame.80.t
     desc = JAP_pnr_midgame.80.desc
-    picture = GFX_JAP_pnr_midgame_80
+    picture = GFX_report_event_JAP_economy_building
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 现在一切都回到了1926年……
         name = JAP_pnr_midgame.80.a
         ai_chance = { factor = 1 }
+        add_stability = 0.05
+        hidden_effect = {
+            country_event = { id = JAP_pnr_midgame.85 days = 13 }
+        }
     }
 }
 
@@ -6542,17 +6706,21 @@ country_event = { # 警员的职业病
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.81" }
     title = JAP_pnr_midgame.81.t
     desc = JAP_pnr_midgame.81.desc
-    picture = GFX_JAP_pnr_midgame_81
+    picture = GFX_report_event_JAP_officer_phone
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 额……要不只削减中高级官吏薪俸吧。
         name = JAP_pnr_midgame.81.a
         ai_chance = { factor = 1 }
+        add_political_power = 20
+        add_to_variable = { JAP_rm_finance_crisis_count_var = 1 }
     }
     option = { # 不想干就滚！
         name = JAP_pnr_midgame.81.b
         ai_chance = { factor = 1 }
+        add_stability = -0.05
+        add_political_power = 50
     }
 }
 
@@ -6561,17 +6729,29 @@ country_event = { # “我们正处在波涛汹涌处”
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.82" }
     title = JAP_pnr_midgame.82.t
     desc = JAP_pnr_midgame.82.desc
-    picture = GFX_JAP_pnr_midgame_82
+    picture = GFX_report_event_pnr_JAP_osachi_2
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 只要你是日本人，就能挺过去！
         name = JAP_pnr_midgame.82.a
         ai_chance = { factor = 1 }
+        add_political_power = -20
+        add_stability = 0.02
+        custom_effect_tooltip = JAP_pnr_rm_influence_increase_var
+        add_to_variable = { JAP_pnr_rm_influence_var = 1 }
+        hidden_effect = {
+            country_event = { id = JAP_pnr_midgame.84 days = 9 }
+        }
     }
     option = { # 我们什么都没听到，因为我们根本买不起收音机。
         name = JAP_pnr_midgame.82.b
         ai_chance = { factor = 1 }
+        custom_effect_tooltip = JAP_pnr_rm_angry_increase_var
+        add_to_variable = { JAP_pnr_rm_angry_var = 1 }
+        hidden_effect = {
+            country_event = { id = JAP_pnr_midgame.84 days = 9 }
+        }
     }
 }
 
@@ -6580,13 +6760,19 @@ country_event = { # 《节约从我做起：[JAP.GetLeader]谈勤俭》
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.83" }
     title = JAP_pnr_midgame.83.t
     desc = JAP_pnr_midgame.83.desc
-    picture = GFX_JAP_pnr_midgame_83
+    picture = GFX_report_event_pnr_JAP_osachi_7
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 保持勤俭，这是重要的美德。
         name = JAP_pnr_midgame.83.a
         ai_chance = { factor = 1 }
+        add_stability = 0.05
+        custom_effect_tooltip = JAP_pnr_rm_influence_increase_var
+        add_to_variable = { JAP_pnr_rm_influence_var = 1 }
+        hidden_effect = {
+            country_event = { id = JAP_pnr_midgame.71 days = 20 }
+        }
     }
 }
 
@@ -6595,13 +6781,14 @@ country_event = { # 电波无法到达之地
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.84" }
     title = JAP_pnr_midgame.84.t
     desc = JAP_pnr_midgame.84.desc
-    picture = GFX_JAP_pnr_midgame_84
+    picture = GFX_report_event_pnr_JAP_peasant
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 但希望只能换来背叛。
         name = JAP_pnr_midgame.84.a
         ai_chance = { factor = 1 }
+        add_popularity = { ideology = market_liberal popularity = -0.02 }
     }
 }
 
@@ -6610,13 +6797,18 @@ country_event = { # 大崩溃时代
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.85" }
     title = JAP_pnr_midgame.85.t
     desc = JAP_pnr_midgame.85.desc
-    picture = GFX_JAP_pnr_midgame_85
+    picture = GFX_report_event_pnr_JAP_financial_crisis
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 繁荣正在崩塌，我所描绘的一切都在走向毁灭……
         name = JAP_pnr_midgame.85.a
         ai_chance = { factor = 1 }
+        add_stability = -0.10
+        every_controlled_state = {
+            limit = { is_core_of = ROOT }
+            ROOT = { activate_targeted_decision = { target = PREV decision = JAP_pnr_rm_great_crash_coming_decision } }
+        }
     }
 }
 
@@ -6627,11 +6819,19 @@ country_event = { # 金缮之术
     desc = JAP_pnr_midgame.86.desc
     picture = GFX_report_event_pnr_JAP_osachi_assassinated
     is_triggered_only = yes
+    fire_only_once = yes
     hidden = no
     timeout_days = 14
     option = { # “请向原敬问好！”
         name = JAP_pnr_midgame.86.a
         ai_chance = { factor = 1 }
+        add_political_power = -25
+        effect_tooltip = { JAP_pnr_hamaguchi_osachi = { kill_character = yes } }
+        hidden_effect = {
+            retire_character = JAP_pnr_hamaguchi_osachi
+            JAP_pnr_inoue_junnosuke = { promote_character = market_liberal_subtype }
+            country_event = { id = JAP_pnr_midgame.87 days = 7 }
+        }
     }
 }
 
@@ -6640,13 +6840,16 @@ country_event = { # 井上准之助代理首相职务
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.87" }
     title = JAP_pnr_midgame.87.t
     desc = JAP_pnr_midgame.87.desc
-    picture = GFX_JAP_pnr_midgame_87
+    picture = GFX_report_event_pnr_JAP_junnosuke_inoue_1
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 所以紧缩结束了？耶！
         name = JAP_pnr_midgame.87.a
         ai_chance = { factor = 1 }
+        hidden_effect = {
+            country_event = { id = JAP_pnr_midgame.88 days = 31 random_days = 14 }
+        }
     }
 }
 
@@ -6655,13 +6858,20 @@ country_event = { # 为什么是那个时刻？
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.88" }
     title = JAP_pnr_midgame.88.t
     desc = JAP_pnr_midgame.88.desc
-    picture = GFX_JAP_pnr_midgame_88
+    picture = GFX_report_event_pnr_JAP_junnosuke_inoue_1
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 听上去似乎很有道理，但好像又有点怪。
         name = JAP_pnr_midgame.88.a
         ai_chance = { factor = 1 }
+        add_stability = 0.03
+        add_to_variable = {
+			var = JAP_congress_authority_initial_mult_var
+			value = 0.10
+			tooltip = JAP_congress_authority_initial_mult_var_change_tt
+		}
+		JAP_congress_update_initial_authority = yes
     }
 }
 
@@ -6670,13 +6880,17 @@ country_event = { # 狮子宰相稳住全局
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.89" }
     title = JAP_pnr_midgame.89.t
     desc = JAP_pnr_midgame.89.desc
-    picture = GFX_JAP_pnr_midgame_89
+    picture = GFX_report_event_pnr_JAP_osachi_4
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 我说过了，坚持到底就会得到“报酬”。
         name = JAP_pnr_midgame.89.a
         ai_chance = { factor = 1 }
+        add_political_power = 35
+        hidden_effect = {
+            country_event = { id = JAP_pnr_midgame.90 days = 31 random_days = 14 }
+        }
     }
 }
 
@@ -6685,13 +6899,20 @@ country_event = { # 许诺，进步，与繁荣
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_midgame.90" }
     title = JAP_pnr_midgame.90.t
     desc = JAP_pnr_midgame.90.desc
-    picture = GFX_JAP_pnr_midgame_90
+    picture = GFX_report_event_pnr_JAP_osachi_3
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
     option = { # 我已乘上七福神之舟。
         name = JAP_pnr_midgame.90.a
         ai_chance = { factor = 1 }
+        add_stability = 0.10
+        add_to_variable = {
+			var = JAP_congress_authority_initial_mult_var
+			value = 0.20
+			tooltip = JAP_congress_authority_initial_mult_var_change_tt
+		}
+		JAP_congress_update_initial_authority = yes
     }
 }
 
@@ -7983,7 +8204,7 @@ country_event = { # 自己人
         activate_targeted_decision = { target = ETS decision = JAP_pnr_ets_yunshu_huangjin_decision }
         activate_targeted_decision = { target = ETS decision = JAP_pnr_ets_cong_kabuer_tigong_wuqi_decision }
         activate_targeted_decision = { target = ETS decision = JAP_pnr_ets_tigong_jinji_jiekuan_decision }
-        ETS = { country_event = japan_foreign_events.8 days = 3 }
+        ETS = { country_event = { id = japan_foreign_events.8 days = 3 } }
         if = {
             limit = { has_completed_focus = JAP_pnr_siege_of_the_ottomans }
             activate_targeted_decision = { target = ETS decision = JAP_pnr_ets_chiyuan_tongbao_minzu_decision }
@@ -8727,14 +8948,14 @@ country_event = { # Merdeka
     option = { # 而呼号的风将把音符带到你的耳朵里。
         name = JAP_pnr_military_events.33.a
         ai_chance = { factor = 1 }
-        trigger = { INS = { exists = yes } }
+        trigger = { INS = { exists = no } }
         set_variable = { JAP_pnr_kd_events^9 = 0 }
         JAP_pnr_pan_asia_progress_var_increase_defeat_effect = yes
     }
     option = { # 命运将那支白花收作报酬。
         name = JAP_pnr_military_events.33.b
         ai_chance = { factor = 1 }
-        trigger = { INS = { exists = no } }
+        trigger = { INS = { exists = yes } }
         set_variable = { JAP_pnr_kd_events^9 = 0 }
         JAP_pnr_pan_asia_point_var_increase_win_effect = yes
     }
@@ -12392,7 +12613,7 @@ country_event = { # 直奉通车会谈破裂：[FNG.GetNameDef]离席
         if = {
             limit = { tag = JAP }
             custom_effect_tooltip = jap_pnr_chinese_diplomancy_result_var_increase_tt
-            add_to_variable = { jap_pnr_chinese_diplomancy_result_var = 15 }
+            add_to_variable = { jap_pnr_chinese_diplomancy_result_var = 10 }
         }
         hidden_effect = {
             FNG = {
@@ -12430,7 +12651,7 @@ country_event = { # 直奉通车会谈破裂：[QIE.GetNameDef]离席
         if = {
             limit = { tag = JAP }
             custom_effect_tooltip = jap_pnr_chinese_diplomancy_result_var_increase_tt
-            add_to_variable = { jap_pnr_chinese_diplomancy_result_var = 15 }
+            add_to_variable = { jap_pnr_chinese_diplomancy_result_var = 10 }
         }
         hidden_effect = {
             FNG = { clr_country_flag = pnr_is_target_of_negotiation_sincerity_flag }
@@ -12592,18 +12813,20 @@ country_event = { # 日本提议签订互不侵犯条约
                 factor = 4
             }
         }
-        diplomatic_relation = {
-			country = JAP
-			relation = non_aggression_pact
-			active = yes
-		}
-		JAP = {
+        JAP = {
 			diplomatic_relation = {
 				country = RUS
 				relation = non_aggression_pact
 				active = yes
 			}
 		}
+        RUS = {
+                diplomatic_relation = {
+                country = JAP
+                relation = non_aggression_pact
+                active = yes
+            }
+        }
         hidden_effect = {
             JAP = { country_event = { id = JAP_pnr_foreign_events.502 days = 3 } }
         }
@@ -12899,7 +13122,7 @@ country_event = { # 赤化华族丑闻
         custom_effect_tooltip = pnr_red_conspiracy_add_5_tt
         add_to_variable = { JAP_pnr_red_conspiracy_strength = 5 }
         clamp_variable = { var = JAP_pnr_red_conspiracy_strength max = 100 min = 0 }
-        JAP_pnr_update_red_conspiracy_modifier_values = yes
+        JAP_pnr_check_red_conspiracy_threshold_events = yes
     }
 }
 
