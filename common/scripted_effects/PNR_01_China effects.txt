@@ -281,7 +281,7 @@ QIE_wushan_enable_nine_ding_recovery_decisions = {
 	}
 }
 
-FNG_JAP_mech_add_time_effect = { # For Japanese: also sync JAP_pnr_doubts_about_zhang_mission
+FNG_JAP_mech_add_time_effect = { 
 	FNG = {
 		add_days_mission_timeout = {
 			mission = FNG_japanese_patience_runs_thin_mission
@@ -292,6 +292,90 @@ FNG_JAP_mech_add_time_effect = { # For Japanese: also sync JAP_pnr_doubts_about_
 		add_days_mission_timeout = {
 			mission = JAP_pnr_doubts_about_zhang_mission
 			days = FNG_JAP_days_temp_var
+		}
+	}
+}
+
+AST_puppet_setup = {
+	hidden_effect = {
+		AST = {
+			if = {
+				limit = { NOT = { is_in_faction_with = ENT } }
+				AST_become_republic = yes
+				AST_thomas_blamey = { retire = yes }
+				AST_leslie_morshead = { retire = yes }
+				AST_herbert_lloyd = { retire = yes }
+			}
+			else = {
+				AST_remove_republic = yes
+				AST_thomas_blamey = { set_nationality = PREV }
+				AST_leslie_morshead = { set_nationality = PREV }
+				AST_herbert_lloyd = { set_nationality = PREV }
+			}
+			if = {
+				limit = { has_democratic_government = yes }
+				remove_ideas = AST_new_unrest
+			}
+			if = {
+				limit = {
+					OR = {
+						has_socialist_government = no
+						NOT = { has_government = paternal_autocrat }
+					}
+				}
+				remove_ideas = {
+					AST_army_purged
+					AST_army_loyal
+					AST_social_reforms_1
+					AST_social_reforms_2
+				}
+				if = {
+					limit = { NOT = { has_government = paternal_autocrat } }
+					remove_ideas = {
+						AST_army_fortress
+						AST_AFM_economy_1
+						AST_AFM_economy_2
+					}
+				}
+				else = {
+					remove_ideas = {
+						AST_anderson_doctrine_idea
+						AST_ASRC_lar_idea
+						AST_ASRC_idea
+						AST_totalist_economy_idea
+						AST_uob_advisors_idea
+					}
+				}
+			}
+			if = {
+				limit = { NOT = { has_government = national_populist } }
+				remove_ideas = {
+					AST_new_guard_military_1
+					AST_new_guard_military_2
+					AST_new_guard_economy_1
+					AST_new_guard_economy_2
+					AST_rising_power
+				}
+			}
+			if = {
+				limit = { NOT = { is_in_faction_with = ENT } }
+				remove_ideas = AST_british_advisors_idea
+			}
+		}
+	}
+	if = {
+		limit = { AST = { is_subject_of = JAP } }
+		AST = {
+			set_cosmetic_tag = AST_pnr_country_cosmetic_tag
+			add_ideas = AST_pnr_country_is_our_origin_name_idea
+			SSI = {
+				AST_pnr_douglas_nicholls = {
+					set_nationality = AST
+					promote_character = social_democrat_subtype
+				}
+			} 
+			set_politics = { ruling_party = social_democrat elections_allowed = no }
+			set_political_party = { ideology = social_democrat popularity = 0.66 }
 		}
 	}
 }

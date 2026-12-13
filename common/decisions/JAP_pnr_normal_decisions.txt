@@ -1227,33 +1227,26 @@ JAP_pnr_shanghai_strike_category = { #1936.2 ANQ support
 			allowed = { always = no }
 			priority = 90
 			visible = {
+				has_global_flag = pnr_sencond_sino_nippon_war_start_flag
 				LEC = {
 					exists = yes
-					NOT = { is_ally_with = JAP }
+					OR = {
+						NOT = { has_government = national_populist }
+						is_ally_with = JAP
+					}
 				}
 			}
-			available = {
-				has_war = no
-			}
-			cost = 30
+			available = { has_war_with = CHN }
+			cost = 20
 			days_remove = 49
 			fire_only_once = yes
 			complete_effect = {
-				LEC = { country_event = LEC_pnr_foreign.4 }
+				LEC = { country_event = { id = LEC_pnr_foreign.4 hours = 7 } }
 			}
 			remove_effect = {
 				create_wargoal = {
 					type = annex_everything
 					target = LEC
-				}
-				custom_effect_tooltip = tooltip_white_line
-				every_other_country = {
-					limit = {
-						LEC_is_legation_council_member = yes
-						has_guaranteed = LEC
-						is_valid_peace_target = yes
-					}
-					country_event = japan_foreign_events.90
 				}
 			}
 		}

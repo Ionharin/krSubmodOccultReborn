@@ -76,20 +76,23 @@ country_event = { # [FROM.GetNameDef]正策划颠覆[LEC.GetName]
                 has_government = national_populist
                 add = -30
             }
-            modifier = {
-                has_government = national_populist
-                add = -30
-            }
         }
-
+        every_other_country = {
+			limit = {
+				LEC_is_legation_council_member = yes
+				has_guaranteed = LEC
+				is_valid_peace_target = yes
+			}
+			country_event = japan_foreign_events.90
+		}
     }
     option = { # 我们现在就卷铺盖各回各家。
         name = LEC_pnr_foreign.4.b
         ai_chance = {
-            base = 70
+            base = 60
             modifier = {
                 has_government = paternal_autocrat
-                add = -70
+                add = -60
             }
         }
     }
