@@ -1,0 +1,162 @@
+add_namespace = GEA_limiting_war
+
+country_event = { # [GEA.GetName]的最后通牒
+    id = GEA_limiting_war.1
+    immediate = { log = "[GetDateText]: [Root.GetName]: event GEA_limiting_war.1" }
+    title = GEA_limiting_war.1.t
+    desc = GEA_limiting_war.1.desc
+    picture = GFX_report_event_GEA_coltroops
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 德国人？保卫和平？你们有当搞笑艺人的潜质。
+        name = GEA_limiting_war.1.a
+        ai_chance = { factor = 1 }
+        trigger = { tag = JAP }
+        add_opinion_modifier = {
+            target = GEA
+			modifier = KR_displeased
+        }
+    }
+    option = { # 时机已至……
+        name = GEA_limiting_war.1.b
+        ai_chance = { factor = 1 }
+        trigger = { NOT = { tag = JAP } }
+        add_war_support = 0.03
+    }
+}
+
+country_event = { # [GEA.GetName]封锁[JAP.GetName]
+    id = GEA_limiting_war.2
+    immediate = { log = "[GetDateText]: [Root.GetName]: event GEA_limiting_war.2" }
+    title = GEA_limiting_war.2.t
+    desc = GEA_limiting_war.2.desc
+    picture = GFX_report_event_GEA_carrier
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 德意志的力量，德意志的和平！
+        name = GEA_limiting_war.2.a
+        ai_chance = { factor = 1 }
+        # 和平前先记下要移交的领土（和平后控制权会还给日本）
+        clear_array = GEA_limiting_war_handover_states
+        for_each_scope_loop = {
+            array = japanese_oversea_lands
+            if = {
+                limit = {
+                    is_controlled_by = ROOT
+                    is_owned_by = JAP
+                }
+                add_to_array = { array = ROOT.GEA_limiting_war_handover_states value = THIS }
+            }
+        }
+        limiting_war_peace_out = yes
+        hidden_effect = { GEA_limiting_war_restore_japan_effect = yes }
+        limiting_war_re_add_to_old_faction = yes
+        limiting_war_clear_begonia_leaf_variables = yes
+        # 移交对象：正在与日本作战的中国阵营领袖
+        if = {
+            limit = {
+                any_other_country = {
+                    is_chinese_tag = yes
+                    is_faction_leader = yes
+                    has_war_with = JAP
+                }
+            }
+            random_other_country = {
+                limit = {
+                    is_chinese_tag = yes
+                    is_faction_leader = yes
+                    has_war_with = JAP
+                }
+                country_event = { id = GEA_limiting_war.4 hours = 2 }
+            }
+        }
+        else = {
+            clear_array = GEA_limiting_war_handover_states
+        }
+    }
+}
+
+country_event = { # [GEA.GetName]撤军
+    id = GEA_limiting_war.3
+    immediate = { log = "[GetDateText]: [Root.GetName]: event GEA_limiting_war.3" }
+    title = GEA_limiting_war.3.t
+    desc = GEA_limiting_war.3.desc
+    picture = GFX_report_event_GEA_falkenhausen
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 帝国主义者吞下苦果！
+        name = GEA_limiting_war.3.a
+        ai_chance = { factor = 1 }
+        trigger = { tag = JAP }
+        add_war_support = 0.10
+    }
+    option = { # 短视的[GER.GetSecondInCommand]必将付出代价……
+        name = GEA_limiting_war.3.b
+        ai_chance = { factor = 1 }
+        trigger = { tag = GEA }
+        add_war_support = -0.10
+    }
+}
+
+country_event = { # [GEA.GetName]将控制区移交给我们
+    id = GEA_limiting_war.4
+    immediate = { log = "[GetDateText]: [Root.GetName]: event GEA_limiting_war.4" }
+    title = GEA_limiting_war.4.t
+    desc = GEA_limiting_war.4.desc
+    picture = GFX_report_event_GEA_falkenhausen
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 这是个好事。
+        name = GEA_limiting_war.4.a
+        ai_chance = { factor = 1 }
+        for_each_scope_loop = { # FROM = GEA
+            array = FROM.GEA_limiting_war_handover_states
+            if = {
+                limit = { is_owned_by = JAP }
+                transfer_state_to = ROOT
+            }
+        }
+        FROM = { clear_array = GEA_limiting_war_handover_states }
+    }
+}
+
+country_event = { # [GEA.GetName]寻求和解
+    id = GEA_limiting_war.5
+    immediate = { log = "[GetDateText]: [Root.GetName]: event GEA_limiting_war.5" }
+    title = GEA_limiting_war.5.t
+    desc = GEA_limiting_war.5.desc
+    picture = GFX_report_event_GEA_coltroops
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 7
+    option = { # 现在还不是时候。
+        name = GEA_limiting_war.5.a
+        ai_chance = { factor = 1 }
+        add_timed_idea = { idea = PNR_war_reparations days = 365 }
+    }
+    option = { # 此时此刻和解？你莫不是在说笑吧。
+        name = GEA_limiting_war.5.b
+        ai_chance = { factor = 1 }
+        activate_targeted_decision = { decision = JAP_pnr_invade_country_decision target = GEA }
+    }
+}
+
+country_event = { # [JAP.GetName]崩溃
+    id = GEA_limiting_war.6
+    immediate = { log = "[GetDateText]: [Root.GetName]: event GEA_limiting_war.6" }
+    title = GEA_limiting_war.6.t
+    desc = GEA_limiting_war.6.desc
+    picture = GFX_report_event_GEA_carrier
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 接下来就是中国的位置了……
+        name = GEA_limiting_war.6.a
+        ai_chance = { factor = 1 }
+        add_war_support = 0.10
+    }
+}

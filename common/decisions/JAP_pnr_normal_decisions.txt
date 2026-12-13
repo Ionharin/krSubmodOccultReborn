@@ -1172,16 +1172,19 @@ JAP_pnr_shanghai_strike_category = { #1936.2 ANQ support
 			icon = GFX_decision_generic_political_address
 			allowed = { always = no }
 			priority = 90
-			available = {
-				has_war = no
+			visible = {
 				LEC = {
 					exists = yes
-					NOT = { has_country_flag = LEC_new_high_commissioner }
+					NOT = { has_government = national_populist }
 				}
+			}
+			available = {
+				has_war = no
+				LEC = { has_war = no }
 			}
 			cost = 25
 			days_remove = 35
-			days_re_enable = 42
+			days_re_enable = 21
 			complete_effect = {
 				LEC = {
 					country_event =  LEC_pnr_foreign.1
@@ -1194,16 +1197,19 @@ JAP_pnr_shanghai_strike_category = { #1936.2 ANQ support
 			icon = GFX_decision_cash_flow
 			allowed = { always = no }
 			priority = 90
-			available = {
-				has_war = no
+			visible = {
 				LEC = {
 					exists = yes
-					NOT = { has_country_flag = LEC_new_high_commissioner }
+					NOT = { has_government = national_populist }
 				}
 			}
+			available = {
+				has_war = no
+				LEC = { has_war = no }
+			}
 			cost = 30
-			days_remove = 21
-			days_re_enable = 70
+			days_remove = 50
+			days_re_enable = 50
 			remove_effect = {
 				LEC = {
 					country_event =  LEC_pnr_foreign.2
@@ -1211,7 +1217,7 @@ JAP_pnr_shanghai_strike_category = { #1936.2 ANQ support
 					effect_tooltip = {
 						LEC_change_currency_reserves = yes
 						add_timed_idea = { idea = LEC_german_down days = 50 }
-						add_popularity = { ideology = social_liberal popularity = -0.01 }
+						add_popularity = { ideology = social_liberal popularity = -0.03 }
 					}
 				}
 			}
@@ -1253,16 +1259,20 @@ JAP_pnr_shanghai_strike_category = { #1936.2 ANQ support
 		}
 		JAP_pnr_jiang_tianjin_jiaoyu_CHN_decision = { #全新的夺取天津决议，在美国崩溃后的组合拳
 			icon = GFX_decision_hand_grab
-			#allowed = { always = no }
+			allowed = { always = no }
 			priority = 90
 			visible = {
 				OR = {
 					609 = { is_controlled_by_ROOT_or_ally = yes }
-					LEP = { has_government = national_populist }
+					LEC = { has_government = national_populist }
 				}
+				NOT = { has_global_flag = china_united }
 			}
 			available = {
-				CHN = { NOT = { has_war_with = var:609.owner } }
+				CHN = {
+					NOT = { has_war_with = var:609.owner }
+					NOT = { has_war_with = JAP }
+				}
 			}
 			cost = 0
 			fire_only_once = yes
@@ -1271,6 +1281,19 @@ JAP_pnr_shanghai_strike_category = { #1936.2 ANQ support
 				custom_effect_tooltip = if_they_accept_tt
 				effect_tooltip = { 609 = { transfer_state_to = CHN } }
 				custom_effect_tooltip = jap_pnr_chinese_diplomancy_result_var_increase_tt
+			}
+		}
+		JAP_pnr_ask_LEC_loyal_decision = { #如果是民粹直接变小弟或者吞
+			icon = GFX_decision_government
+			allowed = { tag = JAP }
+			priority = 90
+			visible = {
+				LEC = { has_government = national_populist }
+			}
+			cost = 15
+			fire_only_once = yes
+			complete_effect = {
+				JAP = { add_to_faction = LEC }
 			}
 		}
 		### 和 CHN（关内合法政府）的谈判与危机 ###
@@ -1765,6 +1788,18 @@ JAP_pnr_shanghai_strike_category = { #1936.2 ANQ support
 			allowed = { always = no }
 			days_remove = 28
 			cost = 10
+			fire_only_once = yes
+			visible = {
+				FROM = {
+					NOT = { is_in_faction_with = JAP }
+					NOT = { is_subject_of = JAP }
+				}
+			}
+			complete_effect = {
+				hidden_effect = {
+					set_truce = { target = FROM days = 28 }
+				}
+			}
 			remove_effect = {
 				if = {
 					limit = { has_guaranteed = FROM }
@@ -3649,6 +3684,7 @@ JAP_pnr_black_monday_development_category = {
 }
 
 JAP_pnr_guirendengche_qinglong_zaoqiu_catgory = {
+	### Support FNG Proxy War ###
 	JAP_pnr_doubts_about_zhang_mission = { # New Countdown for FNG-JAP
 		allowed = { always = no }
 		available = {
@@ -3703,6 +3739,118 @@ JAP_pnr_guirendengche_qinglong_zaoqiu_catgory = {
 		}
 		fixed_random_seed = no
 	}
+	FNG_JAP_pnr_contacted_with_fengtian_decision = {
+		icon = GFX_decision_eng_trade_unions_demand
+		cost = 40
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 100 #Higher Priority than Others
+				has_political_power > 100
+			}
+		}
+		days_remove = 21
+		priority = 100
+		allowed = { tag = JAP }
+		visible = {
+			has_active_mission = JAP_pnr_doubts_about_zhang_mission
+			has_completed_focus = JAP_pnr_support_fengtian_only
+		}
+		remove_effect = {
+			add_command_power = 40
+			FNG = { add_command_power = 20 }
+		}
+		fixed_random_seed = no
+	}
+	FNG_JAP_pnr_providing_military_training_decision = {
+		icon = GFX_decision_generic_protection
+		custom_cost_text = CP_15
+		custom_cost_trigger = { NOT = { command_power < 14.99 } }
+		ai_will_do = { base = 10 }
+		days_remove = 70
+		fire_only_once = yes
+		priority = 99
+		allowed = { always = no }
+		visible = {
+			has_active_mission = JAP_pnr_doubts_about_zhang_mission
+			has_completed_focus = JAP_pnr_support_fengtian_only
+		}
+		complete_effect = { hidden_effect = { add_command_power = -15 } }
+		remove_effect = {
+			FNG = {
+				custom_override_tooltip = {
+					tooltip = {
+						localization_key = tooltip_create_division_template
+						NAME = "Seian gun"
+						LINE_1 = {
+							localization_key = line_battalion_tt
+							NAME = infantry
+							ICON = GFX_unit_infantry_icon_small
+							COUNT = 9
+						}
+						LINE_2 = {
+							localization_key = support_battalion_tt
+							NAME = artillery
+							ICON = GFX_unit_artillery_icon_small
+						}
+					}
+					hidden_effect = {
+						if = {
+							limit = { has_template = "Seian gun" }
+							delete_unit_template_and_units = {
+								division_template = "Seian gun"
+								disband = no
+							}
+							#no cheating
+						}
+					}
+					division_template = {
+						name = "Seian gun"
+						priority = 0
+						is_locked = yes
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 0 y = 2 }
+							infantry = { x = 1 y = 0 }
+							infantry = { x = 1 y = 1 }
+							infantry = { x = 1 y = 2 }
+							infantry = { x = 2 y = 0 }
+							infantry = { x = 2 y = 1 }
+							infantry = { x = 2 y = 2 }
+							artillery_brigade = { x = 3 y = 0 }
+						}
+						support = {
+							rangers_support = {
+								x = 0
+								y = 0
+							}
+						}
+					}
+					611 = {
+						custom_override_tooltip = {
+							tooltip = {
+								localization_key = tooltip_spawn_units
+								COUNT = 2
+								TYPE = "Seian gun"
+							}
+							create_unit = {
+								division = "name = \"Seian gun\" division_template = \"Hutan Jun\" start_experience_factor = 0.4"
+								allow_spawning_on_enemy_provs = no
+								owner = ROOT
+							}
+							create_unit = {
+								division = "name = \"Seian gun\" division_template = \"Hutan Jun\" start_experience_factor = 0.4"
+								allow_spawning_on_enemy_provs = no
+								owner = ROOT
+							}
+						}
+					}
+				}
+			}
+		}
+		fixed_random_seed = no
+	}
 	FNG_JAP_pnr_rein_in_the_extremists = {
 		allowed = { tag = JAP }
 		visible = {
@@ -3733,7 +3881,13 @@ JAP_pnr_guirendengche_qinglong_zaoqiu_catgory = {
 				add_war_support = -0.05
 			}
 			effect_tooltip = {
-				FNG_JAP_mech_add_time_small_effect = yes
+				if = {
+					limit = { has_completed_focus = JAP_pnr_support_fengtian_only }
+					FNG_JAP_mech_add_time_medium_effect = yes
+				}
+				else = {
+					FNG_JAP_mech_add_time_small_effect = yes
+				}
 				FNG_JAP_investment_small = yes
 			}
 			set_country_flag = {
@@ -3776,7 +3930,10 @@ JAP_pnr_guirendengche_qinglong_zaoqiu_catgory = {
 		complete_effect = {
 			log = "[GetLogRoot]: Decision complete FNG_JAP_deploy_emergency_economic_aid"
 			effect_tooltip = {
-				FNG_JAP_mech_sub_time_medium_effect = yes
+				if = {
+					limit = { has_completed_focus = JAP_pnr_prepare_continental_warfare }
+					FNG_JAP_mech_sub_time_medium_effect = yes
+				}
 				FNG_JAP_investment_medium = yes
 				FNG = {
 					add_timed_idea = {
@@ -3839,7 +3996,10 @@ JAP_pnr_guirendengche_qinglong_zaoqiu_catgory = {
 				}
 			}
 			effect_tooltip = {
-				FNG_JAP_mech_sub_time_medium_effect = yes
+				if = {
+					limit = { has_completed_focus = JAP_pnr_prepare_continental_warfare }
+					FNG_JAP_mech_sub_time_medium_effect = yes
+				}
 				FNG_JAP_investment_medium = yes
 				FNG = {
 					add_equipment_to_stockpile = {
@@ -3862,6 +4022,46 @@ JAP_pnr_guirendengche_qinglong_zaoqiu_catgory = {
 				value = 1
 			}
 			FNG = { country_event = { id = fengtian_japan_mechanic_events.203 days = 1 } } #Japanese Sends Emergency Arms
+		}
+		fixed_random_seed = no
+	}
+	FNG_JAP_pnr_preparing_for_bombing_support_decision = {
+		icon = GFX_decision_bomber
+		custom_cost_text = CP_20
+		custom_cost_trigger = { NOT = { command_power < 19.99 } }
+		ai_will_do = {
+			base = 100
+			modifier = {
+				add = -100
+				has_country_flag = JAP_is_playing_FNG_JAP_minigame_flag
+			}
+		}
+		days_remove = 35
+		days_re_enable = 70
+		priority = 100
+		allowed = { tag = JAP }
+		visible = {
+			has_completed_focus = JAP_pnr_support_fengtian_only
+			has_active_mission = JAP_pnr_doubts_about_zhang_mission
+		}
+		complete_effect = {
+			hidden_effect = { add_command_power = -20 }
+		}
+		remove_effect = {
+			FNG = {
+				every_other_country = {
+					limit = {
+						is_chinese_tag = yes
+						has_war_with = FNG
+					}
+					add_timed_idea = { idea = JAP_pnr_support_bombing_idea days = 90 }
+				}
+			}
+			set_country_flag = {
+				flag = JAP_is_playing_FNG_JAP_minigame_flag
+				days = 60 #Ai will only do Philippines stuff every 60 days.
+				value = 1
+			}
 		}
 		fixed_random_seed = no
 	}
@@ -3940,7 +4140,10 @@ JAP_pnr_guirendengche_qinglong_zaoqiu_catgory = {
 				add_command_power = -50
 			}
 			effect_tooltip = {
-				FNG_JAP_mech_sub_time_medium_effect = yes
+				if = {
+					limit = { has_completed_focus = JAP_pnr_prepare_continental_warfare }
+					FNG_JAP_mech_sub_time_medium_effect = yes
+				}
 				FNG_JAP_investment_medium = yes
 				JAP_FNG_increase_reinforcements_to_FNG_effect = yes
 			}
@@ -4004,9 +4207,12 @@ JAP_pnr_guirendengche_qinglong_zaoqiu_catgory = {
 				effect_tooltip = {
 					FNG_JAP_investment_mega = yes
 				}
-				custom_effect_tooltip = if_they_refuse_tt
-				effect_tooltip = {
-					FNG_JAP_mech_sub_time_mega_effect = yes
+				if = {
+					limit = { has_completed_focus = JAP_pnr_prepare_continental_warfare }
+					custom_effect_tooltip = if_they_refuse_tt
+					effect_tooltip = {
+						FNG_JAP_mech_sub_time_mega_effect = yes
+					}
 				}
 				set_country_flag = JAP_has_sent_military_attache_to_the_continent
 			}
@@ -4127,249 +4333,7 @@ JAP_pnr_guirendengche_qinglong_zaoqiu_catgory = {
 			}
 		}
 		fixed_random_seed = no
-	}
-	### Support FNG Proxy War ###
-	FNG_JAP_pnr_contacted_with_fengtian_decision = {
-		icon = GFX_decision_eng_trade_unions_demand
-		cost = 40
-		ai_will_do = { base = 10 }
-		days_remove = 21
-		priority = 99
-		allowed = { tag = JAP }
-		visible = {
-			has_completed_focus = JAP_pnr_support_fengtian_only
-			hidden_trigger = {
-				NOT = { has_global_flag = china_united }
-			}
-		}
-		available = {
-			FNG = {
-				has_country_flag = FNG_preparing_war_of_national_reclamation
-				has_war = yes
-			}
-		}
-		remove_effect = {
-			add_command_power = 40
-			FNG = { add_command_power = 20 }
-		}
-		fixed_random_seed = no
-	}
-	FNG_JAP_pnr_provide_army_supplies_decision = {
-		icon = GFX_decision_generic_consumer_goods
-		custom_cost_text = CP_10
-		custom_cost_trigger = { NOT = { command_power < 9.99 } }
-		ai_will_do = { base = 10 }
-		days_remove = 35
-		days_re_enable = 70
-		priority = 99
-		allowed = { tag = JAP }
-		visible = {
-			has_completed_focus = JAP_pnr_support_fengtian_only
-			hidden_trigger = {
-				NOT = { has_global_flag = china_united }
-			}
-		}
-		available = {
-			FNG = {
-				has_country_flag = FNG_preparing_war_of_national_reclamation
-				has_war = yes
-			}
-		}
-		complete_effect = {
-			FNG = {
-				
-			}
-			effect_tooltip = {
-				FNG = {
-					send_equipment = { target = FNG type = infantry_equipment amount = 300 }
-					send_equipment = { target = FNG type = support_equipment amount = 100 }
-					send_equipment = { target = FNG type = artillery_equipment amount = 50 }
-				}
-			}
-			hidden_effect = { add_command_power = -10 }
-		}
-		fixed_random_seed = no
-	}
-	FNG_JAP_pnr_providing_military_training_decision = {
-		icon = GFX_decision_generic_protection
-		custom_cost_text = CP_15
-		custom_cost_trigger = { NOT = { command_power < 14.99 } }
-		ai_will_do = { base = 10 }
-		days_remove = 70
-		fire_only_once = yes
-		priority = 99
-		allowed = { tag = JAP }
-		visible = {
-			has_completed_focus = JAP_pnr_support_fengtian_only
-			hidden_trigger = {
-				NOT = { has_global_flag = china_united }
-			}
-		}
-		available = {
-			FNG = {
-				has_country_flag = FNG_preparing_war_of_national_reclamation
-				has_war = yes
-			}
-		}
-		complete_effect = { hidden_effect = { add_command_power = -15 } }
-		remove_effect = {
-			FNG = {
-				custom_override_tooltip = {
-					tooltip = {
-						localization_key = tooltip_create_division_template
-						NAME = "Seian gun"
-						LINE_1 = {
-							localization_key = line_battalion_tt
-							NAME = infantry
-							ICON = GFX_unit_infantry_icon_small
-							COUNT = 9
-						}
-						LINE_2 = {
-							localization_key = support_battalion_tt
-							NAME = artillery
-							ICON = GFX_unit_artillery_icon_small
-						}
-					}
-					hidden_effect = {
-						if = {
-							limit = { has_template = "Seian gun" }
-							delete_unit_template_and_units = {
-								division_template = "Seian gun"
-								disband = no
-							}
-							#no cheating
-						}
-					}
-					division_template = {
-						name = "Seian gun"
-						priority = 0
-						is_locked = yes
-						regiments = {
-							infantry = { x = 0 y = 0 }
-							infantry = { x = 0 y = 1 }
-							infantry = { x = 0 y = 2 }
-							infantry = { x = 1 y = 0 }
-							infantry = { x = 1 y = 1 }
-							infantry = { x = 1 y = 2 }
-							infantry = { x = 2 y = 0 }
-							infantry = { x = 2 y = 1 }
-							infantry = { x = 2 y = 2 }
-							artillery_brigade = { x = 3 y = 0 }
-						}
-						support = {
-							rangers_support = {
-								x = 0
-								y = 0
-							}
-						}
-					}
-					611 = {
-						custom_override_tooltip = {
-							tooltip = {
-								localization_key = tooltip_spawn_units
-								COUNT = 2
-								TYPE = "Seian gun"
-							}
-							create_unit = {
-								division = "name = \"Seian gun\" division_template = \"Hutan Jun\" start_experience_factor = 0.4"
-								allow_spawning_on_enemy_provs = no
-								owner = ROOT
-							}
-							create_unit = {
-								division = "name = \"Seian gun\" division_template = \"Hutan Jun\" start_experience_factor = 0.4"
-								allow_spawning_on_enemy_provs = no
-								owner = ROOT
-							}
-						}
-					}
-				}
-			}
-		}
-		fixed_random_seed = no
-	}
-	FNG_JAP_pnr_preparing_for_bombing_support_decision = {
-		icon = GFX_decision_bomber
-		custom_cost_text = CP_20
-		custom_cost_trigger = { NOT = { command_power < 19.99 } }
-		ai_will_do = { base = 10 }
-		days_remove = 35
-		days_re_enable = 70
-		priority = 99
-		allowed = { tag = JAP }
-		visible = {
-			has_completed_focus = JAP_pnr_support_fengtian_only
-			hidden_trigger = {
-				NOT = { has_global_flag = china_united }
-			}
-		}
-		available = {
-			FNG = {
-				has_country_flag = FNG_preparing_war_of_national_reclamation
-				has_war = yes
-			}
-		}
-		complete_effect = {
-			hidden_effect = { add_command_power = -20 }
-		}
-		remove_effect = {
-			FNG = {
-				every_other_country = {
-					limit = {
-						is_chinese_tag = yes
-						has_war_with = FNG
-					}
-					add_timed_idea = { idea = JAP_pnr_support_bombing_idea days = 90 }
-				}
-			}
-		}
-		fixed_random_seed = no
-	}
-	FNG_JAP_pnr_changing_into_military_uniform_decision = {
-		icon = GFX_decision_soldierly_discipline
-		custom_cost_text = CP_15
-		custom_cost_trigger = { NOT = { command_power < 14.99 } }
-		ai_will_do = { base = 10 }
-		days_remove = 70
-		days_re_enable = 70
-		priority = 99
-		allowed = { tag = JAP }
-		visible = {
-			has_completed_focus = JAP_pnr_support_fengtian_only
-			NOT = { has_idea = JAP_pnr_stand_with_fengtian_idea_2 }
-			hidden_trigger = {
-				NOT = { has_global_flag = china_united }
-			}
-		}
-		available = {
-			FNG = {
-				has_country_flag = FNG_preparing_war_of_national_reclamation
-				has_war = yes
-			}
-		}
-		complete_effect = {
-			hidden_effect = { add_command_power = -15 }
-		}
-		remove_effect = {
-			if = {
-				limit = { has_idea = JAP_pnr_stand_with_fengtian_idea_1 }
-				swap_ideas = {
-					remove_idea = JAP_pnr_stand_with_fengtian_idea_1
-					add_idea = JAP_pnr_stand_with_fengtian_idea_2
-				}
-			}
-			else_if = {
-				limit = { has_idea = JAP_pnr_stand_with_fengtian_idea }
-				swap_ideas = {
-					remove_idea = JAP_pnr_stand_with_fengtian_idea
-					add_idea = JAP_pnr_stand_with_fengtian_idea_1
-				}
-			}
-			else = {
-				add_ideas = JAP_pnr_stand_with_fengtian_idea
-			}
-		}
-		fixed_random_seed = no
-	}
+	}	
 	#### New Decisions for Collaboration ####
 	FNG_JAP_pnr_chuiku_operation = {
 		icon = GFX_decision_SWI_dismiss_council
@@ -5565,7 +5529,7 @@ JAP_pnr_asia_co_prosperity_sphere_category = { # Faction Decisions
 		visible = {
 			OR = {
 				has_completed_focus = JAP_pnr_the_new_order_of_aisa
-				has_completed_focus = JAP_pnr_suiheisha_calls_for_improvement_of_the_current_situation
+				has_completed_focus = JAP_pnr_greater_east_asia_economic_bureau
 			}
 			is_faction_leader = yes
 			NOT = { has_war_with = FROM }
@@ -5574,6 +5538,7 @@ JAP_pnr_asia_co_prosperity_sphere_category = { # Faction Decisions
 				is_in_faction = no
 				is_subject = no
 				has_socialist_government = no
+				has_war = no
 			}
 		}
 		available = {
@@ -5587,8 +5552,12 @@ JAP_pnr_asia_co_prosperity_sphere_category = { # Faction Decisions
 				has_socialist_government = no
 				is_asian_focused_tag = yes
 				is_chinese_tag = no
-				is_in_india = no
-				NOT = { tag = LEC }
+				NOT = {
+					tag = LEC
+					tag = HND
+					tag = PRF
+					tag = RAJ
+				}
 			}
 		}
 		custom_cost_trigger = { check_variable = { JAP_pnr_pan_asia_modifier_point_var > 0 } }
@@ -5608,12 +5577,16 @@ JAP_pnr_asia_co_prosperity_sphere_category = { # Faction Decisions
 		visible = {
 			is_faction_leader = yes
 			NOT = { has_war_with = FROM }
+			FROM = {
+				has_war = no
+				is_in_faction = no
+			}
 		}
 		available = {
 			has_global_flag = pnr_sencond_sino_nippon_war_start_flag
 			OR = {
 				has_completed_focus = JAP_pnr_the_new_order_of_aisa
-				has_completed_focus = JAP_pnr_suiheisha_calls_for_improvement_of_the_current_situation
+				has_completed_focus = JAP_pnr_greater_east_asia_economic_bureau
 			}
 			NOT = { GER = { has_guaranteed = FROM } }
 			NOT = { GEA = { has_guaranteed = FROM } }
@@ -5632,7 +5605,7 @@ JAP_pnr_asia_co_prosperity_sphere_category = { # Faction Decisions
 		ai_will_do = { base = 10000 }
 		complete_effect = {
 			log = "[GetLogRoot][GetLogFrom]: Decision complete JAP_pnr_free_invite_sombody_join_into_our_faction_decision"
-			FROM = { country_event = JAP_pnr_foreign_events.57 }
+			FROM = { country_event = { id = JAP_pnr_foreign_events.57 days = 3 } }
 		}
 		fixed_random_seed = no
 	}
@@ -5734,6 +5707,7 @@ JAP_pnr_asia_co_prosperity_sphere_category = { # Faction Decisions
 		allowed = { tag = JAP }
 		cost = 30
 		days_remove = 90
+		fire_only_once = yes
 		modifier = { consumer_goods_factor = 0.05 }
 		remove_effect = {
 			if = {

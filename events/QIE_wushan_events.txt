@@ -3520,14 +3520,19 @@ country_event = {
 		hidden_effect = {
 			for_each_scope_loop = {
 				array = FROM.countries_that_guaranteed_me_pre_limiting_war
-				FROM = {
+				if = { # THIS = guarantor, FROM = RUS (the guaranteed country)
+					limit = {
+						exists = yes
+						NOT = { has_war_with = FROM }
+					}
 					diplomatic_relation = {
-						country = PREV
+						country = FROM
 						relation = guarantee
 						active = yes
 					}
 				}
 			}
+			FROM = { clear_array = countries_that_guaranteed_me_pre_limiting_war }
 			FROM = {
 				if = {
 					limit = { has_country_flag = limiting_war_could_join_factions }

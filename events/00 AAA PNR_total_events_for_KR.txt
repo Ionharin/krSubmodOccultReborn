@@ -272,6 +272,34 @@ news_event = {
 ### FNG ###
 ###########
 
+country_event = { #Wu Wang Zai Ju
+	id = fengtian_events.79
+	title = fengtian_events.79.t
+	desc = fengtian_events.79.d
+	picture = GFX_report_event_CHN_five_colour_flag_gate_1
+
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	option = { #Read the text of the speech
+		log = "[GetLogInfo]: event fengtian_events.79 option fengtian_events.79.a"
+		name = fengtian_events.79.a
+		country_event = fengtian_events.282
+		ai_chance = { base = 0 }
+		hidden_effect = {
+			JAP = { country_event = { id = JAP_pnr_event.1 hours = 6 } }
+		}
+	}
+
+	option = { #Southern Reclamation is Inevitable!
+		log = "[GetLogInfo]: event fengtian_events.79 option fengtian_events.79.b"
+		name = fengtian_events.79.b
+		hidden_effect = {
+			JAP = { country_event = { id = JAP_pnr_event.1 hours = 6 } }
+		}
+	}
+}
+
 country_event = { #The Three Armies in China
 	id = fengtian_japan_mechanic_events.001
 	title = fengtian_japan_mechanic_events.001.t
@@ -286,6 +314,73 @@ country_event = { #The Three Armies in China
 		custom_effect_tooltip = fengtian_japan_mechanic_events.001.tt
 		unlock_decision_category_tooltip = JAP_pnr_guirendengche_qinglong_zaoqiu_catgory
 		set_country_flag = pnr_unlock_JAP_pnr_guirendengche_qinglong_zaoqiu_catgory
+	}
+}
+
+country_event = { #Tensions in Manchuria
+	id = fengtian_japan_mechanic_events.002
+	title = fengtian_japan_mechanic_events.002.t
+	desc = fengtian_japan_mechanic_events.002.d
+	picture = GFX_report_event_JAP_revolt
+
+	is_triggered_only = yes #Triggered by [ON ACTION] on_war_relation_added
+
+	major = yes
+	fire_for_sender = yes
+	show_major = {
+		OR = {
+			is_tag_in_china_area = yes
+			tag = JAP
+			original_tag = GEA
+			any_home_area_neighbor_country = {
+				is_tag_in_china_area = yes
+				is_owner_neighbor_of = ROOT
+			}
+		}
+	}
+
+	trigger = {
+		NOT = { FNG_JAP_hostile = yes }
+	}
+
+	option = {
+		log = "[GetLogInfo]: event fengtian_japan_mechanic_events.002 option fengtian_japan_mechanic_events.002.a"
+		name = fengtian_japan_mechanic_events.002.a #When you play the game of thrones, you win or you die.
+		custom_effect_tooltip = fengtian_japan_mechanic_events.002.tt #Warn everyone what will happen if Zhang fails to win
+		if = {
+			limit = { tag = FNG }
+			#Do these both FNG side so they are synched
+			activate_mission = FNG_japanese_patience_runs_thin_mission
+			hidden_effect = {
+				JAP = {
+					activate_mission = JAP_pnr_doubts_about_zhang_mission
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						has_variable = FNG_prince_faith_increase
+					}
+					add_days_mission_timeout = {
+						mission = FNG_japanese_patience_runs_thin_mission
+						days = FNG_prince_faith_increase
+					}
+					JAP = {
+						add_days_mission_timeout = {
+							mission = JAP_pnr_doubts_about_zhang_mission
+							days = FNG.FNG_prince_faith_increase
+						}
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = { tag = JAP }
+			effect_tooltip = { activate_mission = JAP_pnr_doubts_about_zhang_mission }
+			hidden_effect = {
+				country_event = { id = JAP_pnr_event.16 days = 60 random_days = 21 }
+			}
+		}
 	}
 }
 
@@ -474,7 +569,11 @@ country_event = { #The Huanggutun Incident
 		remove_mission = JAP_pnr_doubts_about_zhang_mission
 		JAP_add_FNG_to_faction_effect = yes
 		custom_effect_tooltip = FNG_JAP_pnr_influence_half_tt
-		custom_effect_tooltip = FNG_JAP_influence_save_in_war_var_back_tt
+		if = {
+			limit = { check_variable = { FNG_JAP_influence_save_in_war_var > 0 } }
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = FNG_JAP_influence_save_in_war_var_back_tt
+		}
 		set_temp_variable = { FNG_JAP_influence_variable_pnr_temp_var = FNG.FNG_JAP_influence_variable }
 		multiply_temp_variable = { FNG_JAP_influence_variable_pnr_temp_var = 0.5 }
 		set_variable = { FNG.FNG_JAP_influence_variable = FNG_JAP_influence_variable_pnr_temp_var }
@@ -528,97 +627,162 @@ news_event = { # Zhang Zuolin Assassinated
 	}
 }
 
-country_event = { #Tensions in Manchuria
-	id = fengtian_japan_mechanic_events.002
-	title = fengtian_japan_mechanic_events.002.t
-	desc = fengtian_japan_mechanic_events.002.d
-	picture = GFX_report_event_JAP_revolt
+country_event = { #Japan Reins in Extremists
+	id = fengtian_japan_mechanic_events.201
+	title = fengtian_japan_mechanic_events.201.t
+	desc = fengtian_japan_mechanic_events.201.d
+	picture = GFX_report_event_JAP_officer_phone
 
-	is_triggered_only = yes #Triggered by [ON ACTION] on_war_relation_added
-
-	major = yes
-	fire_for_sender = yes
-	show_major = {
-		OR = {
-			is_tag_in_china_area = yes
-			tag = JAP
-			original_tag = GEA
-			any_home_area_neighbor_country = {
-				is_tag_in_china_area = yes
-				is_owner_neighbor_of = ROOT
-			}
-		}
-	}
-
-	trigger = {
-		NOT = { FNG_JAP_hostile = yes }
-	}
+	is_triggered_only = yes #Triggered by [DECISION] FNG_JAP_rein_in_the_extremists
 
 	option = {
-		log = "[GetLogInfo]: event fengtian_japan_mechanic_events.002 option fengtian_japan_mechanic_events.002.a"
-		name = fengtian_japan_mechanic_events.002.a #When you play the game of thrones, you win or you die.
-		custom_effect_tooltip = fengtian_japan_mechanic_events.002.tt #Warn everyone what will happen if Zhang fails to win
-		if = {
-			limit = { tag = FNG }
-			#Do these both FNG side so they are synched
-			activate_mission = FNG_japanese_patience_runs_thin_mission
-			hidden_effect = {
-				JAP = {
-					activate_mission = JAP_pnr_doubts_about_zhang_mission
-				}
-			}
-			hidden_effect = {
-				if = {
-					limit = {
-						has_variable = FNG_prince_faith_increase
-					}
-					add_days_mission_timeout = {
-						mission = FNG_japanese_patience_runs_thin_mission
-						days = FNG_prince_faith_increase
-					}
-					JAP = {
-						add_days_mission_timeout = {
-							mission = JAP_pnr_doubts_about_zhang_mission
-							days = FNG.FNG_prince_faith_increase
-						}
-					}
-				}
-			}
+		log = "[GetLogInfo]: event fengtian_japan_mechanic_events.201 option fengtian_japan_mechanic_events.201.a"
+		name = fengtian_japan_mechanic_events.201.a #We might actually survive this age of chaos...
+		if = { # PNR: Support Fengtian Only doubles the time
+			limit = { JAP = { has_completed_focus = JAP_pnr_support_fengtian_only } }
+			FNG_JAP_mech_add_time_medium_effect = yes
 		}
-		else_if = {
-			limit = { tag = JAP }
-			effect_tooltip = { activate_mission = JAP_pnr_doubts_about_zhang_mission }
-			hidden_effect = {
-				country_event = { id = JAP_pnr_event.16 days = 60 random_days = 21 }
+		else = {
+			FNG_JAP_mech_add_time_small_effect = yes
+		}
+		FNG_JAP_investment_small = yes
+	}
+}
+
+country_event = { #The Japanese Aid Plan
+	id = fengtian_japan_mechanic_events.202
+	title = fengtian_japan_mechanic_events.202.t
+	desc = fengtian_japan_mechanic_events.202.d
+	picture = GFX_report_event_JAP_announcement
+
+	is_triggered_only = yes #Triggered by [DECISION] FNG_JAP_deploy_emergency_economic_aid
+
+	option = {
+		log = "[GetLogInfo]: event fengtian_japan_mechanic_events.202 option fengtian_japan_mechanic_events.202.a"
+		name = fengtian_japan_mechanic_events.202.a #A Faustian Bargain, but one we cannot afford to refuse.
+		if = { # PNR: only Prepare Continental Warfare reduces the countdown
+			limit = { JAP = { has_completed_focus = JAP_pnr_prepare_continental_warfare } }
+			FNG_JAP_mech_sub_time_medium_effect = yes
+		}
+		FNG_JAP_investment_medium = yes
+		FNG = {
+			add_timed_idea = {
+				idea = FNG_JAP_deploy_emergency_economic_aid_idea
+				days = 90
 			}
 		}
 	}
 }
 
-country_event = { #Wu Wang Zai Ju
-	id = fengtian_events.79
-	title = fengtian_events.79.t
-	desc = fengtian_events.79.d
-	picture = GFX_report_event_CHN_five_colour_flag_gate_1
+country_event = { #Japanese Sends Arms Shipments
+	id = fengtian_japan_mechanic_events.203
+	title = fengtian_japan_mechanic_events.203.t
+	desc = fengtian_japan_mechanic_events.203.d
+	picture = GFX_report_event_YUN_artillery_fire
 
-	fire_only_once = yes
-	is_triggered_only = yes
+	is_triggered_only = yes #Triggered by [DECISION] FNG_JAP_send_emergency_arms_shipment
 
-	option = { #Read the text of the speech
-		log = "[GetLogInfo]: event fengtian_events.79 option fengtian_events.79.a"
-		name = fengtian_events.79.a
-		country_event = fengtian_events.282
-		ai_chance = { base = 0 }
-		hidden_effect = {
-			JAP = { country_event = { id = JAP_pnr_event.1 hours = 6 } }
+	option = {
+		log = "[GetLogInfo]: event fengtian_japan_mechanic_events.203 option fengtian_japan_mechanic_events.203.a"
+		name = fengtian_japan_mechanic_events.203.a #We only hope that the cost is not too high...
+		if = { # PNR: only Prepare Continental Warfare reduces the countdown
+			limit = { JAP = { has_completed_focus = JAP_pnr_prepare_continental_warfare } }
+			FNG_JAP_mech_sub_time_medium_effect = yes
+		}
+		FNG_JAP_investment_medium = yes
+		FNG = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 2000
+				producer = JAP
+			}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment
+				amount = 50
+				producer = JAP
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment
+				amount = 50
+				producer = JAP
+			}
 		}
 	}
+}
 
-	option = { #Southern Reclamation is Inevitable!
-		log = "[GetLogInfo]: event fengtian_events.79 option fengtian_events.79.b"
-		name = fengtian_events.79.b
-		hidden_effect = {
-			JAP = { country_event = { id = JAP_pnr_event.1 hours = 6 } }
+country_event = { #Japanese Reinforcements Arrive
+	id = fengtian_japan_mechanic_events.204
+	title = fengtian_japan_mechanic_events.204.t
+	desc = fengtian_japan_mechanic_events.204.d
+	picture = GFX_report_event_JAP_rising_sun
+
+	is_triggered_only = yes #Triggered by [DECISION] FNG_JAP_reinforce_our_armies_in_china
+
+	option = {
+		log = "[GetLogInfo]: event fengtian_japan_mechanic_events.204 option fengtian_japan_mechanic_events.204.a"
+		name = fengtian_japan_mechanic_events.204.a #It’s all getting away from us...
+		if = { # PNR: only Prepare Continental Warfare reduces the countdown
+			limit = { JAP = { has_completed_focus = JAP_pnr_prepare_continental_warfare } }
+			FNG_JAP_mech_sub_time_medium_effect = yes
+		}
+		FNG_JAP_investment_medium = yes
+		JAP_FNG_increase_reinforcements_to_FNG_effect = yes
+	}
+}
+
+country_event = { #Attaches from Tokyo
+	id = fengtian_japan_mechanic_events.205
+	title = fengtian_japan_mechanic_events.205.t
+	desc = fengtian_japan_mechanic_events.205.d
+	picture = GFX_report_event_FNG_doihara
+
+	is_triggered_only = yes #Triggered by [DECISION] FNG_JAP_attaches_to_the_continent
+
+	option = {
+		log = "[GetLogInfo]: event fengtian_japan_mechanic_events.205 option fengtian_japan_mechanic_events.205.a"
+		name = fengtian_japan_mechanic_events.205.a #We have much to learn from one another.
+		ai_chance = {
+			base = 100
+			modifier = {
+				factor = 0
+				is_ai = yes
+				OR = {
+					has_game_rule = { rule = FNG_path option = FNG_PATH_RECOVERY_AUTDEM }
+					has_game_rule = { rule = FNG_path option = FNG_PATH_COMMUNICATIONS_AUTDEM }
+					has_game_rule = { rule = FNG_path option = FNG_PATH_TWIN_DRAGONS_AUTDEM }
+				}
+			}
+		}
+		FNG_JAP_investment_mega = yes
+	}
+
+	option = {
+		log = "[GetLogInfo]: event fengtian_japan_mechanic_events.205 option fengtian_japan_mechanic_events.205.b"
+		name = fengtian_japan_mechanic_events.205.b #I fear they spend more time watching us than our troops…
+		ai_chance = {
+			base = 0
+			modifier = {
+				add = 100
+				is_ai = yes
+				OR = {
+					has_game_rule = { rule = FNG_path option = FNG_PATH_RECOVERY_AUTDEM }
+					has_game_rule = { rule = FNG_path option = FNG_PATH_COMMUNICATIONS_AUTDEM }
+					has_game_rule = { rule = FNG_path option = FNG_PATH_TWIN_DRAGONS_AUTDEM }
+				}
+			}
+		}
+		if = { # PNR: only Prepare Continental Warfare reduces the countdown
+			limit = { JAP = { has_completed_focus = JAP_pnr_prepare_continental_warfare } }
+			FNG_JAP_mech_sub_time_mega_effect = yes
+		}
+	}
+	after = {
+		JAP = {
+			diplomatic_relation = {
+				country = FNG
+				relation = send_attache
+				active = yes
+			}
 		}
 	}
 }

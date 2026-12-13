@@ -18,6 +18,7 @@
 ### search_filters = {FOCUS_FILTER_MILITARY_CHARACTER}
 ### search_filters = {FOCUS_FILTER_INTERNATIONAL_TRADE}
 ### search_filters = {FOCUS_FILTER_HISTORICAL}
+
 focus_tree = {
 	id = JAP_pnr_yachiyo
 	country = {
@@ -479,10 +480,10 @@ focus_tree = {
 			custom_effect_tooltip = tooltip_white_line
 			custom_effect_tooltip = JAP_pnr_the_new_order_of_aisa_2_tt
 			set_variable = {
-				JAP_yen_economic_sphere_mult_var = 0.0078
+				JAP_yen_economic_sphere_mult_var = 0.0036
 			}
 			set_variable = {
-				JAP_yen_economic_sphere_goods_mult_var = 0.0063
+				JAP_yen_economic_sphere_goods_mult_var = 0.0042
 			}
 			set_variable = {
 				JAP_yen_economic_sphere_lack_resource_mult_var = -0.0099
@@ -696,6 +697,9 @@ focus_tree = {
 			custom_effect_tooltip = tooltip_white_line
 			custom_effect_tooltip = pnr_more_actions_in_kd_tt
 			custom_effect_tooltip = JAP_pnr_kd_events5
+		}
+		available = {
+			PRF = { exists = yes }
 		}
 		relative_position_id = JAP_pnr_kasumigaseki_diplomacy
 	}
@@ -943,10 +947,8 @@ focus_tree = {
 			custom_effect_tooltip = JAP_pnr_support_fengtian_only_tt
 			custom_effect_tooltip = tooltip_white_line
 			unlock_decision_tooltip = FNG_JAP_pnr_contacted_with_fengtian_decision
-			unlock_decision_tooltip = FNG_JAP_pnr_provide_army_supplies_decision
 			unlock_decision_tooltip = FNG_JAP_pnr_providing_military_training_decision
 			unlock_decision_tooltip = FNG_JAP_pnr_preparing_for_bombing_support_decision
-			unlock_decision_tooltip = FNG_JAP_pnr_changing_into_military_uniform_decision
 		}
 		ai_will_do = { base = 1000 }
 		relative_position_id = JAP_pnr_kasumigaseki_diplomacy
@@ -1183,19 +1185,43 @@ focus_tree = {
 		prerequisite = {
 			focus = JAP_pnr_the_great_game_in_nanyang
 		}
+		completion_reward = {
+
+		}
+		available = {
+			has_completed_focus = JAP_pnr_asian_solidarity_agreement
+			SIA = {
+				OR = {
+					AND = {
+						NOT = {
+							is_ally_with = JAP
+						}
+						any_neighbor_country = {
+							is_ally_with = JAP
+						}
+					}
+					is_ally_with = JAP
+				}
+			}
+		}
+		bypass = {
+			OR = {
+				SIA = { exists = no }
+				SIA = { is_ally_with = JAP }
+			}
+		}
 		relative_position_id = JAP_pnr_kasumigaseki_diplomacy
 	}
 	focus = {
 		id = JAP_pnr_gatekeeper_of_andaman_sea
-		x = 2
-		y = 3
+		x = 3
+		y = 2
 		cost = 4
 		icon = GFX_goal_burma
 		continue_if_invalid = no
 		cancel_if_invalid = yes
 		prerequisite = {
-			focus = JAP_pnr_support_the_princely_federation
-			focus = JAP_pnr_support_the_azad_hind
+			focus = JAP_pnr_the_great_game_in_nanyang
 		}
 		available = {
 			has_completed_focus = JAP_pnr_asian_solidarity_agreement
@@ -1212,7 +1238,12 @@ focus_tree = {
 					is_ally_with = JAP
 				}
 			}
-			has_completed_focus = JAP_pnr_asian_solidarity_agreement
+		}
+		bypass = {
+			OR = {
+				BRM = { exists = no }
+				BRM = { is_ally_with = JAP }
+			}
 		}
 		relative_position_id = JAP_pnr_kasumigaseki_diplomacy
 	}
@@ -1340,14 +1371,14 @@ focus_tree = {
 			}
 		}
 		available = {
-			#has_country_flag = JAP_pnr_1936_election_has_concluded
+			NOT = { has_global_flag = second_weltkrieg_has_started }
 		}
 		relative_position_id = JAP_pnr_kasumigaseki_diplomacy
 	}
 	focus = {
 		id = JAP_operation_spartacus
-		x = 3
-		y = 2
+		x = 2
+		y = 3
 		cost = 3
 		icon = GFX_goal_art_avantgarde
 		continue_if_invalid = no
@@ -1404,6 +1435,7 @@ focus_tree = {
 			}
 		}
 		available = {
+			NOT = { has_global_flag = pnr_sencond_sino_nippon_war_start_flag }
 			OR = {
 				FRA = {
 					has_opinion = {
@@ -2164,27 +2196,39 @@ focus_tree = {
 		}
 		completion_reward = {
 			JAP_pnr_offensive_realpolitik_update = yes
-			HND = {
-				country_event = {
-					id = JAP_pnr_kg.8
-					days = 3
+			if = {
+				limit = { HND = { exists = yes } }
+				HND = {
+					country_event = {
+						id = JAP_pnr_kg.8
+						days = 3
+					}
 				}
 			}
-			PRF = {
-				country_event = {
-					id = JAP_pnr_kg.8
-					days = 3
+			if = {
+				limit = { PRF = { exists = yes } }
+				PRF = {
+					country_event = {
+						id = JAP_pnr_kg.8
+						days = 3
+					}
 				}
 			}
 			custom_effect_tooltip = if_they_accept_tt
 			effect_tooltip = {
-				add_timed_idea = {
-					idea = JAP_pnr_ind_tungsten_treaty_idea
-					days = 365
+				if = {
+					limit = { HND = { exists = yes } }
+					add_timed_idea = {
+						idea = JAP_pnr_ind_tungsten_treaty_idea
+						days = 365
+					}
 				}
-				add_timed_idea = {
-					idea = JAP_pnr_ind_chroma_treaty_idea
-					days = 365
+				if = {
+					limit = { PRF = { exists = yes } }
+					add_timed_idea = {
+						idea = JAP_pnr_ind_chroma_treaty_idea
+						days = 365
+					}
 				}
 			}
 		}
@@ -2233,6 +2277,7 @@ focus_tree = {
 		}
 		available = {
 			has_country_flag = JAP_supported_HND_flag
+			HND = { exists = yes }
 		}
 		relative_position_id = JAP_pnr_kasumigaseki_diplomacy
 	}
@@ -2911,9 +2956,7 @@ focus_tree = {
 			}
 		}
 		available = {
-			num_subjects
-			>
-			1
+			num_subjects > 1
 		}
 		relative_position_id = JAP_pnr_swords_into_plowshares
 	}
@@ -3683,6 +3726,7 @@ focus_tree = {
 		}
 		available = {
 			has_country_flag = RUS_Black_Monday_Happened
+			has_active_mission = JAP_pnr_landreform_countdown
 		}
 	}
 	focus = {
@@ -4445,11 +4489,6 @@ focus_tree = {
 		}
 		completion_reward = {
 			enable_tech_expanded_engineer_corps = yes
-			custom_effect_tooltip = tooltip_white_line
-			every_army_leader = {
-				random_select_amount = 3
-				add_max_trait = 1
-			}
 		}
 		relative_position_id = JAP_pnr_the_shadow_of_war
 	}
@@ -5152,9 +5191,7 @@ focus_tree = {
 			}
 		}
 		available = {
-			date
-			>
-			1939.7.1
+			date > 1939.7.1
 		}
 		relative_position_id = JAP_pnr_the_shadow_of_war
 	}
@@ -5852,6 +5889,7 @@ focus_tree = {
 		}
 		available = {
 			has_country_flag = RUS_Black_Monday_Happened
+			has_active_mission = JAP_pnr_landreform_countdown
 		}
 		relative_position_id = JAP_pnr_reassessing_the_rice_and_grain_act
 	}
@@ -5932,6 +5970,9 @@ focus_tree = {
 				target = ROOT
 			}
 		}
+		available = {
+			has_active_mission = JAP_pnr_landreform_countdown
+		}
 		relative_position_id = JAP_pnr_reassessing_the_rice_and_grain_act
 	}
 	focus = {
@@ -5961,6 +6002,9 @@ focus_tree = {
 				decision = JAP_pnr_freeze_land_rent
 				target = ROOT
 			}
+		}
+		available = {
+			has_active_mission = JAP_pnr_landreform_countdown
 		}
 		relative_position_id = JAP_pnr_reassessing_the_rice_and_grain_act
 	}
@@ -5993,6 +6037,7 @@ focus_tree = {
 		}
 		available = {
 			has_country_flag = RUS_Black_Monday_Happened
+			has_active_mission = JAP_pnr_landreform_countdown
 		}
 		relative_position_id = JAP_pnr_reassessing_the_rice_and_grain_act
 	}
@@ -6016,6 +6061,9 @@ focus_tree = {
 				decision = JAP_pnr_grant_powers_to_local_governors
 				target = ROOT
 			}
+		}
+		available = {
+			has_active_mission = JAP_pnr_landreform_countdown
 		}
 		relative_position_id = JAP_pnr_reassessing_the_rice_and_grain_act
 	}
@@ -6047,6 +6095,9 @@ focus_tree = {
 				decision = JAP_pnr_standardize_rural_management
 				target = ROOT
 			}
+		}
+		available = {
+			has_active_mission = JAP_pnr_landreform_countdown
 		}
 		relative_position_id = JAP_pnr_reassessing_the_rice_and_grain_act
 	}
@@ -6644,7 +6695,7 @@ focus_tree = {
 			custom_effect_tooltip = tooltip_white_line
 			custom_effect_tooltip = JAP_pnr_economic_isolation_2_tt
 			set_variable = {
-				JAP_yen_economic_sphere_member_mult_var = 0.0008
+				JAP_yen_economic_sphere_member_mult_var = 0.0016
 			}
 			JAP_pnr_recalculate_yen_economic_sphere_economic_integration = yes
 		}
@@ -6738,7 +6789,7 @@ focus_tree = {
 				JAP_yen_economic_sphere_goods_mult_var = 0.0042
 			}
 			set_variable = {
-				JAP_yen_economic_sphere_member_mult_var = 0.0021
+				JAP_yen_economic_sphere_member_mult_var = 0.0036
 			}
 			JAP_pnr_recalculate_yen_economic_sphere_economic_integration = yes
 		}
@@ -6764,7 +6815,7 @@ focus_tree = {
 			custom_effect_tooltip = JAP_pnr_economic_mutual_assistance_agreement_tt
 			custom_effect_tooltip = tooltip_white_line
 			set_variable = {
-				JAP_yen_economic_sphere_member_mult_var = 0.0016
+				JAP_yen_economic_sphere_member_mult_var = 0.0028
 			}
 			JAP_pnr_recalculate_yen_economic_sphere_economic_integration = yes
 		}
@@ -6810,7 +6861,7 @@ focus_tree = {
 			custom_effect_tooltip = tooltip_white_line
 			custom_effect_tooltip = JAP_pnr_economic_isolation_2_tt
 			set_variable = {
-				JAP_yen_economic_sphere_member_mult_var = 0.001
+				JAP_yen_economic_sphere_member_mult_var = 0.002
 			}
 			JAP_pnr_recalculate_yen_economic_sphere_economic_integration = yes
 		}
@@ -6961,7 +7012,7 @@ focus_tree = {
 			custom_effect_tooltip = JAP_pnr_economic_mutual_assistance_agreement_tt
 			custom_effect_tooltip = tooltip_white_line
 			set_variable = {
-				JAP_yen_economic_sphere_member_mult_var = 0.0018
+				JAP_yen_economic_sphere_member_mult_var = 0.0030
 			}
 			JAP_pnr_recalculate_yen_economic_sphere_economic_integration = yes
 			unlock_decision_tooltip = {
@@ -8456,7 +8507,7 @@ focus_tree = {
 			if = {
 				limit = {
 					check_variable = {
-						JAP_rm_finance_crisis_count_var > 0
+						JAP_rm_finance_crisis_count_var > 1
 					}
 				}
 				add_to_variable = {
@@ -16508,6 +16559,9 @@ focus_tree = {
 				decision = JAP_pnr_concede_to_landowners
 				target = ROOT
 			}
+		}
+		available = {
+			has_active_mission = JAP_pnr_landreform_countdown
 		}
 		relative_position_id = JAP_pnr_68th_sessions_imperial_diet
 	}

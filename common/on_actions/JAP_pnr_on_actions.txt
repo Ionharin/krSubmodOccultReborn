@@ -75,21 +75,21 @@ on_actions = {
 					336 = { is_owned_by_ROOT_or_ally = yes } #Singapore
 					1020 = { is_owned_by_ROOT_or_ally = yes } #Batavia
 					327 = { is_owned_by_ROOT_or_ally = yes } #Central Luzon
-					592 = { is_owned_by_ROOT_or_subject = yes } #Guangzhou
-					608 = { is_owned_by_ROOT_or_subject = yes } #Beijing
-					613 = { is_owned_by_ROOT_or_subject = yes } #Nanjing
-					650 = { is_owned_by_ROOT_or_subject = yes } #Chongqing
-					716 = { is_owned_by_ROOT_or_subject = yes } #Shenyang
-					1048 = { is_owned_by_ROOT_or_subject = yes } #Wuhan
-					1072 = { is_owned_by_ROOT_or_subject = yes } #Taiyuan
-					597 = { is_owned_by_ROOT_or_subject = yes } #Jinan
-					325 = { is_owned_by_ROOT_or_subject = yes } #Kunming
+					592 = { is_owned_by_ROOT_or_ally = yes } #Guangzhou
+					608 = { is_owned_by_ROOT_or_ally = yes } #Beijing
+					613 = { is_owned_by_ROOT_or_ally = yes } #Nanjing
+					650 = { is_owned_by_ROOT_or_ally = yes } #Chongqing
+					716 = { is_owned_by_ROOT_or_ally = yes } #Shenyang
+					1048 = { is_owned_by_ROOT_or_ally = yes } #Wuhan
+					1072 = { is_owned_by_ROOT_or_ally = yes } #Taiyuan
+					597 = { is_owned_by_ROOT_or_ally = yes } #Jinan
+					325 = { is_owned_by_ROOT_or_ally = yes } #Kunming
 					OR = {
 						743 = { is_owned_by_ROOT_or_ally = yes } #Shanghai
 						LEC = { has_government = national_populist }
 					}
 				}
-				JAP = { set_country_flag = JAP_pnr_great_asian_war_has_done }
+				JAP = { country_event = { id = JAP_pnr_lategame.3 days = 4 } }
 			}
 		}
 	}
@@ -104,6 +104,21 @@ on_actions = {
 				}
 				JAP = { country_event = { id = JAP_pnr_military_events.22 days = 3 } }
 			}      
+		}
+	}
+
+	on_release_as_puppet = { #特殊傀儡
+		effect = {
+			if = {
+				limit = {
+					ROOT = { tag = AUS }
+					FROM = { tag = JAP }
+				}
+				ROOT = {
+					set_country_flag = AST_pnr_country_cosmetic_tag
+					add_ideas = AST_pnr_country_is_our_origin_name_idea
+				}
+			}
 		}
 	}
 

@@ -54,12 +54,17 @@ GEA_diguo_de_wuqi_category = {
 				is_controlled_by = JAP
 			}
 		}
-        days_remove = 30
+        days_remove = 90
         war_with_on_remove = JAP
         fire_only_once = yes
         complete_effect = {
             custom_effect_tooltip = GEA_bao_ri_ying_cheng_decision_tt
             clear_variable = pre_limiting_war_faction_leader
+			country_event = { id = GEA_limiting_war.1 days = 5 }
+			hidden_effect = {
+				GER = { country_event = { id = GEA_limiting_war.1 days = 5 } }
+				JAP = { country_event = { id = GEA_limiting_war.1 days = 5 } }
+			}
         }
         ai_will_do = { base = 5000 }
         remove_effect = {
@@ -131,6 +136,9 @@ GEA_diguo_de_wuqi_category = {
 				type = annex_everything
 			}
             activate_mission = GEA_bao_ri_ying_cheng_mission_decision
+			hidden_effect = {
+				country_event = JAP_pnr_news.13
+			}
         }
     }
     GEA_bao_ri_ying_cheng_mission_decision = {
@@ -146,13 +154,17 @@ GEA_diguo_de_wuqi_category = {
 		available = {
 			all_of_scopes = {
 				array = ROOT.japanese_oversea_lands
-				is_controlled_by = ROOT
+				OR = {
+					is_controlled_by = ROOT
+					NOT = { is_controlled_by = JAP }
+				}
 			}
 		}
         cancel_trigger = {
 			OR = {
 				exists = no
 				has_capitulated = yes
+				surrender_progress > 0.1
 				JAP = { has_capitulated = yes }
 				JAP = { exists = no }
 			}
@@ -162,27 +174,84 @@ GEA_diguo_de_wuqi_category = {
         cancel_effect = {
 			if = {
 				limit = {
-					JAP = {
-						OR = {
-							has_capitulated = yes
-							exists = no
+					exists = yes
+					JAP = { exists = yes }
+					has_war_with = JAP
+				}
+				white_peace = {
+					tag = JAP
+					message = GEA_bao_ri_ying_cheng_mission_decision_failed_tt
+				}
+			}
+			hidden_effect = {
+				for_each_scope_loop = {
+					array = ROOT.limiting_war_target_allies
+					if = {
+						limit = {
+							exists = yes
+							ROOT = { exists = yes }
+							has_war_with = ROOT
+						}
+						white_peace = { tag = ROOT }
+						every_subject_country = {
+							limit = { has_war_with = ROOT }
+							white_peace = { tag = ROOT }
 						}
 					}
 				}
-				limiting_war_peace_out = yes
-				set_rule = { can_join_factions = yes }
-				limiting_war_re_add_to_old_faction = yes
-				limiting_war_clear_begonia_leaf_variables = yes
+				if = {
+					limit = { JAP = { exists = yes } }
+					GEA_limiting_war_restore_japan_effect = yes
+				}
+			}
+			limiting_war_re_add_to_old_faction = yes
+			limiting_war_clear_begonia_leaf_variables = yes
+			hidden_effect = {
+				if = {
+					limit = {
+						OR = {
+							JAP = { exists = no }
+							JAP = { has_capitulated = yes }
+						}
+					}
+					if = {
+						limit = { exists = yes }
+						country_event = { id = GEA_limiting_war.6 hours = 2 }
+					}
+				}
+				else = {
+					JAP = { country_event = { id = GEA_limiting_war.5 hours = 2 } }
+				}
 			}
 		}
         complete_effect = {
-            add_political_power = 50
+			country_event = { id = GEA_limiting_war.2 hours = 2 }
         }
         timeout_effect = {
 			white_peace = {
                 tag = JAP
                 message = GEA_bao_ri_ying_cheng_mission_decision_failed_tt
             }
+			hidden_effect = {
+				for_each_scope_loop = { 
+					array = ROOT.limiting_war_target_allies
+					if = {
+						limit = { has_war_with = ROOT }
+						white_peace = { tag = ROOT }
+						every_subject_country = {
+							limit = { has_war_with = ROOT }
+							white_peace = { tag = ROOT }
+						}
+					}
+				}
+				GEA_limiting_war_restore_japan_effect = yes
+			}
+			limiting_war_re_add_to_old_faction = yes
+			limiting_war_clear_begonia_leaf_variables = yes
+			hidden_effect = {
+				JAP = { country_event = { id = GEA_limiting_war.3 hours = 2 } }
+				country_event = { id = GEA_limiting_war.3 hours = 2 }
+			}
 		}
     }
 }

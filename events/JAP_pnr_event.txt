@@ -348,6 +348,21 @@ country_event = { # 满铁异动
     }
 }
 
+country_event = { # [JAP.Capital.GetName]宣布支持复国战争
+    id = JAP_pnr_event.20
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_event.20" }
+    title = JAP_pnr_event.20.t
+    desc = JAP_pnr_event.20.desc
+    picture = GFX_report_event_JAP_ultimatum
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 小鬼子终于开窍了。
+        name = JAP_pnr_event.20.a
+        ai_chance = { factor = 1 }
+    }
+}
+
 country_event = { # 《闲话皇帝》
     id = JAP_pnr_event.101
     immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_event.101" }
@@ -2268,6 +2283,64 @@ news_event = { # 马六甲海峡被隔离
             OR = {
                 tag = GEA
                 tag = JAP
+            }
+        }
+    }
+}
+
+news_event = { # [GEA.GetNameDef]炮击日军
+    id = JAP_pnr_news.13
+    immediate = {
+        log = "[GetDateText]: [Root.GetName]: event JAP_pnr_news.13"
+        add_named_threat = {
+			threat = 4
+			name = JAP_pnr_news.13.t
+		}
+    }
+    title = JAP_pnr_news.13.t
+    desc = JAP_pnr_news.13.desc
+    picture = GFX_news_event_GER_colonial
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 德意志帝国主义者露出獠牙！
+        name = JAP_pnr_news.13.a
+        ai_chance = { factor = 1 }
+        trigger = { tag = JAP }
+        effect_tooltip = {
+            add_named_threat = {
+                threat = 4
+                name = JAP_pnr_news.13.t
+            }
+        }
+    }
+    option = { # 又是一场帝国主义内斗。
+        name = JAP_pnr_news.13.b
+        ai_chance = { factor = 1 }
+        trigger = {
+            NOT = { tag = JAP }
+            has_socialist_government = yes
+        }
+        effect_tooltip = {
+            add_named_threat = {
+                threat = 4
+                name = JAP_pnr_news.13.t
+            }
+        }
+    }
+    option = { # 德意志的武器已经出鞘。
+        name = JAP_pnr_news.13.c
+        ai_chance = { factor = 1 }
+        trigger = {
+            OR = {
+                tag = GEA
+                tag = GER
+            }
+        }
+        effect_tooltip = {
+            add_named_threat = {
+                threat = 4
+                name = JAP_pnr_news.13.t
             }
         }
     }
@@ -6105,7 +6178,8 @@ country_event = { # 向奢侈品开战！
         activate_targeted_decision = { decision = JAP_pnr_cutting_non_productive_public_expenditure_decision target = JAP }
         activate_targeted_decision = { decision = JAP_pnr_raise_interest_rates_decision target = JAP }
         activate_targeted_decision = { decision = JAP_pnr_advancing_industrial_downsizing_decision target = JAP }
-        set_variable = { JAP_rm_finance_crisis_count_var = 4 }
+        set_variable = { JAP_rm_finance_crisis_count_var = 5 }
+        set_variable = { JAP_rm_finance_advisor_count_var = 0 }
         hidden_effect = {
             country_event = { id = JAP_pnr_midgame.58 days = 8 random_days = 6 }
         }
@@ -6238,7 +6312,7 @@ country_event = { # 透透气
         custom_effect_tooltip = JAP_pnr_rm_angry_increase_var
         add_to_variable = { JAP_pnr_rm_angry_var = 1 }
         hidden_effect = {
-            country_event = { id = JAP_pnr_midgame.71 days = 20 }
+            country_event = { id = JAP_pnr_midgame.83 days = 15 }
         }
     }
 }
@@ -6460,7 +6534,6 @@ country_event = { # 劳动报国运动
         name = JAP_pnr_midgame.71.a
         ai_chance = { factor = 1 }
         add_popularity = { ideology = market_liberal popularity = -0.03 }
-        set_country_flag = JAP_rm_choose_cut_off_gov_flag
         hidden_effect = {
             country_event = { id = JAP_pnr_midgame.81 days = 61 random_days = 10 }
         }
@@ -6469,7 +6542,6 @@ country_event = { # 劳动报国运动
         name = JAP_pnr_midgame.71.b
         ai_chance = { factor = 1 }
         add_stability = -0.02
-        set_country_flag = JAP_rm_choose_cut_off_society_flag
         hidden_effect = {
             country_event = { id = JAP_pnr_midgame.69 days = 61 random_days = 10 }
         }
@@ -6989,6 +7061,43 @@ country_event = { # 吵闹
         ai_chance = { factor = 1 }
     }
 }
+
+
+country_event = { # 克复正统
+    id = JAP_pnr_lategame.2
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_lategame.2" }
+    title = JAP_pnr_lategame.2.t
+    desc = JAP_pnr_lategame.2.desc
+    picture = GFX_JAP_pnr_lategame_2
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 亚细亚终得解放。
+        name = JAP_pnr_lategame.2.a
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = { # 宁静之亚细亚
+    id = JAP_pnr_lategame.3
+    immediate = { log = "[GetDateText]: [Root.GetName]: event JAP_pnr_lategame.3" }
+    title = JAP_pnr_lategame.3.t
+    desc = JAP_pnr_lategame.3.desc
+    fire_only_once = yes
+    picture = GFX_report_event_pnr_JAP_new_world
+    is_triggered_only = yes
+    hidden = no
+    timeout_days = 14
+    option = { # 亚洲是亚洲人的亚洲！
+        name = JAP_pnr_lategame.3.a
+        ai_chance = { factor = 1 }
+        set_country_flag = JAP_pnr_great_asian_war_has_done
+        custom_effect_tooltip = JAP_pnr_lategame.3.a_tt
+        custom_effect_tooltip = tooltip_white_line
+        complete_national_focus = JAP_pnr_the_peace_of_asia
+    }
+}
+
 
 country_event = { # 帝国议会临时会召开
     id = JAP_pnr_515.1
@@ -8755,6 +8864,7 @@ country_event = { # 猎熊者
         }
     }
     picture = GFX_report_event_gates_of_khiva
+    fire_only_once = yes
     is_triggered_only = yes
     hidden = no
     timeout_days = 14
@@ -8999,6 +9109,7 @@ country_event = { # 请听我说
         activate_targeted_decision = { decision = JAP_pnr_secret_support_weapon_to_INS_decision target = INS }
         hidden_effect = {
             INS = { add_ideas = indonicia_war_end_idea }
+            DEI = { add_ideas = indonicia_war_end_idea }
         }
     }
 }
@@ -9018,6 +9129,7 @@ country_event = { # Merdeka
     picture = GFX_report_event_INS_independence_rally
     trigger = { INS = { has_country_flag = JAP_pnr_supported_by_JAP_flag } }
     is_triggered_only = yes
+    fire_only_once = yes
     hidden = no
     timeout_days = 14
     option = { # 而呼号的风将把音符带到你的耳朵里。
@@ -12949,6 +13061,10 @@ country_event = { # 《重返扬子江》
         custom_effect_tooltip = JAP_pnr_foreign_events.121.b_tt
         complete_national_focus = JAP_pnr_no_hope_of_reconciliation_remains
         complete_national_focus = JAP_pnr_support_fengtian_only
+        hidden_effect = {
+            FNG = { country_event = { id = JAP_pnr_event.20 days = 12 } }
+            country_event = { id = JAP_pnr_event.20 days = 12 }
+        }
     }
     option = { # 这两年的软弱闹剧该结束了。
         name = JAP_pnr_foreign_events.122.b
