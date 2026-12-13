@@ -4,6 +4,8 @@
 @tier3_pp_cost = 30
 @tier4_pp_cost = 40
 @tier5_pp_cost = 50
+@tier6_pp_cost = 65
+@tier7_pp_cost = 75
 
 JAP_pnr_shakai_taishuto_decision_category = {
     JAP_pnr_purge_party = {
@@ -118,7 +120,6 @@ JAP_pnr_minseito_party_support_category = {
             add_to_variable = { JAP_rm_finance_crisis_count_var = 1 }
         }
     }
-
     JAP_pnr_countdown_of_american_strike_decision = {
         icon = GFX_decision_generic_inflation
         allowed = { always = no }
@@ -144,17 +145,98 @@ JAP_pnr_minseito_party_support_category = {
             }
         }
     }
+### 猛打方向盘 ###
     JAP_pnr_reverse_our_economy_policy_decision = {
-        icon = GFX_decision_hand_palm_down
+        icon = GFX_decision_gre_paying_ifc_debt
+        visible = { has_active_mission = JAP_pnr_countdown_of_american_strike_decision }
         allowed = { always = no }
+        cancel_trigger = { NOT = { has_active_mission = JAP_pnr_countdown_of_american_strike_decision } }
         fire_only_once = yes
-        days_remove = 14
-        modifier = { consumer_goods_factor = 0.10 }
+        cost = @tier2p5_pp_cost
+        days_remove = 28
+        modifier = { consumer_goods_factor = 0.25 }
+        complete_effect = { add_to_variable = { JAP_rm_finance_advisor_count_var?0 = 1 } }
         remove_effect = {
+            custom_effect_tooltip = JAP_rm_finance_crisis_count_decrease_var
             subtract_from_variable = { JAP_rm_finance_crisis_count_var = 1 }
         }
     }
-    ### BAD END ###
+    JAP_pnr_offer_base_building_work_decision = {
+        icon = GFX_decision_generic_construction
+        visible = { has_active_mission = JAP_pnr_countdown_of_american_strike_decision }
+        allowed = { always = no }
+        cancel_trigger = { NOT = { has_active_mission = JAP_pnr_countdown_of_american_strike_decision } }
+        fire_only_once = yes
+        cost = @tier3_pp_cost
+        days_remove = 70
+        modifier = { production_speed_buildings_factor = 0.10 }
+        complete_effect = { add_to_variable = { JAP_rm_finance_advisor_count_var?0 = 1 } }
+        remove_effect = {
+            custom_effect_tooltip = JAP_rm_finance_crisis_count_decrease_var
+            subtract_from_variable = { JAP_rm_finance_crisis_count_var = 1 }
+        }
+    }
+    JAP_pnr_ciji_chukou_chanye_decision = {
+        icon = GFX_decision_generic_naval
+        visible = { has_active_mission = JAP_pnr_countdown_of_american_strike_decision }
+        allowed = { always = no }
+        cancel_trigger = { NOT = { has_active_mission = JAP_pnr_countdown_of_american_strike_decision } }
+        fire_only_once = yes
+        cost = @tier3_pp_cost
+        days_remove = 70
+        modifier = { trade_opinion_factor = 0.15 }
+        complete_effect = { add_to_variable = { JAP_rm_finance_advisor_count_var?0 = 1 } }
+        remove_effect = {
+            custom_effect_tooltip = JAP_rm_finance_crisis_count_decrease_var
+            subtract_from_variable = { JAP_rm_finance_crisis_count_var = 1 }
+        }
+    }
+### 孩子们，我要捂盖子了 ###
+    JAP_pnr_fabiao_wending_minzhong_de_jianghua_decision = {
+        icon = GFX_decision_generic_speech
+        visible = { has_active_mission = JAP_pnr_countdown_of_american_strike_decision }
+        allowed = { always = no }
+        cost = @tier4_pp_cost
+        days_remove = 28
+        cancel_trigger = { NOT = { has_active_mission = JAP_pnr_countdown_of_american_strike_decision } }
+        complete_effect = {
+            custom_effect_tooltip = JAP_pnr_rm_influence_increase_var
+            add_to_variable = { JAP_pnr_rm_influence_var = 1 }
+        }
+        remove_effect = {
+            add_popularity = { ideology = market_liberal popularity = -0.02 }
+        }
+    }
+    JAP_pnr_wei_guomin_mou_xingfu_decision = {
+        icon = GFX_decision_radar
+        visible = { has_active_mission = JAP_pnr_countdown_of_american_strike_decision }
+        allowed = { always = no }
+        cost = @tier4_pp_cost
+        days_remove = 28
+        cancel_trigger = { NOT = { has_active_mission = JAP_pnr_countdown_of_american_strike_decision } }
+        modifier = { political_power_factor = -0.25 }
+        complete_effect = {
+            custom_effect_tooltip = JAP_pnr_rm_angry_decrease_var
+            add_to_variable = { JAP_pnr_rm_angry_var = -1 }
+        }
+    }
+    JAP_pnr_zhushui_tongji_shuju_decision = {
+        icon = GFX_decision_eng_trade_unions_support
+        visible = { has_active_mission = JAP_pnr_countdown_of_american_strike_decision }
+        allowed = { always = no }
+        cost = @tier4_pp_cost
+        days_remove = 28
+        cancel_trigger = { NOT = { has_active_mission = JAP_pnr_countdown_of_american_strike_decision } }
+        modifier = { political_power_cost = 0.50 }
+        complete_effect = {
+            add_days_mission_timeout = { mission = JAP_pnr_countdown_of_american_strike_decision days = 14 }
+        }
+        remove_effect = {
+            custom_effect_tooltip = JAP_pnr_rm_angry_decrease_var
+            add_to_variable = { JAP_pnr_rm_angry_var = -1 }
+        }
+    }
+### BAD END ###
     JAP_pnr_rm_great_crash_coming_decision = {
         icon = GFX_decision_generic_inflation
         allowed = { always = no }
@@ -180,11 +262,55 @@ JAP_pnr_minseito_party_support_category = {
     }
 ### Our Ambitions ###
     JAP_pnr_full_suffrage_for_women = {
-        icon = GFX_decision_generic_speech
+        icon = GFX_decision_generic_political_rally
         allowed = { always = no }
-        cost = @tier5_pp_cost
+        available = { has_idea = JAP_pnr_womens_local_council_rights }
+        cost = @tier6_pp_cost
         fire_only_once = yes
         days_remove = 180
+        remove_effect = {
+            custom_effect_tooltip = JAP_pnr_rm_influence_increase_var
+            add_to_variable = { JAP_pnr_rm_influence_var = 1 }
+            custom_effect_tooltip = tooltip_white_line
+            swap_ideas = {
+                remove_idea = JAP_pnr_womens_local_council_rights
+                add_idea = JAP_pnr_womens_local_council_rights_1
+            }
+        }
+    }
+    JAP_pnr_government_educational_funding_decision = {
+        icon = GFX_decision_ger_mefo_bills
+        allowed = { always = no }
+        available = { has_idea = JAP_pnr_national_education_enterprise }
+        cost = @tier6_pp_cost
+        fire_only_once = yes
+        days_remove = 180
+        remove_effect = {
+            custom_effect_tooltip = JAP_pnr_rm_influence_increase_var
+            add_to_variable = { JAP_pnr_rm_influence_var = 1 }
+            custom_effect_tooltip = tooltip_white_line
+            swap_ideas = {
+                remove_idea = JAP_pnr_national_education_enterprise
+                add_idea = JAP_pnr_national_education_enterprise_1
+            }
+        }
+    }
+    JAP_pnr_stop_yellow_dog_contract_decision = {
+        icon = GFX_decision_generic_political_discourse
+        allowed = { always = no }
+        available = { has_idea = JAP_pnr_constitutionalism_and_civil_rights }
+        cost = @tier6_pp_cost
+        fire_only_once = yes
+        days_remove = 180
+        remove_effect = {
+            custom_effect_tooltip = JAP_pnr_rm_influence_increase_var
+            add_to_variable = { JAP_pnr_rm_influence_var = 1 }
+            custom_effect_tooltip = tooltip_white_line
+            swap_ideas = {
+                remove_idea = JAP_pnr_constitutionalism_and_civil_rights
+                add_idea = JAP_pnr_constitutionalism_and_civil_rights_1
+            }
+        }
     }
 }
 
@@ -513,10 +639,7 @@ JAP_pnr_seiyukai_party_support_category = {
         fire_only_once = yes
         modifier = { consumer_goods_factor = 0.05 }
         remove_effect = {
-            add_stability = 0.10
-            add_popularity = { ideology = social_conservative popularity = 0.04 }
-            add_to_variable = { seiyukai_local_revolution_var = 1 }
-            custom_effect_tooltip = seiyukai_decision_tt
+            add_popularity = { ideology = social_conservative popularity = 0.08 }
         }
     }
     JAP_pnr_public_service_down_decision = {
@@ -529,8 +652,6 @@ JAP_pnr_seiyukai_party_support_category = {
         remove_effect = {
             add_one_random_infrastructure = yes
             add_one_random_infrastructure = yes
-            add_to_variable = { seiyukai_local_revolution_var = 1 }
-            custom_effect_tooltip = seiyukai_decision_tt
         }
     }
     JAP_pnr_local_law_setting_decision = {
@@ -541,9 +662,7 @@ JAP_pnr_seiyukai_party_support_category = {
         fire_only_once = yes
         modifier = { consumer_goods_factor = 0.05 }
         remove_effect = {
-            add_stability = 0.10
-            add_to_variable = { seiyukai_local_revolution_var = 1 }
-            custom_effect_tooltip = seiyukai_decision_tt
+            add_political_power = 75
         }
     }
     JAP_pnr_simply_the_judgement_system_decision = {
@@ -553,10 +672,6 @@ JAP_pnr_seiyukai_party_support_category = {
         days_remove = 120
         fire_only_once = yes
         modifier = { political_power_factor = 0.05 }
-        remove_effect = {
-            add_to_variable = { seiyukai_local_revolution_var = 1 }
-            custom_effect_tooltip = seiyukai_decision_tt
-        }
     }
     JAP_pnr_setting_local_school_decision = {
         icon = GFX_decision_ger_mefo_bills
@@ -567,8 +682,6 @@ JAP_pnr_seiyukai_party_support_category = {
         modifier = { consumer_goods_factor = 0.05 }
         remove_effect = {
             add_ideas = JAP_pnr_village_education_improve_idea
-            add_to_variable = { seiyukai_local_revolution_var = 1 }
-            custom_effect_tooltip = seiyukai_decision_tt
         }
     }
 }

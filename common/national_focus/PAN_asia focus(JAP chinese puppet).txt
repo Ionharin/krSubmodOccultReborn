@@ -12,6 +12,13 @@ focus_tree = {
 		icon = GFX_focus_generic_asia_liberation
 		continue_if_invalid = no
 		cancel_if_invalid = yes
+		completion_reward = {
+			add_political_power = 100
+			hidden_effect = {
+				add_stability = -0.80
+				add_war_support = -0.80
+			}
+		}
 		available = {
 			always = no
 		}
@@ -31,6 +38,10 @@ focus_tree = {
 			focus = panasia_universal_love
 			focus = panasia_power_of_the_masses
 		}
+		completion_reward = {
+			add_stability = 0.05
+			add_ideas = ECU_demo_eco_1
+		}
 	}
 	focus = {
 		id = panasia_support_entrepreneurs
@@ -42,6 +53,10 @@ focus_tree = {
 		cancel_if_invalid = yes
 		prerequisite = {
 			focus = pnr_seize_funds_during_war
+		}
+		completion_reward = {
+			add_one_random_civilian_factory = yes
+			add_one_random_civilian_factory = yes
 		}
 	}
 	focus = {
@@ -58,6 +73,17 @@ focus_tree = {
 		prerequisite = {
 			focus = panasia_seeking_national_legitimacy
 		}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = CHN_pnr_kong_gov_idea_0
+				add_idea = CHN_pnr_kong_gov_idea_1
+			}
+		}
+		available = {
+			JAP = {
+				JAP_pnr_pan_asia_flag_trigger = no
+			}
+		}
 	}
 	focus = {
 		id = panasia_the_dream_of_pan_asia
@@ -69,6 +95,9 @@ focus_tree = {
 		cancel_if_invalid = yes
 		prerequisite = {
 			focus = panasia_learn_from_excellent_cultures
+		}
+		completion_reward = {
+			add_ideas = ECUestadodeex
 		}
 	}
 	focus = {
@@ -82,6 +111,9 @@ focus_tree = {
 		prerequisite = {
 			focus = panasia_remember_the_great_man
 		}
+		completion_reward = {
+			add_ideas = CHL_Youth_Recovered
+		}
 	}
 	focus = {
 		id = panasia_the_colour_is_yellow
@@ -93,6 +125,16 @@ focus_tree = {
 		cancel_if_invalid = yes
 		prerequisite = {
 			focus = panasia_chinese_reborn
+		}
+		completion_reward = {
+			add_opinion_modifier = {
+				target = JAP
+				modifier = KR_close_allies
+			}
+			reverse_add_opinion_modifier = {
+				target = JAP
+				modifier = KR_close_allies
+			}
 		}
 	}
 	focus = {
@@ -106,6 +148,13 @@ focus_tree = {
 		prerequisite = {
 			focus = panasia_chinese_reborn
 		}
+		completion_reward = {
+			add_stability = 0.15
+			set_temp_variable = {
+				ideology_change_var = 0.05
+			}
+			change_ruling_party_popularity = yes
+		}
 	}
 	focus = {
 		id = panasia_seeking_economic_alliance
@@ -117,6 +166,13 @@ focus_tree = {
 		cancel_if_invalid = yes
 		prerequisite = {
 			focus = pnr_seize_funds_during_war
+		}
+		completion_reward = {
+			add_ideas = FNG_Japanese_Economic_Union
+			swap_ideas = {
+				add_idea = ECU_demo_eco_3
+				remove_idea = ECU_demo_eco_2
+			}
 		}
 	}
 	focus = {
@@ -130,6 +186,9 @@ focus_tree = {
 		prerequisite = {
 			focus = panasia_reject_heterodoxy
 		}
+		completion_reward = {
+			add_stability = 0.15
+		}
 	}
 	focus = {
 		id = panasia_seeking_national_legitimacy
@@ -142,11 +201,28 @@ focus_tree = {
 		prerequisite = {
 			focus = panasia_surging_red_tide
 		}
-		completion_reward = {
-			add_political_power = 50
-		}
 		prerequisite = {
 			focus = panasia_the_colour_is_yellow
+		}
+		completion_reward = {
+			add_war_support = 0.1
+			if = {
+				limit = {
+					JAP = {
+						JAP_pnr_pan_asia_flag_trigger = yes
+					}
+				}
+				swap_ideas = {
+					remove_idea = CHN_pnr_con_weak_gov_idea
+					add_idea = CHN_pnr_con_gov_idea_0
+				}
+			}
+			else = {
+				swap_ideas = {
+					remove_idea = CHN_pnr_con_weak_gov_idea
+					add_idea = CHN_pnr_kong_gov_idea_0
+				}
+			}
 		}
 	}
 	focus = {
@@ -163,6 +239,17 @@ focus_tree = {
 		prerequisite = {
 			focus = panasia_seeking_national_legitimacy
 		}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = CHN_pnr_con_gov_idea_0
+				add_idea = CHN_pnr_con_gov_idea_1
+			}
+		}
+		available = {
+			JAP = {
+				JAP_pnr_pan_asia_flag_trigger = yes
+			}
+		}
 	}
 	focus = {
 		id = panasia_sacrifice_oneself_for_idea
@@ -174,6 +261,9 @@ focus_tree = {
 		cancel_if_invalid = yes
 		prerequisite = {
 			focus = panasia_restoring_etiquette
+		}
+		completion_reward = {
+			add_political_power = 50
 		}
 	}
 	focus = {
@@ -187,6 +277,10 @@ focus_tree = {
 		prerequisite = {
 			focus = panasia_restoring_etiquette
 		}
+		completion_reward = {
+			add_war_support = 0.1
+			add_ideas = generic_ideological_fanaticism_focus
+		}
 	}
 	focus = {
 		id = panasia_founding_a_new_nation
@@ -198,6 +292,10 @@ focus_tree = {
 		cancel_if_invalid = yes
 		prerequisite = {
 			focus = panasia_reject_heterodoxy
+		}
+		completion_reward = {
+			add_one_random_infrastructure = yes
+			add_one_random_infrastructure = yes
 		}
 	}
 	focus = {
@@ -211,6 +309,13 @@ focus_tree = {
 		prerequisite = {
 			focus = panasia_restoring_etiquette
 		}
+		completion_reward = {
+			add_manpower = -10000
+			set_temp_variable = {
+				ideology_change_var = 0.10
+			}
+			change_ruling_party_popularity = yes
+		}
 	}
 	focus = {
 		id = panasia_power_of_the_masses
@@ -222,6 +327,13 @@ focus_tree = {
 		cancel_if_invalid = yes
 		prerequisite = {
 			focus = panasia_revolution_over_nation
+		}
+		completion_reward = {
+			add_political_power = 50
+			set_temp_variable = {
+				ideology_change_var = 0.10
+			}
+			change_ruling_party_popularity = yes
 		}
 	}
 	focus = {
@@ -235,6 +347,10 @@ focus_tree = {
 		prerequisite = {
 			focus = panasia_revolution_over_nation
 		}
+		completion_reward = {
+			add_war_support = 0.1
+			add_one_random_military_factory = yes
+		}
 	}
 	focus = {
 		id = panasia_grateful_liberator
@@ -246,6 +362,9 @@ focus_tree = {
 		cancel_if_invalid = yes
 		prerequisite = {
 			focus = panasia_remember_the_great_man
+		}
+		completion_reward = {
+			add_political_power = 100
 		}
 	}
 	focus = {
@@ -259,6 +378,9 @@ focus_tree = {
 		prerequisite = {
 			focus = panasia_revolution_over_nation
 		}
+		completion_reward = {
+			add_ideas = generic_military_youth_focus
+		}
 	}
 	focus = {
 		id = panasia_follow_the_sage_feet
@@ -271,6 +393,9 @@ focus_tree = {
 		prerequisite = {
 			focus = panasia_sacrifice_oneself_for_idea
 		}
+		completion_reward = {
+			add_stability = 0.10
+		}
 	}
 	focus = {
 		id = pnr_seize_funds_during_war
@@ -282,6 +407,13 @@ focus_tree = {
 		cancel_if_invalid = yes
 		prerequisite = {
 			focus = panasia_repairing_the_post_war_economy
+		}
+		completion_reward = {
+			add_stability = 0.05
+			swap_ideas = {
+				add_idea = ECU_demo_eco_2
+				remove_idea = ECU_demo_eco_1
+			}
 		}
 	}
 	focus = {
@@ -298,6 +430,12 @@ focus_tree = {
 		prerequisite = {
 			focus = panasia_land_of_benevolent_rule_and_peace
 		}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = CHN_pnr_kong_gov_idea_1
+				add_idea = CHN_pnr_kong_gov_idea_2
+			}
+		}
 	}
 	focus = {
 		id = panasia_ala_our_dream_for_this_world
@@ -312,6 +450,12 @@ focus_tree = {
 		}
 		prerequisite = {
 			focus = panasia_the_revolution_not_yet_completed
+		}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = CHN_pnr_con_gov_idea_1
+				add_idea = CHN_pnr_con_gov_idea_2
+			}
 		}
 	}
 }

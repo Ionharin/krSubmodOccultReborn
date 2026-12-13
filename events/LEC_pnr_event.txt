@@ -70,11 +70,28 @@ country_event = { # [FROM.GetNameDef]正策划颠覆[LEC.GetName]
     timeout_days = 14
     option = { # 向其它人求援！不然使馆条约要变成笑话了！
         name = LEC_pnr_foreign.4.a
-        ai_chance = { factor = 1 }
+        ai_chance = {
+            base = 30
+            modifier = {
+                has_government = national_populist
+                add = -30
+            }
+            modifier = {
+                has_government = national_populist
+                add = -30
+            }
+        }
+
     }
     option = { # 我们现在就卷铺盖各回各家。
         name = LEC_pnr_foreign.4.b
-        ai_chance = { factor = 1 }
+        ai_chance = {
+            base = 70
+            modifier = {
+                has_government = paternal_autocrat
+                add = -70
+            }
+        }
     }
 }
 

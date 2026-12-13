@@ -1,10 +1,15 @@
+@cp_decision_phase1 = 15
+@cp_decision_phase2 = 25
+@cp_decision_phase3 = 35
+@cp_decision_phase4 = 45
+
 JAP_pnr_continental_policy_category = {
 	#### Phase 0 ####
 	JAP_pnr_continental_policy_establish_economic_contact = {
 		icon = generic_agreement
-		cost = 20
+		cost = 10
 		days_remove = 14
-		days_re_enable = 90
+		days_re_enable = 30
 		target_array = global.JAP_pnr_continental_policy_targets_array
 		targets_dynamic = yes
 		target_trigger = { FROM = { exists = yes } }
@@ -23,14 +28,10 @@ JAP_pnr_continental_policy_category = {
 	}
 	#### Phase 1 ####
 	JAP_pnr_continental_policy_special_loan = {
-		icon = generic_agreement
-		days_remove = 120
-		days_re_enable = 120
-		cost = 75
-
-		modifier = {
-			civilian_factory_use = 3
-		}
+		icon = GFX_decision_hol_attract_foreign_investors
+		days_remove = 30
+		days_re_enable = 30
+		cost = @cp_decision_phase1
 		target_array = global.JAP_pnr_continental_policy_targets_array
 		targets_dynamic = yes
 		target_trigger = { FROM = { exists = yes } }
@@ -40,13 +41,23 @@ JAP_pnr_continental_policy_category = {
 			check_variable = { JAP_pnr_continental_policy_selected_country = FROM }
 			FROM = { has_country_flag = JAP_pnr_continental_policy_contacted_flag }
 		}
-
-		available = {
-			num_of_civilian_factories_available_for_projects > 2
-		}
-
+		available = { FROM = { NOT = { has_country_flag = JAP_pnr_invest_target_continental_policy_before_flag } } }
 		complete_effect = {
 			FROM = { country_event = { id = JAP_pnr_kg.102 } }
+			FROM = {
+				set_country_flag = {
+					flag = JAP_pnr_invest_target_continental_policy_before_flag
+					days = 30
+				}
+			}
+			custom_effect_tooltip = if_they_accept_tt
+			custom_effect_tooltip = JAP_pnr_investment_increase_tt
+			custom_effect_tooltip = tooltip_white_line
+			effect_tooltip = {
+				FROM = {
+					add_one_random_infrastructure = yes
+				}
+			}
 		}
 
 		ai_will_do = {
@@ -54,14 +65,14 @@ JAP_pnr_continental_policy_category = {
 		}
 	}
 	JAP_pnr_continental_policy_opium_and_guns = {
-		icon = generic_agreement
-		days_remove = 120
-		days_re_enable = 120
-		cost = 100
+		icon = GFX_decision_generic_prepare_civil_war
+		days_remove = 30
+		days_re_enable = 30
+		cost = @cp_decision_phase1
 		target_array = global.JAP_pnr_continental_policy_targets_array
 		targets_dynamic = yes
 		target_trigger = { FROM = { exists = yes } }
-
+		available = { FROM = { NOT = { has_country_flag = JAP_pnr_invest_target_continental_policy_before_flag } } }
 		visible = {
 			tag = JAP
 			check_variable = { JAP_pnr_continental_policy_selected_country = FROM }
@@ -70,6 +81,21 @@ JAP_pnr_continental_policy_category = {
 
 		complete_effect = {
 			FROM = { country_event = { id = JAP_pnr_kg.103 days = 1 } }
+			FROM = {
+				set_country_flag = {
+					flag = JAP_pnr_invest_target_continental_policy_before_flag
+					days = 30
+				}
+			}
+			custom_effect_tooltip = if_they_accept_tt
+			custom_effect_tooltip = JAP_pnr_investment_increase_tt
+			custom_effect_tooltip = tooltip_white_line
+			effect_tooltip = {
+				FROM = {
+					add_political_power = 30
+					add_equipment_to_stockpile = { type = infantry_equipment amount = 300 producer = JAP }
+				}
+			}
 		}
 
 		ai_will_do = {
@@ -77,14 +103,14 @@ JAP_pnr_continental_policy_category = {
 		}
 	}
 	JAP_pnr_continental_policy_technical_investment_agreement = {
-		icon = generic_agreement
-		days_remove = 120
-		days_re_enable = 120
-		cost = 100
+		icon = GFX_decision_generic_research
+		days_remove = 30
+		days_re_enable = 30
+		cost = @cp_decision_phase2
 		target_array = global.JAP_pnr_continental_policy_targets_array
 		targets_dynamic = yes
 		target_trigger = { FROM = { exists = yes } }
-
+		available = { FROM = { NOT = { has_country_flag = JAP_pnr_invest_target_continental_policy_before_flag } } }
 		visible = {
 			tag = JAP
 			check_variable = { JAP_pnr_continental_policy_selected_country = FROM }
@@ -93,6 +119,26 @@ JAP_pnr_continental_policy_category = {
 
 		complete_effect = {
 			FROM = { country_event = { id = JAP_pnr_kg.104 days = 1 } }
+			FROM = {
+				set_country_flag = {
+					flag = JAP_pnr_invest_target_continental_policy_before_flag
+					days = 30
+				}
+			}
+			custom_effect_tooltip = if_they_accept_tt
+			custom_effect_tooltip = JAP_pnr_investment_increase_tt
+			custom_effect_tooltip = tooltip_white_line
+			effect_tooltip = {
+				FROM = {
+					add_one_random_civilian_factory = yes
+					add_tech_bonus = {
+						name = JAP_pnr_continental_policy_technical_investment_agreement
+						bonus = 0.33
+						uses = 1
+						category = industry
+					}
+				}
+			}
 		}
 
 		ai_will_do = {
@@ -101,22 +147,49 @@ JAP_pnr_continental_policy_category = {
 	}
 	#### Phase 2 ####
 	JAP_pnr_continental_policy_encourage_righteous_war = {
-		icon = generic_agreement
-		days_remove = 120
-		days_re_enable = 120
-		cost = 150
+		icon = GFX_decision_generic_speech
+		days_remove = 21
+		days_re_enable = 30
+		custom_cost_text = CP_10
+		custom_cost_trigger = { command_power > 9.99 }
 		target_array = global.JAP_pnr_continental_policy_targets_array
 		targets_dynamic = yes
 		target_trigger = { FROM = { exists = yes } }
-
+		available = {
+			FROM = {
+				is_subject = no
+				NOT = { has_country_flag = JAP_pnr_invest_target_continental_policy_before_flag }
+			}
+		}
 		visible = {
 			tag = JAP
 			check_variable = { JAP_pnr_continental_policy_selected_country = FROM }
 			FROM = { has_country_flag = JAP_pnr_continental_policy_contacted_flag }
+			has_completed_focus = JAP_pnr_overcoming_the_one_with_many
 		}
 
 		complete_effect = {
+			hidden_effect = { add_command_power = -10 }
 			FROM = { country_event = { id = JAP_pnr_kg.105 days = 1 } }
+			FROM = {
+				set_country_flag = {
+					flag = JAP_pnr_invest_target_continental_policy_before_flag
+					days = 30
+				}
+			}
+			custom_effect_tooltip = if_they_accept_tt
+			custom_effect_tooltip = JAP_pnr_investment_increase_tt
+			custom_effect_tooltip = tooltip_white_line
+			effect_tooltip = {
+				FROM = {
+					add_tech_bonus = {
+						name = JAP_pnr_continental_policy_technical_investment_agreement
+						bonus = 0.33
+						uses = 1
+						category = industry
+					}
+				}
+			}
 		}
 
 		ai_will_do = {
@@ -124,22 +197,82 @@ JAP_pnr_continental_policy_category = {
 		}
 	}
 	JAP_pnr_continental_policy_military_advisory_group = {
-		icon = generic_agreement
-		days_remove = 120
-		days_re_enable = 120
-		cost = 50
+		icon = GFX_decision_hol_draw_up_staff_plans
+		days_remove = 21
+		days_re_enable = 30
+		custom_cost_text = CP_15
+		custom_cost_trigger = { command_power > 14.99 }
 		target_array = global.JAP_pnr_continental_policy_targets_array
 		targets_dynamic = yes
 		target_trigger = { FROM = { exists = yes } }
-
+		available = {
+			FROM = {
+				has_war = yes
+				NOT = { has_country_flag = JAP_pnr_invest_target_continental_policy_before_flag }
+			}
+		}
 		visible = {
 			tag = JAP
 			check_variable = { JAP_pnr_continental_policy_selected_country = FROM }
 			FROM = { has_country_flag = JAP_pnr_continental_policy_contacted_flag }
+			has_completed_focus = JAP_pnr_overcoming_the_one_with_many
+		}
+
+		complete_effect = {
+			hidden_effect = { add_command_power = -15 }
+			FROM = { country_event = { id = JAP_pnr_kg.106 days = 1 } }
+			FROM = {
+				set_country_flag = {
+					flag = JAP_pnr_invest_target_continental_policy_before_flag
+					days = 30
+				}
+			}
+			custom_effect_tooltip = if_they_accept_tt
+			custom_effect_tooltip = JAP_pnr_investment_increase_tt
+			custom_effect_tooltip = tooltip_white_line
+			effect_tooltip = {
+				FROM = {
+					add_timed_idea = {
+						idea = JAP_pnr_military_mission_ideas
+						days = 120
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	JAP_pnr_fomenting_suspicion_amongst_warlords_decision = {
+		icon = GFX_decision_peace_dove
+		days_remove = 21
+		days_re_enable = 30
+		cost = @cp_decision_phase2
+		target_array = global.JAP_pnr_continental_policy_targets_array
+		targets_dynamic = yes
+		target_trigger = { FROM = { exists = yes } }
+		available = {
+			FROM = {
+				is_subject = no
+				NOT = { has_country_flag = JAP_pnr_invest_target_continental_policy_before_flag }
+			}
+		}
+		visible = {
+			tag = JAP
+			check_variable = { JAP_pnr_continental_policy_selected_country = FROM }
+			FROM = { has_country_flag = JAP_pnr_continental_policy_contacted_flag }
+			has_completed_focus = JAP_pnr_overcoming_the_one_with_many
 		}
 
 		complete_effect = {
 			FROM = { country_event = { id = JAP_pnr_kg.106 days = 1 } }
+			FROM = {
+				set_country_flag = {
+					flag = JAP_pnr_invest_target_continental_policy_before_flag
+					days = 30
+				}
+			}
 		}
 
 		ai_will_do = {
@@ -147,11 +280,11 @@ JAP_pnr_continental_policy_category = {
 		}
 	}
 	#### Phase 3 ####
-	JAP_pnr_continental_policy_limited_military_intervention = {
-		icon = generic_agreement
-		days_remove = 120
-		days_re_enable = 120
-		cost = 180
+	JAP_pnr_imposing_financial_sanctions_decision = {
+		icon = GFX_decision_global_trade
+		days_remove = 21
+		days_re_enable = 30
+		cost = @cp_decision_phase2
 		target_array = global.JAP_pnr_continental_policy_targets_array
 		targets_dynamic = yes
 		target_trigger = { FROM = { exists = yes } }
@@ -162,16 +295,42 @@ JAP_pnr_continental_policy_category = {
 		}
 		complete_effect = {
 			FROM = { country_event = { id = JAP_pnr_kg.107 days = 1 } }
+			custom_effect_tooltip = JAP_pnr_investment_decrease_tt
+			custom_effect_tooltip = tooltip_white_line
+			effect_tooltip = {
+				FROM = {
+					if = {
+						limit = { FROM = { check_variable = { JAP_pnr_continental_policy_investment > 7 } } }
+						add_timed_idea = {
+							idea = JAP_continental_policy_scanctions_to_overlord_idea_2
+							days = 90
+						}
+					}
+					else_if = {
+						limit = { FROM = { check_variable = { JAP_pnr_continental_policy_investment > 3 } } }
+						add_timed_idea = {
+							idea = JAP_continental_policy_scanctions_to_overlord_idea_1
+							days = 90
+						}
+					}
+					else = {
+						add_timed_idea = {
+							idea = JAP_continental_policy_scanctions_to_overlord_idea_0
+							days = 90
+						}
+					}
+				}
+			}
 		}
 		ai_will_do = {
 			factor = 0
 		}
 	}
-	JAP_pnr_continental_policy_clutching_the_chains = {
-		icon = generic_agreement
-		days_remove = 120
-		days_re_enable = 120
-		cost = 100
+	JAP_pnr_arms_embargo_decision = {
+		icon = GFX_decision_generic_merge_plant_materiel
+		days_remove = 21
+		days_re_enable = 30
+		cost = @cp_decision_phase2
 		target_array = global.JAP_pnr_continental_policy_targets_array
 		targets_dynamic = yes
 		target_trigger = { FROM = { exists = yes } }
@@ -179,7 +338,91 @@ JAP_pnr_continental_policy_category = {
 			tag = JAP
 			check_variable = { JAP_pnr_continental_policy_selected_country = FROM }
 			FROM = { has_country_flag = JAP_pnr_continental_policy_contacted_flag }
+		}
+		complete_effect = {
+			FROM = { country_event = { id = JAP_pnr_kg.107 days = 1 } }
+			custom_effect_tooltip = JAP_pnr_investment_decrease_tt
+			custom_effect_tooltip = tooltip_white_line
+			effect_tooltip = {
+				FROM = {
+					if = {
+						limit = { FROM = { check_variable = { JAP_pnr_continental_policy_investment > 7 } } }
+						add_timed_idea = {
+							idea = JAP_continental_policy_embargo_to_overlord_idea_2
+							days = 90
+						}
+					}
+					else_if = {
+						limit = { FROM = { check_variable = { JAP_pnr_continental_policy_investment > 3 } } }
+						add_timed_idea = {
+							idea = JAP_continental_policy_embargo_to_overlord_idea_1
+							days = 90
+						}
+					}
+					else = {
+						add_timed_idea = {
+							idea = JAP_continental_policy_embargo_to_overlord_idea_0
+							days = 90
+						}
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	JAP_pnr_continental_policy_limited_military_intervention = {
+		icon = GFX_decision_eng_blackshirt_march
+		days_remove = 21
+		days_re_enable = 30
+		cost = @cp_decision_phase3
+		target_array = global.JAP_pnr_continental_policy_targets_array
+		targets_dynamic = yes
+		target_trigger = { FROM = { exists = yes } }
+		available = { FROM = { NOT = { has_country_flag = JAP_pnr_invest_target_continental_policy_before_flag } } }
+		visible = {
+			tag = JAP
+			check_variable = { JAP_pnr_continental_policy_selected_country = FROM }
+			FROM = { has_country_flag = JAP_pnr_continental_policy_contacted_flag }
+		}
+		complete_effect = {
+			FROM = { country_event = { id = JAP_pnr_kg.107 days = 1 } }
+			FROM = {
+				set_country_flag = {
+					flag = JAP_pnr_invest_target_continental_policy_before_flag
+					days = 30
+				}
+			}
+			custom_effect_tooltip = if_they_accept_tt
+			custom_effect_tooltip = JAP_pnr_investment_increase_tt
+			custom_effect_tooltip = tooltip_white_line
+			effect_tooltip = {
+				add_relation_modifier = { target = FROM modifier = volunteer_limit_plus_3 }
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	#### Phase 4 ####
+	JAP_pnr_continental_policy_clutching_the_chains = {
+		icon = GFX_decision_generic_confiscation
+		days_remove = 14
+		days_re_enable = 1
+		cost = @cp_decision_phase4
+		target_array = global.JAP_pnr_continental_policy_targets_array
+		targets_dynamic = yes
+		target_trigger = { FROM = { exists = yes } }
+		visible = {
+			tag = JAP
+			check_variable = { JAP_pnr_continental_policy_selected_country = FROM }
+			FROM = { has_country_flag = JAP_pnr_continental_policy_contacted_flag }
+			FROM = { NOT = { is_subject_of = JAP } }
 			has_completed_focus = JAP_pnr_economy_not_military
+		}
+		available = {
+			FROM = { check_variable = { JAP_pnr_continental_policy_investment > 9 } }
 		}
 		remove_effect = {
 			set_autonomy = {
@@ -189,5 +432,74 @@ JAP_pnr_continental_policy_category = {
 				end_civil_wars = yes
 			}
 		}
+	}
+}
+
+foreign_politics = {
+	JAP_pnr_inciting_anti_japanese_forces_decision = {
+		icon = GFX_decision_cash_flow
+		visible = {
+			is_chinese_tag = yes
+			has_country_flag = JAP_pnr_continental_policy_contacted_flag
+			is_ai = yes
+		}
+		days_remove = 70
+		days_re_enable = 365
+		remove_effect = {
+			add_to_variable = { JAP_pnr_continental_policy_investment = -1 }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				check_variable = { JAP_pnr_continental_policy_investment > 3 }
+				add = 1000
+			}
+		}
+	}
+	JAP_pnr_temporary_tariff_increases_on_japanese_goods_decision = {
+		icon = GFX_decision_cash_flow
+		visible = {
+			is_chinese_tag = yes
+			has_country_flag = JAP_pnr_continental_policy_contacted_flag
+			is_ai = yes
+		}
+		days_remove = 70
+		days_re_enable = 365
+		remove_effect = {
+			add_to_variable = { JAP_pnr_continental_policy_investment = -1 }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				check_variable = { JAP_pnr_continental_policy_investment > 5 }
+				add = 1000
+			}
+		}
+	}
+	JAP_pnr_thwart_japanese_plot_decision = {
+		icon = GFX_decision_cash_flow
+		visible = {
+			is_chinese_tag = yes
+			has_country_flag = JAP_pnr_continental_policy_contacted_flag
+			is_ai = yes
+		}
+		days_remove = 70
+		days_re_enable = 365
+		available = {
+			has_global_flag = china_united
+			JAP = { is_ai = no }
+			custom_override_tooltip = {
+				tooltip = china_is_CHN_tt
+				tag = CHN
+			}
+			custom_override_tooltip = {
+				tooltip = china_no_rival_governments_left_tt
+				china_no_rival_governments_left = yes
+			}
+		}
+		remove_effect = {
+			set_variable = { JAP_pnr_continental_policy_investment = 0 }
+		}
+		ai_will_do = { base = 10000 }
 	}
 }

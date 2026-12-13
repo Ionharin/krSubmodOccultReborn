@@ -66,22 +66,43 @@ on_actions = {
 				JAP_pnr_refresh_yen_economic_sphere_members = yes
 				JAP_pnr_recalculate_yen_economic_sphere_economic_integration = yes
 			}
+			if = {
+				limit = {
+					is_faction_leader = yes
+					JAP = { has_war = no }
+					JAP_owns_korea = yes
+					286 = { is_owned_by_ROOT_or_ally = yes } #Cochinchina
+					336 = { is_owned_by_ROOT_or_ally = yes } #Singapore
+					1020 = { is_owned_by_ROOT_or_ally = yes } #Batavia
+					327 = { is_owned_by_ROOT_or_ally = yes } #Central Luzon
+					592 = { is_owned_by_ROOT_or_subject = yes } #Guangzhou
+					608 = { is_owned_by_ROOT_or_subject = yes } #Beijing
+					613 = { is_owned_by_ROOT_or_subject = yes } #Nanjing
+					650 = { is_owned_by_ROOT_or_subject = yes } #Chongqing
+					716 = { is_owned_by_ROOT_or_subject = yes } #Shenyang
+					1048 = { is_owned_by_ROOT_or_subject = yes } #Wuhan
+					1072 = { is_owned_by_ROOT_or_subject = yes } #Taiyuan
+					597 = { is_owned_by_ROOT_or_subject = yes } #Jinan
+					325 = { is_owned_by_ROOT_or_subject = yes } #Kunming
+					OR = {
+						743 = { is_owned_by_ROOT_or_ally = yes } #Shanghai
+						LEC = { has_government = national_populist }
+					}
+				}
+				JAP = { set_country_flag = JAP_pnr_great_asian_war_has_done }
+			}
 		}
 	}
 
 	on_civil_war_end = { # 为了死了妈的泰国内战判断
 		effect = { # For SIA civil War
 			if = {
-				limit = { original_tag = SIA }
-				if = {
-					limit = {
-						SIA = {
-							has_country_flag = SIA_REBEL
-							NOT = { has_global_flag = SIA_phibunsongkhram_is_royalist }
-						}
-					}
-					JAP = { country_event = { id = JAP_pnr_military_events.22 days = 3 } }
+				limit = {
+					original_tag = SIA
+					FROM = { original_tag = SIA }
+					has_global_flag = SIA_yes_civil_war
 				}
+				JAP = { country_event = { id = JAP_pnr_military_events.22 days = 3 } }
 			}      
 		}
 	}
@@ -91,13 +112,27 @@ on_actions = {
 			if = {
 				limit = {
 					original_tag = JAP
-					is_faction_leader = yes
-					any_enemy_country = {
-						is_chinese_tag = yes
-						is_subject = no
+					JAP = {
+						is_faction_leader = yes
+						any_enemy_country = {
+							is_chinese_tag = yes
+							is_subject = no
+						}
 					}
 				}
 				set_global_flag = pnr_sencond_sino_nippon_war_start_flag
+				if = {
+					limit = {
+						NOT = {
+							OR = {
+								has_completed_focus = JAP_pnr_divide_and_rule
+								has_completed_focus = JAP_pnr_support_fengtian_only
+								has_completed_focus = JAP_pnr_prepare_continental_warfare
+							}
+						}
+					}
+					complete_national_focus = JAP_pnr_sever_the_dragons_head
+				}
 			}
 		}
 	}

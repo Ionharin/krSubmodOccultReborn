@@ -42,10 +42,7 @@ JAP_congress_agenda_3_available = {
 }
 
 JAP_congress_agenda_4_available = {
-	OR = {
-		has_completed_focus = JAP_pnr_short_term_decisive_battle_doctrine
-		has_completed_focus = JAP_pnr_prepare_for_total_war
-	}
+	has_completed_focus = JAP_pnr_appoint_elites_from_all_regions
 	hidden_trigger = { NOT = { has_country_flag = JAP_congress_agenda_4_active } }
 	JAP_congress_can_vote_agenda = yes
 }
@@ -67,7 +64,7 @@ JAP_congress_agenda_7_available = {
 }
 
 JAP_congress_agenda_8_available = {
-	has_completed_focus = JAP_pnr_dancing_with_the_bear
+	has_completed_focus = JAP_pnr_asian_solidarity_agreement
 	hidden_trigger = { NOT = { has_country_flag = JAP_congress_agenda_8_active } }
 	JAP_congress_can_vote_agenda = yes
 }
@@ -217,6 +214,25 @@ JAP_pnr_is_valid_control_finance_target = {
 		AND = {
 			is_in_faction_with = ROOT
 			ROOT = { is_faction_leader = yes }
+		}
+	}
+}
+
+
+#################
+# FLAG  TRIGGER #
+#################
+
+JAP_pnr_pan_asia_flag_trigger = {
+	custom_trigger_tooltip = {
+		tooltip = JAP_pnr_pan_asia_flag_trigger_tt
+		OR = {
+			has_country_flag = pnr_kokumin_domei_government_flag
+			has_country_flag = pnr_kakushinha_government_flag
+			has_country_flag = pnr_national_populist_government_flag
+			has_country_flag = pnr_shakai_taishuto_government_flag
+			has_country_flag = pnr_conspiracy_government_flag
+			has_country_flag = pnr_left_fightline_flag
 		}
 	}
 }
