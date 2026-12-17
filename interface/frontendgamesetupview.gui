@@ -125,47 +125,41 @@ guiTypes = {
 	### country entry
 	containerWindowType = {
 		name = "country_entry"
-
-		buttonType = {
-			name = "country_leader"
-			quadTextureSprite = "GFX_leader_unknown"
-			position = { x = 11 y = 11 }
-			scale = 0.3072
-			clicksound = click_checkbox
-		}
-
-		iconType = {
-			name = "country_flag"
-			quadTextureSprite = "GFX_shield_medium"
-			position = { x = 68 y = 15 }
-			Orientation = "UPPER_LEFT"
-			alwaystransparent = yes
-		}
+		size = { width = 5632 height = 2048 }
+		clipping = no
 
 		buttonType = {
 			name = "country"
-			quadTextureSprite = "GFX_country_selection_entry"
-			position = { x = 0 y = 0 }
+			quadTextureSprite = "GFX_PNRMAP_countries"
+			position = { x = -22528 y = -6144 }
 			clicksound = click_checkbox
+			scale = 4
 		}
-
-		iconType = {
-			name = "new_content"
-			position = { x = 149 y = 2 }
-			spriteType = "GFX_unplayed_content_notification"
+		buttonType = {
+			name = "country_leader"
+			quadTextureSprite = "GFX_leader_unknown"
+			hide = yes
 			alwaystransparent = yes
 		}
-
+		iconType = {
+			name = "country_flag"
+			quadTextureSprite = "GFX_shield_medium"
+			hide = yes
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "new_content"
+			spriteType = "GFX_unplayed_content_notification"
+			hide = yes
+			alwaystransparent = yes
+		}
 		instantTextBoxType = {
 			name = "country_name"
-			position = { x = 0 y = 76 }
 			font = "hoi_16mbs"
-			borderSize = { x = 0 y = 0 }
-			maxWidth = 172
-			maxHeight = 20
-			fixedsize = yes
-			format = center
-			Orientation = "UPPER_LEFT"
+			maxWidth = 1
+			maxHeight = 1
+			hide = yes
+			alwaystransparent = yes
 		}
 	}
 
@@ -635,21 +629,21 @@ guiTypes = {
 
 	containerWindowType = {
 		name = "gamesetup_interesting_countries_window"
-		size = { width = 1225 height = 717 }
+		size = { width = 1237 height = 978 }
 		Orientation = center
 		origo = center
 		clipping = no
-		moveable = yes
+		moveable = no
 
 		instantTextBoxType = {
 			name = "title"
-			position = { x = 442 y = 12 }	## adjusted from 435, 12 to centre the element
+			position = { x = 444 y = 9 }	
 			textureFile = ""
-			font = "hoi_24header"
+			font = "hoi_30header"			
 			borderSize = {x = 0 y = 0}
 			text = "FE_SELECT_COUNTRY"
 			maxWidth = 340
-			maxHeight = 30
+			maxHeight = 36					
 			format = centre
 		}
 
@@ -659,99 +653,13 @@ guiTypes = {
 		}
 
 	### SETUP FOR FACTION BACKDROP TEXTURES ###
-		@backdrop_width = 172
-		@backdrop_height = 275
 
-		containerWindowType = {
-			name = "backdrop_0"
-			position = { x = 10   y = 42 }
-			size = { width = @backdrop_width  height = @backdrop_height }
-			background = { quadTextureSprite = "GFX_tiled_paper_bg2" }
 
-			iconType = {
-				name = "backdrop_texture_0"
-				quadTextureSprite = "GFX_USA_intro"
-				position = { x = 2  y = 2 }
-			}
-		}
 
-		containerWindowType = {
-			name = "backdrop_1"
-			position = { x = 182  y = 42 }
-			size = { width = @backdrop_width  height = @backdrop_height }
-			background = { quadTextureSprite = "GFX_tiled_paper_bg2" }
 
-			iconType = {
-				name = "backdrop_texture_1"
-				quadTextureSprite = "GFX_GBR_intro"
-				position = { x = 2  y = 2 }
-			}
-		}
 
-		containerWindowType = {
-			name = "backdrop_2"
-			position = { x = 354  y = 42 }
-			size = { width = @backdrop_width  height = @backdrop_height }
-			background = { quadTextureSprite = "GFX_tiled_paper_bg2" }
 
-			iconType = {
-				name = "backdrop_texture_2"
-				quadTextureSprite = "GFX_FRA_intro"
-				position = { x = 2  y = 2 }
-			}
-		}
 
-		containerWindowType = {
-			name = "backdrop_3"
-			position = { x = 526  y = 42 }
-			size = { width = @backdrop_width  height = @backdrop_height }
-			background = { quadTextureSprite = "GFX_tiled_paper_bg2" }
-
-			iconType = {
-				name = "backdrop_texture_3"
-				quadTextureSprite = "GFX_KR_default_intro"
-				position = { x = 2  y = 2 }
-			}
-		}
-
-		containerWindowType = {
-			name = "backdrop_4"
-			position = { x = 698  y = 42 }
-			size = { width = @backdrop_width  height = @backdrop_height }
-			background = { quadTextureSprite = "GFX_tiled_paper_bg2" }
-
-			iconType = {
-				name = "backdrop_texture_4"
-				quadTextureSprite = "GFX_GER_intro"
-				position = { x = 2  y = 2 }
-			}
-		}
-
-		containerWindowType = {
-			name = "backdrop_5"
-			position = { x = 870  y = 42 }
-			size = { width = @backdrop_width  height = @backdrop_height }
-			background = { quadTextureSprite = "GFX_tiled_paper_bg2" }
-
-			iconType = {
-				name = "backdrop_texture_5"
-				quadTextureSprite = "GFX_RUS_intro"
-				position = { x = 2  y = 2 }
-			}
-		}
-
-		containerWindowType = {
-			name = "backdrop_6"
-			position = { x = 1042 y = 42 }
-			size = { width = @backdrop_width  height = @backdrop_height }
-			background = { quadTextureSprite = "GFX_tiled_paper_bg2" }
-
-			iconType = {
-				name = "backdrop_texture_6"
-				quadTextureSprite = "GFX_JAP_intro"
-				position = { x = 2  y = 2 }
-			}
-		}
 
 	### END of SECTION ###
 
@@ -782,18 +690,117 @@ guiTypes = {
 
 		containerWindowType = {
 			name = "countries"
-			position = { x = 10 y = 130 }				## adjusted from 15, 41 for custom setup
-			size = { width = -15 height = 120}
+			position = { x = 18 y = 45 }
+			size = { width = 1201 height = 648 }
+			clipping = yes
+			drag_scroll = { left middle }
+			verticalScrollbar = "right_vertical_slider"
+			horizontalScrollbar = "bottom_horizontal_slider"
+			scroll_wheel_factor = 40
+			smooth_scrolling = yes
+			margin = { top = 0 left = 0 bottom = 6 right = 5 }
+
+			background = {
+				name = "Background"
+				quadTextureSprite = "GFX_tiled_window_transparent"
+			}
+
+			iconType = {
+				name = "PNRMAP_world_background"
+				spriteType = "GFX_PNRMAP_world"
+				position = { x = 0 y = 0 }
+				alwaystransparent = yes
+			}
+
+			## PNRMAP_GLOW_BEGIN
+			iconType = {
+				name = "PNRMAP_glow_ENG"
+				spriteType = "GFX_PNRMAP_glow_ENG"
+				position = { x = 2562 y = 278 }
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "PNRMAP_glow_FRA"
+				spriteType = "GFX_PNRMAP_glow_FRA"
+				position = { x = 2730 y = 508 }
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "PNRMAP_glow_QIE"
+				spriteType = "GFX_PNRMAP_glow_QIE"
+				position = { x = 4453 y = 700 }
+				alwaystransparent = yes
+			}
+			## PNRMAP_GLOW_END
 
 			gridboxType = {
 				name = "countries_grid"
 				position = { x = 0 y = 0 }
-				size = { width = 100% height = 100% }
-				slotsize = { width = 172 height = 92 }
-				add_horizontal = no
-				max_slots_vertical = 2
+				size     = { width = 5632 height = 2048 }
+				slotsize = { width = 5632 height = 2048 }
+				add_horizontal = yes
+				max_slots_horizontal = 5
+				max_slots_vertical   = 4
 				format = "UPPER_LEFT"
 			}
+
+			## PNRMAP_SOON_BEGIN (generated, do not edit)
+			iconType = {
+				name = "PNRMAP_soon_FNG_static"
+				spriteType = "GFX_PNRMAP_soon_FNG_static"
+				position = { x = 4606 y = 455 }
+				pdx_tooltip = "PNRMAP_SOON_FNG"
+				pdx_tooltip_delayed = "PNRMAP_SOON_FNG_DELAYED"
+			}
+			iconType = {
+				name = "PNRMAP_soon_FNG_animated"
+				spriteType = "GFX_PNRMAP_soon_FNG_animated"
+				position = { x = 4606 y = 455 }
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "PNRMAP_soon_GEA_static"
+				spriteType = "GFX_PNRMAP_soon_GEA_static"
+				position = { x = 97 y = 785 }
+				pdx_tooltip = "PNRMAP_SOON_GEA"
+				pdx_tooltip_delayed = "PNRMAP_SOON_GEA_DELAYED"
+			}
+			iconType = {
+				name = "PNRMAP_soon_GEA_animated"
+				spriteType = "GFX_PNRMAP_soon_GEA_animated"
+				position = { x = 97 y = 785 }
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "PNRMAP_soon_TAI_static"
+				spriteType = "GFX_PNRMAP_soon_TAI_static"
+				position = { x = 4678 y = 984 }
+				pdx_tooltip = "PNRMAP_SOON_TAI"
+				pdx_tooltip_delayed = "PNRMAP_SOON_TAI_DELAYED"
+			}
+			iconType = {
+				name = "PNRMAP_soon_TAI_animated"
+				spriteType = "GFX_PNRMAP_soon_TAI_animated"
+				position = { x = 4678 y = 984 }
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "PNRMAP_soon_KOJ_static"
+				spriteType = "GFX_PNRMAP_soon_KOJ_static"
+				position = { x = 4744 y = 667 }
+				pdx_tooltip = "PNRMAP_SOON_KOJ"
+				pdx_tooltip_delayed = "PNRMAP_SOON_KOJ_DELAYED"
+			}
+			iconType = {
+				name = "PNRMAP_soon_KOJ_animated"
+				spriteType = "GFX_PNRMAP_soon_KOJ_animated"
+				position = { x = 4744 y = 667 }
+				alwaystransparent = yes
+			}
+			## PNRMAP_SOON_END
+
+			## PNRMAP_MARKS_BEGIN
+			## PNRMAP_MARKS_END
 		}
 
 		OverlappingElementsBoxType = {
@@ -806,7 +813,8 @@ guiTypes = {
 
 		containerWindowType = {
 			name = "countries_medium"
-			position = { x = 16 y = 352 }				## adjusted from 15, 41 to make space for 9 slots
+			## PNRMAP: moved offscreen, minor list disabled
+			position = { x = -3000 y = 0 }
 			size = { width = -15 height = 120 }
 
 			gridboxType = {
@@ -823,7 +831,8 @@ guiTypes = {
 
 		containerWindowType = {
 			name = "countries_mini"
-			position = { x = 8 y = 360 }				# adjusted from 11, 360 to make space for 48 slots
+			## PNRMAP: moved offscreen, minor list disabled
+			position = { x = -3000 y = 0 }
 			size = { width = -15 height = 80 }
 
 			gridboxType = {
@@ -840,25 +849,6 @@ guiTypes = {
 
 	### SETUP FOR COVER-UP ###
 
-		containerWindowType = {
-			name = "coverup_0"
-			position = { x = 10   y = 222 }
-			size = { width = @backdrop_width  height = 96 }
-			clipping = yes
-
-			containerWindowType = {
-				name = "coverup_0_bg"
-				position = { x = 0   y = -180 }
-				size = { width = @backdrop_width height = @backdrop_height }
-				background = { quadTextureSprite = "GFX_tiled_paper_bg2" }
-
-				iconType = {
-					name = "backdrop_texture_0"
-					quadTextureSprite = "GFX_USA_intro"
-					position = { x = 2  y = 2 }
-				}
-			}
-		}
 
 		#containerWindowType = {
 		#	name = "coverup_1"
@@ -880,88 +870,11 @@ guiTypes = {
 		#	}
 		#}
 
-		containerWindowType = {
-			name = "coverup_3"
-			position = { x = 526  y = 130 }
-			size = { width = @backdrop_width  height = 192 }
-			## height: ± 96 according to how many slots need to be covered
-			clipping = yes
-			#hide = yes
 
-			containerWindowType = {
-				name = "coverup_3_bg"
-				position = { x = 0   y = -88 }
-				size = { width = @backdrop_width height = @backdrop_height }
-				background = { quadTextureSprite = "GFX_tiled_paper_bg2" }
 
-				iconType = {
-					name = "backdrop_texture_3"
-					quadTextureSprite = "GFX_KR_default_intro"
-					position = { x = 2  y = 2 }
-				}
-			}
-		}
 
-		iconType = {
-			name = kr_logo
-			quadTextureSprite = "GFX_KR_logo"
-			position = { x = 612  y = 222 }
-			centerPosition = yes
-		}
 
-		instantTextBoxType = {
-			name = "new_this_patch_title_b"
-			position = { x = 525  y = 58 } ## offset to produce shadow-like effect
-			## y: ± 96 to move one slot up or down
-			font = "hoi_36header"
-			text = "new_this_patch_title_b"
-			maxWidth = 172
-			maxHeight = 95
-			format = centre
-			hide = yes
-		}
 
-		instantTextBoxType = {
-			name = "new_this_patch_title"
-			position = { x = 526  y = 59 }
-			## y: ± 96 to move one slot up or down
-			font = "hoi_36header"
-			text = "new_this_patch_title"
-			maxWidth = 172
-			maxHeight = 95
-			format = centre
-			hide = yes
-		}
-
-		containerWindowType = {
-			name = feature_highlight_icon_container
-			position = { x = 528 y = 235 }
-			hide = yes
-
-			iconType = {
-				name = feature_highlight_icon_0
-				quadTextureSprite = "GFX_idea_AFG_neutrality_graduates"
-				position = { x = 30  y = 34 }
-				centerPosition = yes
-				pdx_tooltip = feature_highlight_icon_0_tt
-			}
-
-			iconType = {
-				name = feature_highlight_icon_1
-				quadTextureSprite = "GFX_idea_RAJ_federal_court_of_india"
-				position = { x = 84  y = 62 }
-				centerPosition = yes
-				pdx_tooltip = feature_highlight_icon_1_tt
-			}
-
-			iconType = {
-				name = feature_highlight_icon_2
-				quadTextureSprite = "GFX_idea_generic_enigma_machine"
-				position = { x = 138  y = 34 }
-				centerPosition = yes
-				pdx_tooltip = feature_highlight_icon_2_tt
-			}
-		}
 
 		#containerWindowType = {
 		#	name = "coverup_6"
@@ -1055,86 +968,14 @@ guiTypes = {
 
 	### SETUP FOR HIGHLIGHTING MINOR TAGS
 
-		containerWindowType = {
-			name = highlight_minor_0
-			position = { x = 540 y = 330 }
-			## x: ± 86 to move one slot left or right
-			## y: ± 45 to move one slot up or down
-			## make a copy of this element if you want to highlight a second minor
-			hide = yes
 
-			iconType = {
-				name = "highlight_minor_wrench"
-				quadTextureSprite = "GFX_building_status_overlay"
-				position = { x = 25  y = 10 }
-				frame = 3
-				alwaystransparent = yes
-			}
 
-			iconType = {
-				name = "highlight_minor_button"
-				quadTextureSprite = "instagram"
-				position = { x = 44  y = 30 }
-				scale = 0.66
-				pdx_tooltip = highlight_minor_0_tt
-			}
-		}
-
-		containerWindowType = {
-			name = highlight_minor_1
-			position = { x = 626 y = 330 }
-			## x: ± 86 to move one slot left or right
-			## y: ± 45 to move one slot up or down
-			## make a copy of this element if you want to highlight a second minor
-			hide = yes
-
-			iconType = {
-				name = "highlight_minor_wrench"
-				quadTextureSprite = "GFX_building_status_overlay"
-				position = { x = 25  y = 10 }
-				frame = 3
-				alwaystransparent = yes
-			}
-
-			iconType = {
-				name = "highlight_minor_button"
-				quadTextureSprite = "instagram"
-				position = { x = 44  y = 30 }
-				scale = 0.66
-				pdx_tooltip = highlight_minor_1_tt
-			}
-		}
-
-		containerWindowType = {
-			name = highlight_minor_2
-			position = { x = 1056 y = 330 }
-			## x: ± 86 to move one slot left or right
-			## y: ± 45 to move one slot up or down
-			## make a copy of this element if you want to highlight a second minor
-			hide = yes
-
-			iconType = {
-				name = "highlight_minor_wrench"
-				quadTextureSprite = "GFX_building_status_overlay"
-				position = { x = 25  y = 10 }
-				frame = 3
-				alwaystransparent = yes
-			}
-
-			iconType = {
-				name = "highlight_minor_button"
-				quadTextureSprite = "instagram"
-				position = { x = 44  y = 30 }
-				scale = 0.66
-				pdx_tooltip = highlight_minor_2_tt
-			}
-		}
 
 	### END of SECTION ###
 
 		instantTextBoxType = {
 			name = "info_title"
-			position = { x = 10 y = 462 }
+			position = { x = 12 y = 712 }
 			font = "hoi4_typewriter22"
 			borderSize = {x = 0 y = 0}
 			text = "FE_COUNTRY_INFO_TITLE"
@@ -1145,7 +986,7 @@ guiTypes = {
 
 		containerWindowType = {
 			name = "info"
-			position = { x = 35 y = 497 }
+			position = { x = 37 y = 747 }
 
 			instantTextBoxType = {
 				name = "leader_label"
@@ -1250,7 +1091,7 @@ guiTypes = {
 		iconType = {
 			name = "minor_country_leader"
 			quadTextureSprite = "GFX_leader_unknown"
-			position = { x = 289 y = 457 }
+			position = { x = 289 y = 707 }
 			scale = 0.696
 			rotation = -0.04
 		}
@@ -1258,12 +1099,12 @@ guiTypes = {
 		iconType = {
 			name = "minor_portrait_overlay"
 			spriteType = "GFX_minor_portrait_overlay"
-			position = { x = 280 y = 446 }
+			position = { x = 280 y = 696 }
 		}
 
 		instantTextBoxType = {
 			name = "nation_title"
-			position = { x = 432 y = 440 } #KR: originally (442,433 )
+			position = { x = 434 y = 690 } #KR: originally (442,433 )
 			font = "hoi_24header"
 			borderSize = {x = 0 y = 0}
 			maxWidth = 360 #KR: originally (340)
@@ -1274,12 +1115,12 @@ guiTypes = {
 
 		containerWindowType = {
 			name = "spirit"
-			position = { x = 451 y = 487 }
+			position = { x = 451 y = 737 }
 
 			iconType = {
 				name = "pol_faction_icon"
 				spriteType = "GFX_pol_factions_strip"
-				position = { x = 0 y = 0 }
+				position = { x = 7 y = -5 }		## PNRMAP: was 0, 0 (sat low-left); same offset as TNOX
 				frame = 1
 			}
 
@@ -1318,7 +1159,7 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "history_title"
-			position = { x = 830 y = 462 }
+			position = { x = 832 y = 712 }
 			font = "hoi4_typewriter22"
 			borderSize = {x = 0 y = 0}
 			text = "FE_COUNTRY_HISTORY_TITLE"
@@ -1329,7 +1170,7 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "history"
-			position = { x = 810 y = 502 }
+			position = { x = 812 y = 752 }
 			font = "hoi4_typewriter16"
 			borderSize = {x = 0 y = 0}
 			maxWidth = 380
@@ -1339,7 +1180,8 @@ guiTypes = {
 
 		dropDownBoxType = {
 			name = "more_countries"
-			position = { x = 5 y = 412 }					## adjusted from 10, 412 to better align the element
+			## PNRMAP: moved offscreen, minor list disabled
+			position = { x = -3000 y = 0 }
 
 			expandButton = {
 				name = "expand_button"
